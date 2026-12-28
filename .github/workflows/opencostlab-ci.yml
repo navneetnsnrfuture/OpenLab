@@ -80,9 +80,15 @@ jobs:
           docker compose config --quiet
           docker compose up --build -d --wait
           for i in {1..60}; do curl --fail --silent http://127.0.0.1:3000 > /dev/null && break; sleep 1; done
-          curl --fail --silent http://127.0.0.1:3000 | grep -q OpenCostLab
-          curl --fail --silent -H 'Origin: http://127.0.0.1:3000' -H 'X-OpenCostLab-Request: 1' -H 'Content-Type: application/json' --data '{"currency":"USD","fixed_monthly_cost":"10","variable_monthly_cost":"20","current_hours":"100","proposed_hours":"50"}' http://127.0.0.1:3000/api/cost/scenario | python -c 'import json,sys; from decimal import Decimal; assert Decimal(json.load(sys.stdin)["proposed_total"])==20'
-          test -z "$(docker compose port api 8000 2>/dev/null || true)"
+          curl --fail --show-error --silent http://127.0.0.1:3000 -o /tmp/ocl-page.html
+          grep -q OpenCostLab /tmp/ocl-page.html
+          echo "Dashboard returned HTTP 200"
+          curl --fail-with-body --show-error --silent -H 'Origin: http://127.0.0.1:3000' -H 'X-OpenCostLab-Request: 1' -H 'Content-Type: application/json' --data '{"currency":"USD","fixed_monthly_cost":"10","variable_monthly_cost":"20","current_hours":"100","proposed_hours":"50"}' http://127.0.0.1:3000/api/cost/scenario -o /tmp/ocl-scenario.json || { cat /tmp/ocl-scenario.json; exit 1; }
+          python -c 'import json; from decimal import Decimal; assert Decimal(json.load(open("/tmp/ocl-scenario.json"))["proposed_total"])==20'
+          echo "Compose end-to-end calculation verified"
+          docker inspect --format '{{json .NetworkSettings.Ports}}' "$(docker compose ps -q api)" | python -c 'import json,sys; ports=json.load(sys.stdin); assert not any(ports.values())'
+          docker inspect --format '{{json .NetworkSettings.Ports}}' "$(docker compose ps -q web)" | python -c 'import json,sys; ports=json.load(sys.stdin); assert ports["3000/tcp"]==[{"HostIp":"127.0.0.1","HostPort":"3000"}]'
+          echo "API has no host-published port and web is loopback only"
       - name: Cleanup
         if: always()
         run: |

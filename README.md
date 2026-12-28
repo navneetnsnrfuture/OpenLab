@@ -9,7 +9,7 @@ OpenCostLab is a local-first, transparent planning tool for developers and small
 
 - Searchable technology directory with 59 entries, use cases, tradeoffs, setup/security and optimization tips, official documentation and pricing/license links.
 - Side-by-side technology comparison.
-- GitHub Repo Explorer: curated use-case presets and custom 1–5 public repository names. Explicit GitHub REST API lookup of stars, update/push dates, archive/disabled state, license and description, 15-minute local metadata cache, search/filter, JSON export. Metadata is not a test of working code; no token or code execution. Rate limits and failures shown honestly.
+- GitHub Repo Explorer: curated use-case presets, keyword/topic discovery sorted by stars or recent updates (10 per page, max 30 results), and custom 1–5 public repository names. Explicit GitHub REST API lookup of stars, update/push dates, archive/disabled state, license and description, 15-minute local metadata cache, search/filter, JSON export. Metadata is not a test of working code; no token or code execution. Rate limits and failures shown honestly.
 - Decimal-based estimate builder with quantity, unit cost, currency, region, date and source for every rate. Optional cost per user and profitability.
 - Validated normalized CSV invoice import, per-currency totals, JSON and spreadsheet-safe CSV export.
 - Variable runtime vs fixed-cost scenario calculator.
