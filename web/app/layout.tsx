@@ -1,0 +1,3 @@
+import type {Metadata} from "next"; import "./globals.css";
+export const metadata:Metadata={title:"OpenCostLab • Local cloud cost workspace",description:"One platform. Every cloud. Lower costs. Open-source by NSNR_LAB."};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}

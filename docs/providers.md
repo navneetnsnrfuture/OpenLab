@@ -1,0 +1,11 @@
+# Provider export/import workflows
+
+Phase 1: download your authorized actual invoice/billing CSV, redact identifiers and normalize the seven required fields as described in README. All rates are manually entered with source, unit, region, checked date, currency. Verify region, SKU, tier, commitments, egress and free-plan conditions against current provider documents. Pricing links are official starting points, not quotes.
+
+- AWS: [Cost and Usage Reports](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html); prefer offline exports. Optional future connector under a local user-approved SDK credential chain with a dedicated restricted IAM identity, typically Cost Explorer read actions only (billing permissions and possible request charges must be checked first). Never run against an existing account without approval, never create IAM principals or assume root access.
+- GCP: [Billing export](https://cloud.google.com/billing/docs/how-to/export-data-bigquery). BigQuery storage/queries may incur cost, so use existing authorized files or confirm cost first. No activation.
+- Azure: [Cost Management exports](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-export-acm-data). Use existing authorized export, no storage provisioning.
+- Vercel: [pricing and usage](https://vercel.com/docs/pricing). Supabase: [billing docs](https://supabase.com/docs/guides/platform/billing-on-supabase). Enter your invoice manually or transform authorized exports locally. No dashboard scraping or token entry.
+- Oracle, hosts, databases and self-hosted systems: convert your own invoice and include separate storage, electricity, labor, licensing and transfer costs if known.
+
+Connector candidates (not implemented unless explicitly stated): adapters for provider billing read-only endpoints; normalize data without retaining credential values; capability status, origin/date/currency, per-currency data, pagination, cancellation, limits, no write methods. Local default credential chain only when operator explicitly enables it. Credential storage/vault and cloud read-only access require independent review. No live provider access or paid services are necessary for v0.1.

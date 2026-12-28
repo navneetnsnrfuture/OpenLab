@@ -1,0 +1,31 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      OCL_API_TOKEN: ${OCL_API_TOKEN:?Generate a local token first; see README}
+      OCL_API_HOSTS: api,localhost,127.0.0.1
+    expose: ["8000"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  web:
+    build: ./web
+    environment:
+      OCL_API_TOKEN: ${OCL_API_TOKEN:?Generate a local token first; see README}
+      OCL_API_URL: http://api:8000
+      OCL_WEB_ORIGINS: ${OCL_WEB_ORIGINS:-http://127.0.0.1:3000,http://localhost:3000}
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

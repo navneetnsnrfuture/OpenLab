@@ -1,2 +1,64 @@
 # OpenCostLab
-OpenCostLab — One Platform. Every Cloud. Lower Costs. Open-source local-first cloud cost optimization and developer intelligence by NSNR LAB.
+
+**One Platform. Every Cloud. Lower Costs.**  
+Open-source cloud cost and developer knowledge workspace by **NSNR_LAB**.
+
+OpenCostLab is a local-first, transparent planning tool for developers and small teams. It helps compare technologies, calculate costs from rates you supply, analyze invoices, and model architecture decisions. No mandatory SaaS, AI, Supabase, Firebase, or paid account is required.
+
+## Phase 1 (v0.1)
+
+- Searchable technology directory with 59 entries, use cases, tradeoffs, setup/security and optimization tips, official documentation and pricing/license links.
+- Side-by-side technology comparison.
+- GitHub Repo Explorer: curated use-case presets and custom 1–5 public repository names. Explicit GitHub REST API lookup of stars, update/push dates, archive/disabled state, license and description, 15-minute local metadata cache, search/filter, JSON export. Metadata is not a test of working code; no token or code execution. Rate limits and failures shown honestly.
+- Decimal-based estimate builder with quantity, unit cost, currency, region, date and source for every rate. Optional cost per user and profitability.
+- Validated normalized CSV invoice import, per-currency totals, JSON and spreadsheet-safe CSV export.
+- Variable runtime vs fixed-cost scenario calculator.
+- Rule-based utilization and architecture advice with explicit assumptions. No AI calls, invented prices or automatic provider mutations.
+- Self-hosted, loopback-only Next.js/TypeScript/Tailwind web application and FastAPI engine. Financial data kept in current session; no cloud accounts, credential-entry UI, analytics, telemetry or persistent web database. Optional explicit local SQLite snapshots are available in the CLI. Repo Explorer only makes explicit public metadata requests.
+
+There is **no live universal cloud connector** in v0.1. Provider connections use documented export/import workflows; an optional separate AWS Cost Explorer CLI requires explicit operator confirmation of possible API fees and user-provided read-only access. No cloud calls were made by development tests. The dashboard shows unfilled estimates as unavailable, never synthetic metrics as actual data.
+
+## Quick start (Docker)
+
+Requirements: Docker Engine with Compose plugin, Python 3 to generate a secret (or equivalent secure random generator). Do not publish this MVP to the internet.
+
+```sh
+git clone https://github.com/navneetnsnrfuture/OpenCostLab.git
+cd OpenCostLab
+cp .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"
+# Put the generated value in .env OCL_API_TOKEN. Protect .env (chmod 600 on Unix).
+docker compose up --build
+```
+
+Open <http://127.0.0.1:3000>. The engine is reachable only on the Compose internal service network. The dashboard checks the configured browser origin and passes a server-only local token to the API. This is a **single-user localhost threat model**, not public/multitenant authentication. Stop with `docker compose down`. Inputs are held in web memory; closing or refreshing the page clears them. Export reports before leaving if needed.
+
+## Development
+
+Use Python 3.12+ and Node 22+. See [API contract](docs/cost-engine-api.md) for backend setup and exact requests. For the web:
+
+```sh
+cd web
+npm ci
+npm run lint
+npm run typecheck
+NEXT_TELEMETRY_DISABLED=1 npm run build
+```
+
+Start the engine separately with a generated `OCL_API_TOKEN` and the matching server-only environment variable for the web process; set `OCL_API_URL=http://127.0.0.1:8000`, `OCL_WEB_ORIGINS=http://127.0.0.1:3000`, `NEXT_TELEMETRY_DISABLED=1`. Run `npm run dev` and open 127.0.0.1:3000. Never prefix tokens with NEXT_PUBLIC_. Verify with Python tests and Playwright described in CI.
+
+## Import format
+
+```csv
+date,provider,service,resource_id,region,currency,cost,usage,unit,source
+```
+
+Required first seven fields; last three optional. Dates use YYYY-MM-DD. Currency codes are uppercase ISO-style three-letter identifiers; no conversion and no cross-currency totals. Signed credits/refunds are accepted in billing, not in cost estimates. Prefer redacted resource identifiers, not account numbers, personal data or keys. Import real records from your own provider export; the downloadable template has **no invented billing rows**. Check provider invoices: taxes, credits, rounding and commitments may differ from modeled estimates.
+
+## Security and roadmap
+
+Read [SECURITY.md](SECURITY.md), [architecture](docs/architecture.md), [pricing and scoring](docs/scoring.md), [provider integration notes](docs/providers.md) and [roadmap](docs/roadmap.md). The MVP cannot be assumed secure for internet-facing use; independent threat modeling, security review, audited authentication, authorization, encryption/backup, rate limits and tenant separation are prerequisites. Never store credentials in Git or browser fields. Local engine token is not a provider credential. No provisioning, cloud mutation or paid service activation.
+
+Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Please include provenance, reproducible tests and any important limitations with your changes.
+
+Licensed under [Apache-2.0](LICENSE).
