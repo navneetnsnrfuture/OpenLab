@@ -93,7 +93,7 @@ Use only an existing least-privilege read-only profile scoped to intended billin
       --start YYYY-MM-DD --end YYYY-MM-DD --max-pages 1 \
       --output ~/private-aws-billing.csv --confirm-read-only --accept-api-fees
 
-Date interval ≤31 days, end exclusive, no future dates. Defaults to at most one API page; maximum five explicitly permitted, no automatic retries. The adapter aborts rather than writes a partial report if the next page exceeds the budget. AWS CE UnblendedCost daily aggregated service/region records, including estimated status, no guessed per-resource IDs or combined usage quantities. Output is a new owner-only CSV on POSIX; no overwrite; not encrypted. If the provider emits a numeric format/precision outside the normalized contract, it fails instead of silently rounding. A failed request can still incur charges. The mock tests use no network or real account.
+Date interval ≤31 days, end exclusive, no future dates. Defaults to at most one API page; maximum five explicitly permitted, no automatic retries. The adapter aborts rather than writes a partial report if the next page exceeds the budget. AWS CE UnblendedCost daily aggregated service/region records, including estimated status, no guessed per-resource IDs or combined usage quantities. Output is a new owner-only CSV on POSIX; no overwrite; not encrypted. If the provider emits a numeric format/precision outside the normalized contract, it fails instead of silently rounding. A failed request can still incur charges. The SDK Stubber tests use synthetic credentials and no network or real account.
 
 Vercel, Supabase, GCP and Azure use the normalized manual CSV path in v0.1. No connected provider account, real billing history or automatic data synchronization is asserted. Provider-specific live adapters, least-privilege credential review, independent security audits and vault design are required before network-facing expansion.
 
@@ -102,4 +102,4 @@ Vercel, Supabase, GCP and Azure use the normalized manual CSV path in v0.1. No c
     pip install -r backend/requirements-test.txt
     python -m unittest discover -s backend/tests -v
 
-All fixtures are synthetic. API tests use FastAPI's test client; provider adapter tests use fake paginator responses. Check CI for exact results. A passing test suite is not evidence of an unhackable service or a successful live AWS call.
+All fixtures are synthetic. API tests use FastAPI's test client; provider adapter tests use botocore Stubber responses (no provider requests). Check CI for exact results. A passing test suite is not evidence of an unhackable service or a successful live AWS call.
