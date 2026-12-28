@@ -26,13 +26,16 @@ def fetch_records(client, start: date, end: date, max_pages: int) -> list[Billin
     validate_window(start, end)
     if not 1 <= max_pages <= 5:
         raise ValueError("Page limit must be 1–5.")
-    paginator = client.get_paginator("get_cost_and_usage")
+    # botocore does not expose a paginator for CE GetCostAndUsage; its documented
+    # NextPageToken field supports bounded continuation. Explicit cap prevents extra requests.
     rows = []
-    pages = paginator.paginate(TimePeriod={"Start": start.isoformat(), "End": end.isoformat()},
-                               Granularity="DAILY", Metrics=["UnblendedCost"],
-                               GroupBy=[{"Type": "DIMENSION", "Key": "SERVICE"},
-                                        {"Type": "DIMENSION", "Key": "REGION"}])
-    for index, page in enumerate(pages, 1):
+    query = {"TimePeriod": {"Start": start.isoformat(), "End": end.isoformat()},
+             "Granularity": "DAILY", "Metrics": ["UnblendedCost"],
+             "GroupBy": [{"Type": "DIMENSION", "Key": "SERVICE"},
+                         {"Type": "DIMENSION", "Key": "REGION"}]}
+    seen_tokens = set()
+    for index in range(1, max_pages + 1):
+        page = client.get_cost_and_usage(**query)
         for period in page["ResultsByTime"]:
             for group in period.get("Groups", []):
                 service, region = group["Keys"]
@@ -48,8 +51,15 @@ def fetch_records(client, start: date, end: date, max_pages: int) -> list[Billin
                 if len(rows) > MAX_RECORDS:
                     raise ValueError("Too many records. Use a shorter date range.")
         # Stop BEFORE another chargeable request if the approved page budget is exhausted.
-        if page.get("NextPageToken") and index >= max_pages:
+        token = page.get("NextPageToken")
+        if not token:
+            break
+        if index >= max_pages:
             raise ValueError("Page cap exceeded; no partial CSV written. Choose a shorter date range.")
+        if token in seen_tokens:
+            raise ValueError("Provider repeated a page token; no partial report written.")
+        seen_tokens.add(token)
+        query["NextPageToken"] = token
     if not rows:
         raise ValueError("No billing records returned; not a zero-cost result.")
     return rows
