@@ -50,6 +50,7 @@ class ApiTests(unittest.TestCase):
             ({"Sec-Fetch-Site": "same-origin"}, 403),
             ({"Host": "attacker.example"}, 400),
             ({"Host": "testserver:99999"}, 400),
+            ({"Host": "testserver:" + "9" * 5000}, 400),
         ]:
             with self.subTest(headers=headers):
                 self.assertEqual(self.post("calculate", {}, headers=headers).status_code, status)
@@ -65,7 +66,7 @@ class ApiTests(unittest.TestCase):
         # Iterator request has chunked transfer and no advertised Content-Length.
         self.assertEqual(self.client.post(url, content=iter([b"x" * BODY_LIMIT, b"x"]),
                          headers=AUTH | {"Content-Type": "application/json"}).status_code, 413)
-        for raw in ('{"cost":1,"cost":2}', '{"nan":NaN}', '{', '[]'):
+        for raw in ('{"cost":1,"cost":2}', '{"nan":NaN}', '{', '[]', r'{"name":"\ud800"}', '{"nested":' + '[' * 20 + '0' + ']' * 20 + '}'):
             self.assertEqual(self.client.post(url, content=raw, headers=AUTH | {"Content-Type":"application/json"}).status_code, 400)
 
     def test_calculate_exact_money_profit_and_provenance(self):

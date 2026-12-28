@@ -35,6 +35,22 @@ def reject_constant(_value):
     raise ValueError("nonfinite JSON constant")
 
 
+def validate_json_shape(value):
+    """Reject invalid Unicode escapes and deeply nested JSON before validation/serialization."""
+    pending = [(value, 0)]
+    while pending:
+        node, depth = pending.pop()
+        if depth > 16:
+            raise ValueError("JSON nested too deeply")
+        if isinstance(node, str):
+            node.encode("utf-8", errors="strict")
+        elif isinstance(node, dict):
+            pending.extend((item, depth + 1) for pair in node.items() for item in pair)
+        elif isinstance(node, list):
+            pending.extend((item, depth + 1) for item in node)
+
+
+
 class LocalApiGate:
     """Host/auth/origin checks and bounded body reads before parsing user input."""
 
@@ -67,7 +83,7 @@ class LocalApiGate:
         except UnicodeDecodeError:
             return await fail(400, "Invalid host.")
         base, sep, port = host_name.partition(":")
-        if base not in self.hosts or (sep and (not port.isdigit() or not 1 <= int(port) <= 65535)):
+        if base not in self.hosts or (sep and (not port.isdigit() or len(port) > 5 or not 1 <= int(port) <= 65535)):
             return await fail(400, "Invalid host.")
 
         if scope["method"] == "GET" and scope["path"] == "/health":
@@ -111,6 +127,7 @@ class LocalApiGate:
             parsed = json.loads(body.decode("utf-8"), object_pairs_hook=no_duplicates, parse_constant=reject_constant)
             if not isinstance(parsed, dict):
                 raise ValueError
+            validate_json_shape(parsed)
         except (ValueError, UnicodeDecodeError, RecursionError):
             return await fail(400, "Invalid JSON object.")
         # Hand the validated, bounded body to FastAPI exactly once.
