@@ -102,3 +102,7 @@ Source security preflight narrow static policy/network/container/asset/credentia
 ## Local logical schema comparison — 2026-12-29
 
 Bounded sanitized schema JSON version 1 before/proposed diff with identifier/reference/duplicate-key checks and explicit potential breaking table/column/logical type/default/nullability/PK/index/FK changes. [CI 52423839167](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423839167). No SQL, database mutations, exact dialect compatibility or actual migration.
+
+## Actual local PostgreSQL metadata-only connector — 2026-12-29
+
+Optional direct loopback PostgreSQL CLI, pinned psycopg, scoped restricted role, verified read-only transaction and fixed catalog metadata queries, no table data/arbitrary SQL/remote hosts/credentials in web. [8 exact actual isolated PostgreSQL 18.7 tests, CI 52424607693](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424607693). Synthetic local cluster only, no user DB/cloud access, no remote transport-security or universal DB compatibility claim.

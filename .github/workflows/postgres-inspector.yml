@@ -1,0 +1,50 @@
+name: Local PostgreSQL metadata inspector
+on:
+  push:
+    paths:
+      - 'tools/postgres*'
+      - 'tools/tests/test_postgres_inspect.py'
+      - '.github/workflows/postgres-inspector.yml'
+  pull_request:
+    paths:
+      - 'tools/postgres*'
+      - 'tools/tests/test_postgres_inspect.py'
+      - '.github/workflows/postgres-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/postgres-requirements.txt
+      - run: python -m pip check
+      - name: Install isolated PostgreSQL runtime
+        run: |
+          if ! compgen -G '/usr/lib/postgresql/*/bin/initdb' >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq postgresql
+          fi
+          ls /usr/lib/postgresql/*/bin/initdb
+      - name: Run synthetic role tests over direct loopback
+        env:
+          OPENLAB_POSTGRES_TEST: '1'
+        run: |
+          set -eu
+          pg=$(dirname "$(find /usr/lib/postgresql -path '*/bin/initdb' | sort -V | tail -1)")
+          fixture=$(mktemp -d)
+          trap '"$pg/pg_ctl" -D "$fixture/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$fixture"' EXIT
+          printf '%s\n' fixture-password-only > "$fixture/pw"
+          chmod 600 "$fixture/pw"
+          "$pg/initdb" -D "$fixture/data" --username=fixtureadmin --pwfile="$fixture/pw" --auth-host=scram-sha-256 --auth-local=trust >/dev/null
+          "$pg/pg_ctl" -D "$fixture/data" -l "$fixture/log" -o "-p 55432 -h 127.0.0.1 -k $fixture" -w start
+          "$pg/createdb" -h "$fixture" -p 55432 -U fixtureadmin fixturedb
+          "$pg/postgres" --version
+          python -m unittest -v tools.tests.test_postgres_inspect
