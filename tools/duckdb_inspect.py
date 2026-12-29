@@ -97,11 +97,13 @@ def _verify_config(conn):
              'autoinstall_known_extensions','autoload_known_extensions','allow_extension_repositories',
              'allow_persistent_secrets','allow_unredacted_secrets','threads','memory_limit',
              'max_temp_directory_size','max_execution_time',
-             'allowed_paths','allowed_directories','lock_configuration')""").fetchall()
+             'lock_configuration')""").fetchall()
     actual = dict(rows)
     expected = {k:v for k,v in CONFIG.items() if k not in ("memory_limit","max_temp_directory_size")}
-    expected.update({"allowed_paths":"[]","allowed_directories":"[]","lock_configuration":"true",
+    expected.update({"lock_configuration":"true",
                      "memory_limit":"128.0 MiB","max_temp_directory_size":"0 bytes"})
+    if conn.execute("SELECT system.main.current_setting('allowed_paths'), system.main.current_setting('allowed_directories')").fetchone() != ([],[]):
+        raise InspectError("DuckDB file-system allowlists are not empty.")
     mismatch = [name for name,value in expected.items() if actual.get(name) != value]
     if mismatch:
         raise InspectError("DuckDB controls could not be verified: " + ", ".join(mismatch))
