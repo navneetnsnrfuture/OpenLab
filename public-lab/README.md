@@ -71,3 +71,6 @@ Exact previous eager application measured with instrumentation only ([baseline C
 | HTML document decoded bytes | 58,253 | 57,853 |
 
 Browser regression includes all existing tools, search and data state across selections, plus a deliberate optional module network failure and explicit retry. The site loads optional tools when selected, so total bytes after opening every tool are not claimed lower. Initial-load evidence JSON is uploaded with screenshots.
+
+### Declared project stack review
+Static review optional lazy subtool maps sanitized npm package.json direct dependency declarations and exact pinned Python requirements to 46 curated official source-backed categories/review prompts, across six use cases. Unknown declarations are counts only; script names are known names only, no raw bodies/specs/URLs or private package names echoed. Filter recognized components by ecosystem/category/text, explicit full JSON export; no repo fetch, installation, code-use inference, actual bill, licensing, successful build or security proof. No provider account/network action.
