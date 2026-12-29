@@ -8,5 +8,5 @@ test("measure clean initial workspace JavaScript and advanced route load",async(
  const mobile=page.getByLabel("Workspace section");if(await mobile.isVisible())await mobile.selectOption("Database metadata");else await page.getByRole("navigation").getByRole("button",{name:"Database metadata",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Inspect database metadata."})).toBeVisible();await page.waitForLoadState("networkidle");await Promise.all([...pending]);const after=measure();
  console.log("OPENLAB_LOAD_PROFILE "+JSON.stringify({project:testInfo.project.name,first,after}));
- expect(first.js_responses).toBeGreaterThan(0);expect(first.decoded_js_bytes).toBeGreaterThan(0);expect(after.metadata_code).toBe(true);
+ expect(first.metadata_code).toBe(false);expect(first.price_code).toBe(false);expect(after.js_responses).toBeGreaterThan(first.js_responses);expect(first.js_responses).toBeGreaterThan(0);expect(first.decoded_js_bytes).toBeGreaterThan(0);expect(after.metadata_code).toBe(true);
 });
