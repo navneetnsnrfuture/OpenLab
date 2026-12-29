@@ -150,6 +150,9 @@ export const workspaceGroups=[
         "json jwt uuid cron docker http toolkit"
       ],
       ["API contract review","⌘","openapi swagger api paths methods security declarations"],
+      ["Cloud permissions","◇","aws gcp azure iam rbac roles policy authorization static wildcard"],
+      ["Diagnostic reports","◎","local certificate tls ssl http hardware cpu ram diagnostic report metadata"],
+      ["DNS record review","◎","domain DNS normalized records A AAAA CNAME MX TTL static"],
       [
         "Static review",
         "◇",
@@ -198,6 +201,7 @@ export const workspaceGroups=[
         "automation threshold dry run budget"
       ],
       ["Local agent plan","⌁","rust offline local agent dry run validation plan permissions"],
+      ["Signed manifest verification","◇","ed25519 recipe signature manifest public key fingerprint offline verification"],
       [
         "Recipe desk",
         "▣",

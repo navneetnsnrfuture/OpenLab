@@ -1,0 +1,1 @@
+export interface CloudPermissionReview{kind:string;provider:string;document_kind:string;counts:Record<string,number|null>;findings:{id:string;label:string;count:number;action:string}[];notes:string[];official_sources:string[]};export function reviewCloudPermission(provider:string,textInput:string):CloudPermissionReview;
