@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          image=ghcr.io/opentofu/opentofu:1.12.13-minimal
+          image=ghcr.io/opentofu/opentofu@sha256:7ef3f8e7cef9ea30b53e27a00ddfd9029a03153e45f1135ab0181a7a09de4309
           docker pull "$image"
           docker image inspect "$image" --format '{{index .RepoDigests 0}}'
           work=$(mktemp -d)
