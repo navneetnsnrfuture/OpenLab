@@ -15,6 +15,16 @@ SECRET_MARKERS = (
 )
 class PreflightError(ValueError): pass
 
+STALE_LINK = re.compile(r"https?://(?:www\.)?open\.nsnrfuture\.com(?:[/:?#]|$)|https?://github\.com/navneetnsnrfuture/OpenCostLab(?:[/?#]|$)", re.I)
+def validate_brand_links(readme: str, public_html: str, documents=()):
+    if "https://openlab.nsnrfuture.com/" not in readme or "https://github.com/navneetnsnrfuture/OpenLab.git" not in readme:
+        raise PreflightError("Canonical README link or clone URL missing.")
+    if '<link rel="canonical" href="https://openlab.nsnrfuture.com/lab">' not in public_html:
+        raise PreflightError("Public canonical metadata changed.")
+    if any(STALE_LINK.search(text) for text in (readme, public_html, *documents)):
+        raise PreflightError("Removed hostname or repository link remains in current public source/docs.")
+
+
 def read_bounded(path: Path) -> bytes:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_ASSET:
         raise PreflightError("Missing, linked or oversized expected release file.")
@@ -38,6 +48,7 @@ def static_assets(root: Path):
         if p.suffix.lower() in TEXT:
             try: txt=data.decode("utf-8")
             except UnicodeError: raise PreflightError("Invalid UTF-8 public source.") from None
+            if STALE_LINK.search(txt): raise PreflightError("Removed hostname or repository link remains in public asset.")
             if any(pattern.search(txt) for pattern in SECRET_MARKERS): raise PreflightError("Potential credential marker in public source; inspect locally.")
             if re.search(r"\bNEXT_PUBLIC_[A-Z0-9_]*(?:TOKEN|SECRET|PASSWORD|KEY)\b",txt): raise PreflightError("Potential public credential environment binding.")
         result.append({"path":"lab/"+rel.as_posix(),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
@@ -78,6 +89,9 @@ def validate_local_compose(text: str):
 
 def run(root: Path):
     assets=static_assets(root)
+    docs=sorted((root/'docs').rglob('*.md'))
+    if len(docs)>250: raise PreflightError('Docs count exceeds preflight bound.')
+    validate_brand_links(read_bounded(root/'README.md').decode('utf-8'),read_bounded(root/'public-lab/lab/index.html').decode('utf-8'),[read_bounded(path).decode('utf-8') for path in docs])
     config=read_bounded(root/"public-lab"/"vercel.json")
     validate_public_config(config.decode("utf-8"))
     local=read_bounded(root/"compose.yaml")
@@ -90,7 +104,7 @@ def run(root: Path):
     for rel in required:
         raw=read_bounded(root/rel)
         locks.append({"path":rel,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
-    return {"kind":"openlab_source_release_preflight","status":"passed reviewed static checks","public_assets":assets,"public_config_sha256":hashlib.sha256(config).hexdigest(),"dependency_file_hashes":locks,"limitations":["Exact reviewed configuration checks and narrow common credential marker screen only, not an exhaustive secret scan, penetration test, installed artifact SBOM, independent security audit or signature.","Hashes identify source bytes in this repository, not deployed bytes or provenance signatures. Never infer production safety from this report.","No network, provider call, user files, credentials, deployment or scanning outside the explicit release paths. Existing CI runtime/browser tests are separate."]}
+    return {"kind":"openlab_source_release_preflight","status":"passed reviewed static checks","canonical_public_url":"https://openlab.nsnrfuture.com/lab","public_assets":assets,"public_config_sha256":hashlib.sha256(config).hexdigest(),"dependency_file_hashes":locks,"limitations":["Exact reviewed configuration checks and narrow common credential marker screen only, not an exhaustive secret scan, penetration test, installed artifact SBOM, independent security audit or signature.","Hashes identify source bytes in this repository, not deployed bytes or provenance signatures. Never infer production safety from this report.","No network, provider call, user files, credentials, deployment or scanning outside the explicit release paths. Existing CI runtime/browser tests are separate."]}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

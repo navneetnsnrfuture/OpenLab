@@ -1,7 +1,7 @@
 import unittest
 import tempfile
 from pathlib import Path
-from tools.release_preflight import static_assets,validate_public_config,validate_local_compose,run,PreflightError
+from tools.release_preflight import static_assets,validate_public_config,validate_local_compose,validate_brand_links,run,PreflightError
 
 ROOT=Path(__file__).resolve().parents[2]
 class PreflightTests(unittest.TestCase):
@@ -10,6 +10,13 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(a,b)
         self.assertTrue(any(x["path"]=="lab/index.html" for x in a["public_assets"]))
         self.assertEqual(len(a["dependency_file_hashes"]),4)
+    def test_canonical_links_and_removed_hostname_refusal(self):
+        readme="https://openlab.nsnrfuture.com/ https://github.com/navneetnsnrfuture/OpenLab.git"
+        html='<link rel="canonical" href="https://openlab.nsnrfuture.com/lab">'
+        validate_brand_links(readme,html,["Current source."])
+        for old in ("https://open."+"nsnrfuture.com/lab","https://github.com/navneetnsnrfuture/"+"OpenCostLab"):
+            with self.assertRaises(PreflightError): validate_brand_links(readme,html,[old])
+        with self.assertRaises(PreflightError): validate_brand_links(readme,html.replace("openlab.","open."))
     def test_public_config_rejects_policy_widening_and_runtime(self):
         c=(ROOT/"public-lab/vercel.json").read_text()
         validate_public_config(c)

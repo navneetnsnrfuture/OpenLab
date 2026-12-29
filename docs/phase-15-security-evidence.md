@@ -14,3 +14,5 @@
 | Operations | No write execution, automation/migration/failure tests only declarative planning. No production incident response, privileged audit trail, restore drills, multi-account auth or operational kill switch yet. |
 
 Independent threat modeling and an ASVS2-aligned assessment covering actual application and deployment are required before any privileged internet-facing product. No unresolved critical security findings should be waived for publication. Public static low-risk scope is not equivalent to private multi-user readiness.
+
+Canonical-link regression now also validates current README clone/home URLs, exact public canonical metadata, and rejects removed hostname/repository links in current public assets/docs; actual [CI 52440404376](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52440404376). Narrow source check only, not DNS/TLS/branding ownership validation.
