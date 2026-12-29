@@ -1,7 +1,9 @@
 # OpenLab
 
-**One Platform. Every Cloud. Lower Costs.**  
+**One Platform. Every Cloud. Endless Possibilities.**  
 Open-source cloud cost and developer knowledge workspace by **NSNR_LAB**.
+
+[Master specification v1.0](docs/master-specification.md) · [Implementation coverage matrix](docs/coverage-matrix.md)
 
 OpenLab is a local-first, transparent planning tool for developers and small teams. It helps compare technologies, calculate costs from rates you supply, analyze invoices, and model architecture decisions. No mandatory SaaS, AI, Supabase, Firebase, or paid account is required.
 
@@ -66,3 +68,5 @@ Read [SECURITY.md](SECURITY.md), [architecture](docs/architecture.md), [pricing 
 Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Please include provenance, reproducible tests and any important limitations with your changes.
 
 Licensed under [Apache-2.0](LICENSE).
+
+**OpenLab — Built for Developers. Open for Everyone.**
