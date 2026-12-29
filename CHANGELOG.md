@@ -62,3 +62,7 @@ Actual Rust CLI validates closed declarative stdin dry-run plans with exact oper
 ## Offline component inspection — 2026-12-29
 
 Local npm lock inventory, omitted-entry and occurrence counts, component-only unsigned CycloneDX draft, supplied OSV explicit listed version comparison with unsupported/ranges/withdrawn counts and no false safety claim. [CI 52420702853](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420702853) synthetic desktop/mobile, unit and local build. No code execution, credentials, actual CVE retrieval or full SBOM assurance.
+
+## Public scale and dataset tools — 2026-12-29
+
+Public optional 100–1m hypothetical scale planner and actual sanitized CSV local dataset inspection now use exact verified local pure cores. Desktop/mobile synthetic test with manual source-dated rates, unknown throughput/cost, actual selected local CSV, type profiles, duplicates, literal filter/pagination and formula-safe visible export. [CI 52420827881](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420827881), canonical HTTPS Vercel READY. No remote database, private account, upload, provider action or external API except existing explicit public GitHub metadata.

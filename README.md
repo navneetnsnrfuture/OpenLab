@@ -81,12 +81,12 @@ Use browser-local exact decimal calculations for measured electricity/runtime/ha
 
 ### Verified local provider guidance, scale planning, charts
 
-Prepare a scoped, non-executed import checklist for 17 providers (only optional separate local AWS CLI mock tested), then open real explicit billing mapping. Model five growth scenarios from measured workload rates and fixed/variable costs, explicit daily/monthly/annual and cost/user. Actual billing charts show observed per-currency net costs, missing months and net credits. Local mobile quick navigation and self-hosted licensed Latin Poppins. [Readiness/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419477968), [scale/fonts CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419487125), [combined chart CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419689607). No cloud requests, account credentials, actual infrastructure or guarantees.
+Prepare a scoped, non-executed import checklist for 17 providers (only optional separate local AWS CLI mock tested), then open real explicit billing mapping. Model five growth scenarios from measured workload rates and fixed/variable costs, explicit daily/monthly/annual and cost/user. Actual billing charts show observed per-currency net costs, missing months and net credits. Local mobile quick navigation and self-hosted licensed Latin Poppins. [Readiness/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419477968), [scale/fonts CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419487125), [combined chart CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419689607). No cloud requests, account credentials, actual infrastructure or guarantees. Public scale planning also live and [verified](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420827881).
 
 
 ### Verified local table inspection
 
-Upload/paste authorized sanitized CSV sample and inspect actual column type hints, empty/distinct counts, possible unique candidates, duplicates, literal filters and text sort, preview pagination, profile-only JSON and current visible-row spreadsheet-safe CSV. [CI 52420028981](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420028981). No remote database connection or SQL execution; public equivalent awaits independent release.
+Upload/paste authorized sanitized CSV sample and inspect actual column type hints, empty/distinct counts, possible unique candidates, duplicates, literal filters and text sort, preview pagination, profile-only JSON and current visible-row spreadsheet-safe CSV. [CI 52420028981](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420028981). No remote database connection or SQL execution; public equivalent is live and [verified](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420827881) with browser-only CSV file selection.
 
 
 ### Local Rust agent prototype (dry-run only)
