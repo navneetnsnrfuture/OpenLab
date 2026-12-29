@@ -73,3 +73,5 @@ import './schema-diff.test.mjs';
 import './dependency-inventory.test.mjs';
 
 import './public-project-workspace.test.mjs';
+
+import {deploymentRecipe,allRecipePairs} from './lab/deployment-recipe.mjs';test('all 36 public practical walkthrough pairs resolve real source guides and explicit unsupported capabilities',()=>{const pairs=allRecipePairs();assert.equal(pairs.length,36);for(const pair of pairs){const r=deploymentRecipe(pair.project,pair.provider),provider=providers.find(p=>p.name===pair.provider);assert.ok(r.local_steps.length>0&&r.provider_steps.length>0&&r.advanced_steps.length>0);assert.equal(r.provider,provider.name);assert.ok(r.rows.length>0);for(const row of r.rows){assert.equal(row.coverage,row.services.length?'guide_available':'separate_design_required');if(['payment','maps','telephony','gpu','realtime','externaldata'].includes(row.capability))assert.equal(row.coverage,'separate_design_required');for(const s of row.services){assert.ok(provider.services.some(x=>x[0]===s.name&&x[4]===s.docs));assert.equal(new URL(s.docs).protocol,'https:')}}}assert.throws(()=>deploymentRecipe('website','AWS'));assert.throws(()=>deploymentRecipe('bad','AWS'));});
