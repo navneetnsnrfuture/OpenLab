@@ -138,4 +138,9 @@ Bounded sanitized logical schema JSON before/proposed diff, table/column/types/n
 
 Optional local CLI with pinned psycopg dependency, explicit restricted read-only role and direct 127.0.0.1 TCP connection to an operator-authorized local PostgreSQL instance. Fixed scoped catalog metadata queries only, no table rows, arbitrary SQL, remote hosts, cloud credentials, elevated role/membership/write grants, or web credential collection. [8 actual isolated PostgreSQL tests, CI 52424607693](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424607693). Read [scope and local auth setup](docs/phase-postgres-inspector.md); no TLS or remote Supabase connectivity claimed. Test data synthetic only, no user database accessed.
 
+
+### Actual session project workspace
+
+Create up to 20 project plans using real wizard types; editable task board, self-reported per-environment readiness, explicit save, strict versioned JSON export/import, and open saved context in actual Build My Project wizard. Input preserved across local tab navigation. [CI 52424698136](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424698136) tests actual create/edit/save/wizard/retain/export/import desktop/mobile. Browser session only; no deployment, cloud operations, independently verified status or credentials.
+
 **OpenLab — Built for Developers. Open for Everyone.**

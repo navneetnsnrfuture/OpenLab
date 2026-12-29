@@ -110,3 +110,7 @@ Optional direct loopback PostgreSQL CLI, pinned psycopg, scoped restricted role,
 ## Public compact workspace navigation — 2026-12-29
 
 Four public workspace tool groups, five mobile bottom shortcuts, remembered selected tab, visible tab keyboard arrows/Home/End, 24 actual tool intent search entries (207 total), exact destination control/heading focus. White Poppins wizard remains primary. [Desktop 1366, mobile 390 and narrow 320 full regression CI 52424440314](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424440314); private local CI and source boundary preflight separately green. HTTPS deployed. No new data/network/backend.
+
+## Session project workspace and wizard continuity — 2026-12-29
+
+Local actual bounded project plans, editable custom tasks/status and environment readiness self-reported, versioned manifest export/import with duplicate-key/unknown-field validation and replacement confirmation, opens saved context in actual wizard and retains in-session inputs across all tabs. [CI 52424698136](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424698136). No cloud deployment or verified release status.
