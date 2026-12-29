@@ -5,7 +5,7 @@ Open-source cloud cost and developer knowledge workspace by **NSNR_LAB**.
 
 OpenLab is a local-first, transparent planning tool for developers and small teams. It helps compare technologies, calculate costs from rates you supply, analyze invoices, and model architecture decisions. No mandatory SaaS, AI, Supabase, Firebase, or paid account is required.
 
-**Public project website and browser-only estimator:** [open.nsnrfuture.com/lab](https://openlab.nsnrfuture.com/). This static surface is separate from the localhost cost engine and does not expose private APIs or cloud credentials.
+**Public project website and browser-only estimator:** [openlab.nsnrfuture.com](https://openlab.nsnrfuture.com/). This static surface is separate from the localhost cost engine and does not expose private APIs or cloud credentials.
 
 ## Verified local releases: Phase 1–4 and v0.3 bounded starters
 
