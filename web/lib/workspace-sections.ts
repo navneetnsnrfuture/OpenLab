@@ -39,6 +39,7 @@ export const workspaceGroups=[
         "◉",
         "budget mapping trends gross net credits"
       ],
+      ["Billing comparison","⇄","before after observed bill comparison cost change net credits variance"],
       [
         "Resource review",
         "▦",
@@ -151,6 +152,7 @@ export const workspaceGroups=[
       ["API contract review","⌘","openapi swagger api paths methods security declarations"],
       ["Cloud permissions","◇","aws gcp azure iam rbac roles policy authorization static wildcard"],
       ["Diagnostic reports","◎","local certificate tls ssl http hardware cpu ram diagnostic report metadata"],
+      ["DNS record review","◎","domain DNS normalized records A AAAA CNAME MX TTL static"],
       [
         "Static review",
         "◇",
