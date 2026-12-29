@@ -46,3 +46,6 @@ Optional collapsed step-three wizard walkthrough maps all 12 public products × 
 
 ### Coverage & roadmap
 Optional More/Advanced link and global search open a dated actual scope register: public browser-tested modules, local-only tested modules with exact CI evidence, and planned/security-gated items without unsupported test claims. Links to per-scope docs, coverage matrix, 15-phase plan and repository setup. No completion percentage, no universal provider claims, no independent audit claim. Status is a documentation snapshot, not live system monitoring.
+
+### Community text recipes and OpenAPI declarations
+Advanced recipe library has 12 curated text checklists with actual OpenLab docs; filters, memory-only collection, authorized single recipe import, explicit JSON export. Imported source/license claims unverified, imported text never executes and source URLs not opened. Static review includes collapsible sanitized OpenAPI 3.0/3.1 JSON contract metadata, declared security/response prompts and export. Generic paths only; no remote refs/requests, server auth verification or actual API testing. Search opens exact available subtools.
