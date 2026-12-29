@@ -1,3 +1,4 @@
+import {openToolFromSearch} from './workspace.mjs';
 import {formatJson,decodeJwt,generateUuid,validateUuid,explainCron,reviewDockerfile,reviewHttpHeaders} from './devtools.mjs';
 import {AI_GPU_DIRECTORY_NOTICE,searchAiGpuDirectory} from './devtools-model-directory.mjs';
 const by=id=>document.getElementById(id),el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);if(cls)x.className=cls;return x};
@@ -11,4 +12,4 @@ function findings(r,v){r.append(el('p',v.total_findings+' static review prompts'
 tool('docker',(s,r)=>findings(r,reviewDockerfile(s)));tool('http',(s,r)=>findings(r,reviewHttpHeaders(s)));
 by('model-notice').textContent=AI_GPU_DIRECTORY_NOTICE;
 function models(){const matches=searchAiGpuDirectory(by('model-query').value,by('model-category').value);by('model-count').textContent=matches.length+' curated references';by('model-results').replaceChildren(...matches.map(m=>{const c=el('article',undefined,'card'),a=el('a','Official source ↗');a.href=m.source_url;a.target='_blank';a.rel='noopener noreferrer';c.append(el('span',m.category,'badge'),el('h3',m.name),el('p',m.provider,'muted'),el('p',m.purpose),el('p',m.memory_note),el('p',m.cost_note,'note'),a);return c}))}
-by('model-query').oninput=models;by('model-category').onchange=models;by('model-cost-link').onclick=()=>{by('tab-finance').click();by('finance-tool').value='ai';by('finance-tool').dispatchEvent(new Event('change'));by('finance-tool').focus()};models();
+by('model-query').oninput=models;by('model-category').onchange=models;by('model-cost-link').onclick=()=>openToolFromSearch({tool:'finance',finance:'ai',focus:'finance-tool'});models();

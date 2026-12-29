@@ -65,3 +65,5 @@ body{background:var(--bg)}.brand .mint{color:var(--text)}.mark{background:#000;b
 .subtool{margin:22px 0 8px;border-top:1px solid var(--border);padding:16px 0 0;min-width:0}.subtool>summary{font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px}.subtool details{margin:10px 0}.subtool .tool-output{white-space:pre-wrap;overflow-wrap:anywhere}
 
 #workspace-status-link[hidden]{display:none!important}#workspace-status-link{margin:0 0 18px}.status-groups button{min-height:44px}#status-results .card h3{overflow-wrap:anywhere}#status-results .source-list{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+
+.tool-load{padding:12px;border:1px solid var(--border);border-radius:10px;margin:12px 0;background:var(--surface)}.tool-load[hidden],#tool-load-retry[hidden]{display:none!important}.tool-load p{margin:0 0 8px;font-size:13px;color:var(--text)}

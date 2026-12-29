@@ -55,3 +55,19 @@ Optional Costs tool imports only the sanitized output reports of local AWS regio
 
 ### Python pinned declaration review
 Static review has an optional sanitized requirements text tool. Conservative exact name==version declarations only, normalized names, conflicting versions and omitted-line categories, non-evidential SDK/framework hints; no resolution/installation/actual dependency tree. Optional supplied public OSV PyPI exact retained-string matching only, no PEP440 equivalence, ranges/events/withdrawals or current vulnerability status. Zero matches is not evidence of safety. Explicit JSON export; no private names/URLs/credentials, source execution or network. Existing npm manifest and component/advisory JSON parsers reject decoded duplicate keys and bound structure within existing byte limits.
+
+### Initial load optimization
+Optional advanced-tool code is loaded on selecting the tool, using fixed same-origin module paths. Wizard and guide/search remain immediately available; while a tool loads its controls are inert. Network import failure exposes an explicit bounded retry; other tools and memory inputs remain available. Non-network initialization failures advise saving/exporting before reload. The browser regression records real local ResourceTiming initial request/decoded JavaScript/transfer bytes on 1366, 390 and 320 viewports. Controlled byte/count comparison only, no live latency or device performance promise.
+
+#### Measured initial-load evidence
+Exact previous eager application measured with instrumentation only ([baseline CI 52436340983](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52436340983)) versus lazy optional modules ([candidate CI 52436572495](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52436572495)). Same uncompressed localhost server, Chromium and fresh 1366/390/320 viewport contexts; each viewport produced the same counters. ResourceTiming counts/bytes only, not live CDN/device latency.
+
+| Metric | Eager | Lazy |
+|---|---:|---:|
+| Initial JavaScript requests | 52 | 22 |
+| Initial decoded JavaScript bytes | 404,017 | 202,744 |
+| All initial subresource requests | 57 | 27 |
+| All initial subresource transfer bytes | 530,359 | 320,330 |
+| HTML document decoded bytes | 58,253 | 57,853 |
+
+Browser regression includes all existing tools, search and data state across selections, plus a deliberate optional module network failure and explicit retry. The site loads optional tools when selected, so total bytes after opening every tool are not claimed lower. Initial-load evidence JSON is uploaded with screenshots.
