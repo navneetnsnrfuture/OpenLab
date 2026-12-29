@@ -28,3 +28,6 @@ Lossless bounded JSON preserves exact number lexemes and rejects duplicate decod
 
 ### Free-tier planning and declared what-if models
 Optional browser-local zero-budget estimate with 1–10 explicit charge components, manual verified recurring allowances/overage, account eligibility and dated source links, fixed charges and one-time eligible credit only in the selected month. Annual gross excludes credit. No guaranteed free service. Declared hard dependencies only (not real health); offline before/after request, cache, storage and pricing comparisons with unknowns preserved. No infrastructure, provider requests, telemetry or deployment.
+
+### Observed samples (browser-local)
+Sanitized JSON Lines with only UTC timestamp, generic service label, integer HTTP status and decimal duration yields aggregated observed sample latency (nearest rank) and HTTP status proportions; no actual uptime or telemetry. Sanitized metrics CSV (up to 500 rows) reviews observed CPU/RAM average and peak, runtime and cost, with optional equivalent manually sourced replacement. Per-currency unknown totals and partial subtotals are distinct; review heuristics never imply safe resizing or realized savings. Local file selection/paste, filters, and explicit full analysis JSON download. No private account, endpoint, live provider or data upload.
