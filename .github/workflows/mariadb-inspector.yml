@@ -1,0 +1,43 @@
+name: Local MariaDB metadata inspector
+on:
+  push:
+    paths:
+      - 'tools/mariadb*'
+      - 'tools/tests/test_mariadb_inspect.py'
+      - '.github/workflows/mariadb-inspector.yml'
+  pull_request:
+    paths:
+      - 'tools/mariadb*'
+      - 'tools/tests/test_mariadb_inspect.py'
+      - '.github/workflows/mariadb-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-mariadb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/mariadb-requirements.txt
+          python -m pip check
+      - name: Synthetic local MariaDB 11.8
+        env:
+          OPENLAB_MARIADB_TEST: '1'
+        run: |
+          set -eu
+          fixture=openlab-mariadb-test
+          trap 'docker rm -f "$fixture" >/dev/null 2>&1 || true' EXIT
+          docker run --rm -d --name "$fixture" --network host -e MARIADB_ROOT_PASSWORD=fixture-password-only -e MARIADB_ROOT_HOST=127.0.0.1 mariadb:11.8 --bind-address=127.0.0.1 --port=53306 --skip-name-resolve
+          for i in $(seq 1 60); do
+            if docker exec "$fixture" mariadb-admin -h 127.0.0.1 -P 53306 -u root -pfixture-password-only ping --silent 2>/dev/null; then break; fi
+            sleep 1
+          done
+          docker exec "$fixture" mariadb-admin -h 127.0.0.1 -P 53306 -u root -pfixture-password-only ping --silent
+          docker exec "$fixture" mariadb --version
+          python -m unittest -v tools.tests.test_mariadb_inspect
