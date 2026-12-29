@@ -180,14 +180,31 @@ class SQLiteInspectorTests(unittest.TestCase):
                 self.assertEqual(reader.policy.preview, None)
                 # Active preview permits only exactly scoped read columns.
                 reader.policy.preview = ("parents", frozenset({"id"}))
+                # Trace only this known synthetic fixture if the narrow policy fails.
+                denied_actions = []
+                def trace(action, first, second, db, source):
+                    decision = reader.policy(action, first, second, db, source)
+                    if decision != sqlite3.SQLITE_OK:
+                        denied_actions.append((action, first, second, db, source))
+                    return decision
+                con.set_authorizer(trace)
                 try:
-                    self.assertEqual(con.execute("SELECT id FROM main.parents LIMIT 1").fetchone(), (1,))
+                    try:
+                        row = con.execute("SELECT id FROM main.parents LIMIT 1").fetchone()
+                    except sqlite3.Error:
+                        self.fail(f"Synthetic rowid-alias authorizer denial: {denied_actions}")
+                    self.assertEqual(row, (1,))
+                    self.assertEqual(reader.policy(sqlite3.SQLITE_READ, "parents", "", None, None), sqlite3.SQLITE_OK)
+                    self.assertEqual(reader.policy(sqlite3.SQLITE_READ, "children", "", None, None), sqlite3.SQLITE_DENY)
+                    self.assertEqual(reader.policy(sqlite3.SQLITE_READ, "parents", "note", "main", None), sqlite3.SQLITE_DENY)
+                    self.assertEqual(reader.policy(sqlite3.SQLITE_READ, "parents", "id", "temp", None), sqlite3.SQLITE_DENY)
                     with self.assertRaises(sqlite3.Error):
                         con.execute("SELECT note FROM main.parents LIMIT 1")
                     with self.assertRaises(sqlite3.Error):
                         con.execute("DELETE FROM main.parents")
                 finally:
                     reader.policy.preview = None
+                    con.set_authorizer(reader.policy)
                 # Verify other independent connection controls on this disposable fixture.
                 con.set_authorizer(None)
                 self.assertEqual(con.execute("PRAGMA query_only").fetchone(), (1,))

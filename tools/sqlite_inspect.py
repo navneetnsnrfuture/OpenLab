@@ -216,8 +216,14 @@ class _Policy:
             table, columns = self.preview
             if action == sqlite3.SQLITE_SELECT:
                 return sqlite3.SQLITE_OK
-            if action == sqlite3.SQLITE_READ and db == "main" and first == table and second in columns:
-                return sqlite3.SQLITE_OK
+            if action == sqlite3.SQLITE_READ and first == table:
+                if db == "main" and second in columns:
+                    return sqlite3.SQLITE_OK
+                # SQLite may report a table-reference-only READ with an empty
+                # column name (e.g. rowid-alias optimizations). This extracts no
+                # named column. Allow only the exact active ordinary table.
+                if second == "" and db in ("main", None):
+                    return sqlite3.SQLITE_OK
         return sqlite3.SQLITE_DENY
 
 
