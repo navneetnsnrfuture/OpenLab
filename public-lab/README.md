@@ -22,3 +22,6 @@ Optional Finance Tools are browser-only copies of verified local exact decimal p
 
 ### Scale and local CSV dataset tools
 Optional browser-local 100–1m scale scenarios use measured sustainable throughput as a lower-bound model, explicit user/fixed workload volumes and user-entered source-dated rates; incomplete costs remain unknown. Dataset sample preview supports bounded local CSV files/paste, type hints, duplicates, literal filtering, stable sorting, pagination, profile JSON and formula-neutralized visible-page CSV export; no database connection, storage or upload. All rates and sample data in tests are synthetic.
+
+### Developer Toolkit and AI/GPU references
+Lossless bounded JSON preserves exact number lexemes and rejects duplicate decoded keys; synthetic-only JWT requires explicit UI confirmation (decode strings only, never verification). UUID validation and bounded batch generation, numeric cron semantics, redacted Dockerfile and response-header static prompts with no raw output from findings. The 14 primary-source AI/GPU/model/runtime guides are not live prices, model access, hardware benchmarks, license grants or compatibility verification. Links open only on user click; no model downloads or live scanning.

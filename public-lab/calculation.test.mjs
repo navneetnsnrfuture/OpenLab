@@ -55,3 +55,5 @@ test("strict malformed input, caps, duplicate headers, no arbitrary filter opera
 
 test("explicit all-empty row preserved, blank physical line ignored",()=>{const r=inspectTable("a,b\n,\n\nx,y");assert.equal(r.row_count,2);assert.deepEqual(r.rows[0],["",""]);assert.equal(r.profiles[0].empty_count,1);});
 
+
+import './devtools.test.mjs';
