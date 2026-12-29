@@ -130,6 +130,7 @@ export const workspaceGroups=[
         "⇥",
         "database migration rollback checklist"
       ],
+      ["Migration metadata review","⇥","database migration readiness offline compare actual metadata reports mapping unknown"],
       ["Database metadata","▤","database manager inspect metadata table column index foreign key redis mongo sqlite postgres mysql duckdb"],
       ["Schema diff","⇄","schema comparison logical type constraints database migration"]
     ]
@@ -148,6 +149,8 @@ export const workspaceGroups=[
         "json jwt uuid cron docker http toolkit"
       ],
       ["API contract review","⌘","openapi swagger api paths methods security declarations"],
+      ["Cloud permissions","◇","aws gcp azure iam rbac roles policy authorization static wildcard"],
+      ["Diagnostic reports","◎","local certificate tls ssl http hardware cpu ram diagnostic report metadata"],
       [
         "Static review",
         "◇",
@@ -189,6 +192,7 @@ export const workspaceGroups=[
         "▧",
         "save local session reports"
       ],
+      ["IaC plan review","⇥","terraform opentofu infrastructure plan dry run aggregate change replacement drift review"],
       [
         "Policy preview",
         "◌",
