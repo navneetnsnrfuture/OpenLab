@@ -122,3 +122,7 @@ Optional pinned PyMySQL local direct loopback tool, restricted per-table SELECT 
 ## Public schema comparison and component inventory subtools — 2026-12-29
 
 Public browser-local logical schema diff and sanitized npm component inventory, unsigned component-only BOM and user-supplied explicit OSV version matching, collapsible existing Dataset/Static Review surfaces, 27 actual search intents / 210 entries. [Desktop/390/320 CI 52425417074](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425417074), local/preflight separately green, canonical HTTPS deployed. No actual DB/query/migration, live vulnerability lookup, range evaluation, account credentials or data upload. No matches never means no vulnerabilities.
+
+## Actual local Redis aggregate inspector — 2026-12-29
+
+Optional direct loopback Redis OSS metadata/aggregate tool, pinned redis-py, protected local password file, fixed PING/ACL WHOAMI/INFO memory/stats/keyspace, bounded selected numeric counts with unknowns, no key names/data, ACL GETUSER/config/writes. Dedicated operator ACL required; WHOAMI only identity, not privilege audit. Synthetic least-privilege ACL denial tests and actual isolated pinned Redis OSS 8.4.10 [10 tests CI 52426483336](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426483336). No real user credentials/DB, no remote/cloud.

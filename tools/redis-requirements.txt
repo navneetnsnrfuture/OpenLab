@@ -1,0 +1,2 @@
+# Optional local CLI. Not dashboard runtime.
+redis==8.2.1
