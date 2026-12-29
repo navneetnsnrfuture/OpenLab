@@ -1,0 +1,26 @@
+name: Offline metric cardinality review
+on:
+  push:
+    paths:
+      - tools/prometheus_cardinality.py
+      - tests/test_prometheus_cardinality.py
+      - .github/workflows/offline-metric-cardinality.yml
+  pull_request:
+    paths:
+      - tools/prometheus_cardinality.py
+      - tests/test_prometheus_cardinality.py
+      - .github/workflows/offline-metric-cardinality.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_prometheus_cardinality.py -v
+      - run: |
+          printf 'demo_metric{kind="one"} 5\ndemo_metric{kind="two"} 6\n' | python tools/prometheus_cardinality.py > /tmp/cardinality.json
+          python -c 'import json; r=json.load(open("/tmp/cardinality.json")); assert r["sample_series_count"] == 2 and r["largest_sample_name_series_counts"] == [2]'
