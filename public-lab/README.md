@@ -43,3 +43,6 @@ Optional Advanced tool creates and edits up to 20 generic project plans with 12 
 
 ### Practical deployment walkthrough
 Optional collapsed step-three wizard walkthrough maps all 12 public products × 3 real hosting candidates (36 combinations) to provider learning-center service guides. Each missing capability is explicitly separate design required; payment, maps, masked telephony, realtime, external data, GPU/runtime and native distribution have no automatic integration claims. Local build/test checklist, product architecture/risks, beginner/advanced provider steps and official pricing/eligibility links. Export JSON or open provider learning without losing wizard fields. No provider connection, automated deployment, current price inference, or guaranteed free capacity.
+
+### Coverage & roadmap
+Optional More/Advanced link and global search open a dated actual scope register: public browser-tested modules, local-only tested modules with exact CI evidence, and planned/security-gated items without unsupported test claims. Links to per-scope docs, coverage matrix, 15-phase plan and repository setup. No completion percentage, no universal provider claims, no independent audit claim. Status is a documentation snapshot, not live system monitoring.

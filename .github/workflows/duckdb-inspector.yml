@@ -1,0 +1,34 @@
+name: Local DuckDB snapshot metadata inspector
+on:
+  push:
+    paths:
+      - 'tools/duckdb*'
+      - 'tools/tests/test_duckdb_inspect.py'
+      - '.github/workflows/duckdb-inspector.yml'
+  pull_request:
+    paths:
+      - 'tools/duckdb*'
+      - 'tools/tests/test_duckdb_inspect.py'
+      - '.github/workflows/duckdb-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-duckdb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/duckdb-requirements.txt
+          python -m pip check
+      - name: Trusted synthetic snapshot tests
+        env:
+          OPENLAB_DUCKDB_TEST: '1'
+        run: |
+          python -c 'import duckdb; print("DuckDB",duckdb.__version__)'
+          python -m unittest -v tools.tests.test_duckdb_inspect

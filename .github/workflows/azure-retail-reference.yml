@@ -1,0 +1,60 @@
+name: Azure retail reference
+on:
+  push:
+    paths:
+      - 'tools/azure_retail.py'
+      - 'tools/tests/test_azure_retail.py'
+      - 'docs/azure-retail-reference.md'
+      - '.github/workflows/azure-retail-reference.yml'
+  pull_request:
+    paths:
+      - 'tools/azure_retail.py'
+      - 'tools/tests/test_azure_retail.py'
+      - 'docs/azure-retail-reference.md'
+      - '.github/workflows/azure-retail-reference.yml'
+permissions:
+  contents: read
+jobs:
+  offline-parser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test exact meter and refusal rules
+        run: python -m unittest discover -s tools/tests -p 'test_azure_retail.py' -v
+  public-source-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bounded unauthenticated official Azure retail public page
+        run: |
+          curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 4194304 --get 'https://prices.azure.com/api/retail/prices' --data-urlencode "api-version=2023-01-01-preview" --data-urlencode "\$filter=serviceName eq 'Virtual Machines' and armRegionName eq 'eastus' and armSkuName eq 'Standard_B1s' and priceType eq 'Consumption'" -o /tmp/azure-retail.json
+          python - <<'PY'
+          import json
+          from datetime import datetime,timezone
+          from urllib.parse import urlencode
+          from tools.azure_retail import read_page,extract,PriceError
+          doc,digest=read_page('/tmp/azure-retail.json')
+          source='https://prices.azure.com/api/retail/prices?'+urlencode({'api-version':'2023-01-01-preview','$filter':"serviceName eq 'Virtual Machines' and armRegionName eq 'eastus' and armSkuName eq 'Standard_B1s' and priceType eq 'Consumption'"})
+          report=None
+          for item in doc['Items']:
+              try:
+                  report=extract(doc,digest,service='Virtual Machines',region='eastus',sku='Standard_B1s',meter=item.get('meterId',''),currency='USD',source=source,as_of=datetime.now(timezone.utc).date().isoformat())
+                  break
+              except PriceError:
+                  continue
+          assert report is not None and report['rates'], 'No eligible exact primary Consumption meter found on first page'
+          print(json.dumps({'source':report['source_url'],'as_of':report['as_of'],'sha256':digest,'meter_id':report['meter_id'],'rates':len(report['rates']),'page_has_more':report['page_has_more']}))
+          PY
+          rm -f /tmp/azure-retail.json

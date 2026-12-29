@@ -1,0 +1,29 @@
+name: GCP public catalog offline reference
+on:
+  push:
+    paths:
+      - 'tools/gcp_catalog.py'
+      - 'tools/tests/test_gcp_catalog.py'
+      - 'docs/gcp-catalog-reference.md'
+      - '.github/workflows/gcp-catalog-reference.yml'
+  pull_request:
+    paths:
+      - 'tools/gcp_catalog.py'
+      - 'tools/tests/test_gcp_catalog.py'
+      - 'docs/gcp-catalog-reference.md'
+      - '.github/workflows/gcp-catalog-reference.yml'
+permissions:
+  contents: read
+jobs:
+  offline-catalog-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic exact tier and credential-free source tests
+        run: python -m unittest discover -s tools/tests -p 'test_gcp_catalog.py' -v

@@ -164,3 +164,10 @@ Actual browser-local sanitized OpenAPI 3.0/3.1 JSON, declared paths/methods, eff
 ## Public practical deployment walkthrough — 2026-12-29
 
 Optional collapsed step in primary wizard maps all 12 public products × 3 actual candidate providers to existing official service guides, explicit missing auth/payment/maps/telephony/realtime/external-data/GPU capability areas, product local setup and provider beginner/advanced steps. Actual walkthrough export and provider lesson preserves wizard input. [36 pair validation and desktop/390/320 CI 52429009101](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429009101), local/preflight separately green, canonical HTTPS live. No actual deployment, provider connection or complete architecture/free guarantee.
+
+### Additional tested bounded implementation
+
+- Public Coverage & Roadmap: dated actual public/local/gated scope and evidence, not completion percent. [Public CI 52430098800](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52430098800), live at canonical site.
+- Azure retail reference: exact offline item parser and actual bounded unauthenticated public static retail price smoke [52429121689](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429121689). GCP catalog offline parser [52429657835](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429657835) uses synthetic official-format data only, no real API request. No account credentials or provisioning.
+- Loopback HTTP smoke: explicit authorized local endpoint only, actual synthetic server [52429956909](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429956909), no remote scanner or response bodies.
+- DuckDB trusted snapshot inspector: actual engine 2.0.1 [52430626381](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52430626381), metadata only, no arbitrary SQL, no hostile-file sandbox or external read; engine-internal allowlist and sidecars validated.

@@ -1,0 +1,2 @@
+# Optional local offline CLI, not dashboard runtime.
+duckdb==2.0.1

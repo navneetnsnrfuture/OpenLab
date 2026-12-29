@@ -30,3 +30,10 @@ Reference [master specification](master-specification.md). A verified starter is
 A static website or screenshot alone does not fulfill a live module. The current code supports bounded local workflows only where CI demonstrates behavior. Explicit user approval and secure isolation before accessing an account, running potentially billable calls, executing untrusted code or modifying external resources. No promise of universal provider support, "unhackable" security, free service eligibility or unsupported infrastructure cost. Public-only static and local privileged functions remain separate.
 
 **OpenLab — Built for Developers. Open for Everyone.**
+
+### Additional tested bounded implementation
+
+- Public Coverage & Roadmap: dated actual public/local/gated scope and evidence, not completion percent. [Public CI 52430098800](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52430098800), live at canonical site.
+- Azure retail reference: exact offline item parser and actual bounded unauthenticated public static retail price smoke [52429121689](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429121689). GCP catalog offline parser [52429657835](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429657835) uses synthetic official-format data only, no real API request. No account credentials or provisioning.
+- Loopback HTTP smoke: explicit authorized local endpoint only, actual synthetic server [52429956909](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429956909), no remote scanner or response bodies.
+- DuckDB trusted snapshot inspector: actual engine 2.0.1 [52430626381](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52430626381), metadata only, no arbitrary SQL, no hostile-file sandbox or external read; engine-internal allowlist and sidecars validated.
