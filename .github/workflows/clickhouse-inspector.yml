@@ -1,0 +1,65 @@
+name: Local ClickHouse metadata inspector
+on:
+  push:
+    paths:
+      - 'tools/clickhouse*'
+      - 'tools/tests/test_clickhouse_inspect.py'
+      - '.github/workflows/clickhouse-inspector.yml'
+  pull_request:
+    paths:
+      - 'tools/clickhouse*'
+      - 'tools/tests/test_clickhouse_inspect.py'
+      - '.github/workflows/clickhouse-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-clickhouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic TLS ClickHouse 25.8
+        env:
+          OPENLAB_CH_TEST: '1'
+        run: |
+          set -eu
+          fixture=openlab-clickhouse-test
+          certs=$(mktemp -d)
+          trap 'docker rm -f "$fixture" >/dev/null 2>&1 || true; sudo rm -rf "$certs"' EXIT
+          mkdir "$certs/server"
+          chmod 755 "$certs/server"
+          umask 077
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$certs/ca-key.pem" -out "$certs/ca.pem" -subj '/CN=OpenLab Fixture CA' -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' 2>/dev/null
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$certs/wrong-key.pem" -out "$certs/wrong-ca.pem" -subj '/CN=Unrelated Fixture CA' -addext 'basicConstraints=critical,CA:TRUE' 2>/dev/null
+          openssl req -newkey rsa:2048 -nodes -keyout "$certs/server/server-key.pem" -out "$certs/server.csr" -subj '/CN=openlab-fixture' 2>/dev/null
+          printf '%s\n' 'subjectAltName=IP:127.0.0.1' 'basicConstraints=critical,CA:FALSE' 'extendedKeyUsage=serverAuth' 'keyUsage=critical,digitalSignature,keyEncipherment' > "$certs/extensions"
+          openssl x509 -req -in "$certs/server.csr" -CA "$certs/ca.pem" -CAkey "$certs/ca-key.pem" -CAcreateserial -out "$certs/server/server-cert.pem" -days 1 -extfile "$certs/extensions" 2>/dev/null
+          chmod 644 "$certs/server/server-cert.pem"
+          uid=$(docker run --rm --entrypoint id clickhouse/clickhouse-server:25.8 -u clickhouse)
+          sudo chown "$uid" "$certs/server/server-key.pem"
+          cat > "$certs/server/local.xml" <<'XML'
+          <clickhouse>
+            <listen_host replace="replace">127.0.0.1</listen_host>
+            <https_port>58443</https_port>
+            <http_port remove="remove"/>
+            <openSSL><server>
+              <certificateFile>/fixture-tls/server-cert.pem</certificateFile>
+              <privateKeyFile>/fixture-tls/server-key.pem</privateKeyFile>
+              <verificationMode>none</verificationMode>
+              <disableProtocols>sslv2,sslv3,tlsv1,tlsv1_1</disableProtocols>
+            </server></openSSL>
+          </clickhouse>
+          XML
+          chmod 644 "$certs/server/local.xml"
+          docker run --rm -d --name "$fixture" --network host -v "$certs/server:/fixture-tls:ro" -v "$certs/server/local.xml:/etc/clickhouse-server/config.d/openlab-local.xml:ro" -e CLICKHOUSE_USER=fixtureadmin -e CLICKHOUSE_PASSWORD=fixture-admin-password -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8
+          for i in $(seq 1 60); do
+            if docker exec "$fixture" clickhouse-client --host 127.0.0.1 --user fixtureadmin --password fixture-admin-password --query 'SELECT 1' 2>/dev/null | grep -qx 1; then break; fi
+            sleep 1
+          done
+          docker exec "$fixture" clickhouse-client --host 127.0.0.1 --user fixtureadmin --password fixture-admin-password --query 'SELECT version()'
+          OPENLAB_CH_CA="$certs/ca.pem" OPENLAB_CH_WRONG_CA="$certs/wrong-ca.pem" python -m unittest -v tools.tests.test_clickhouse_inspect
