@@ -1,0 +1,3 @@
+# Observed log sample monitoring starter
+
+Read authorized sanitized JSON Lines with exact fields timestamp UTC ending Z, generic service label, HTTP status integer and duration_ms decimal string, no URLs, user IDs, IPs, bodies, keys or private data. Actual sample aggregate counts by service, status classes, 4xx/5xx proportions, nearest rank p50/p95/p99, mean and observed date range. Browser-local no network, no persistence; export aggregates only. Bounded 256KiB, 5k rows, 40 generic services. No real-time monitoring, uptime, completeness, polling, device/CPU telemetry or external infrastructure. Sample rows including duplicates counted as supplied; means/percent truncated to 3 decimals, no false extrapolation. Synthetic tests.
