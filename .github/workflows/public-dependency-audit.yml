@@ -1,0 +1,68 @@
+name: Public repository dependency advisory snapshot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'web/package-lock.json'
+      - 'backend/requirements.txt'
+      - 'tools/public_dependency_audit.py'
+      - 'tools/tests/test_public_dependency_audit.py'
+      - '.github/workflows/public-dependency-audit.yml'
+permissions:
+  contents: read
+jobs:
+  npm-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Current npm public registry advisory report (no install or fix)
+        working-directory: web
+        run: |
+          set +e
+          npm audit --package-lock-only --omit=dev --audit-level=high --json --registry=https://registry.npmjs.org/ > npm-audit-result.json
+          status=$?
+          set -e
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const r=JSON.parse(fs.readFileSync("npm-audit-result.json","utf8"));
+          if(r.error||!r.metadata?.vulnerabilities||!r.vulnerabilities)throw Error("Npm advisory report unavailable");
+          const c=r.metadata.vulnerabilities;
+          for(const k of ["info","low","moderate","high","critical","total"])if(!Number.isSafeInteger(c[k])||c[k]<0)throw Error("Unexpected report");
+          console.log(JSON.stringify({scope:"public repository production npm lock",checked_at_utc:new Date().toISOString(),counts:c,advisory_packages:Object.entries(r.vulnerabilities).map(([packageName,x])=>({name:packageName,severity:x.severity}))}));
+          if(c.high||c.critical)process.exitCode=1;'
+          test "$status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-npm-advisory-snapshot
+          path: web/npm-audit-result.json
+  python-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v tools.tests.test_public_dependency_audit
+      - name: Exact public PyPI release advisory snapshot
+        run: |
+          set +e
+          python -m tools.public_dependency_audit > pypi-advisory-result.json
+          status=$?
+          set -e
+          cat pypi-advisory-result.json
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-pypi-advisory-snapshot
+          path: pypi-advisory-result.json
