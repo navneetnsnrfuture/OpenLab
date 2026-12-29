@@ -66,7 +66,7 @@ import './log-sample.test.mjs';
 
 import './resource-review.test.mjs';
 
-test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,31);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
+test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,32);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
 
 import './schema-diff.test.mjs';
 
@@ -76,8 +76,10 @@ import './public-project-workspace.test.mjs';
 
 import {deploymentRecipe,allRecipePairs} from './lab/deployment-recipe.mjs';test('all 36 public practical walkthrough pairs resolve real source guides and explicit unsupported capabilities',()=>{const pairs=allRecipePairs();assert.equal(pairs.length,36);for(const pair of pairs){const r=deploymentRecipe(pair.project,pair.provider),provider=providers.find(p=>p.name===pair.provider);assert.ok(r.local_steps.length>0&&r.provider_steps.length>0&&r.advanced_steps.length>0);assert.equal(r.provider,provider.name);assert.ok(r.rows.length>0);for(const row of r.rows){assert.equal(row.coverage,row.services.length?'guide_available':'separate_design_required');if(['payment','maps','telephony','gpu','realtime','externaldata'].includes(row.capability))assert.equal(row.coverage,'separate_design_required');for(const s of row.services){assert.ok(provider.services.some(x=>x[0]===s.name&&x[4]===s.docs));assert.equal(new URL(s.docs).protocol,'https:')}}}assert.throws(()=>deploymentRecipe('website','AWS'));assert.throws(()=>deploymentRecipe('bad','AWS'));});
 
-import {statusRecords,filterStatus} from './lab/status-data.mjs';test('scope status entries have bounded actual evidence links, no planned test claims',()=>{assert.equal(statusRecords.length,30);assert.equal(filterStatus('public').length,11);assert.equal(filterStatus('local').length,14);assert.equal(filterStatus('planned').length,5);assert.ok(statusRecords.filter(r=>r.scope!=='planned').every(r=>/^\d{11}$/.test(r.run)&&r.path));assert.ok(filterStatus('planned').every(r=>r.run===null));assert.throws(()=>filterStatus('done'));assert.ok(searchIndex(buildSearchIndex(),'status roadmap').some(x=>x.tool==='status'));});
+import {statusRecords,filterStatus} from './lab/status-data.mjs';test('scope status entries have bounded actual evidence links, no planned test claims',()=>{assert.equal(statusRecords.length,31);assert.equal(filterStatus('public').length,12);assert.equal(filterStatus('local').length,14);assert.equal(filterStatus('planned').length,5);assert.ok(statusRecords.filter(r=>r.scope!=='planned').every(r=>/^\d{11}$/.test(r.run)&&r.path));assert.ok(filterStatus('planned').every(r=>r.run===null));assert.throws(()=>filterStatus('done'));assert.ok(searchIndex(buildSearchIndex(),'status roadmap').some(x=>x.tool==='status'));});
 
 import './recipe-library.test.mjs';
 
 import './openapi-review.test.mjs';
+
+import './price-reference.test.mjs';

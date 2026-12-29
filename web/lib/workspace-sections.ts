@@ -58,6 +58,7 @@ export const workspaceGroups=[
         "≡",
         "compare equivalent manual rates pricing"
       ],
+      ["Rate source review","≡","aws azure gcp public retail native rate source reference exact"],
       [
         "Credit finder",
         "☆",
