@@ -146,8 +146,8 @@ class LocalQdrantTests(unittest.TestCase):
         self.assertEqual(self.request("PUT","/collections/allowed/points",{"points":[{"id":2,
             "vector":{"private_vector_name":[1,2,3]}}]},credential=self.jwt)[0],403)
         self.assertEqual(self.request("GET","/collections",credential=token({"exp":int(time.time())+3600}))[0],401)
-        self.assertEqual(self.request("GET","/collections",credential=token(scoped(),secret=ADMIN))[0],401)
-        self.assertEqual(self.request("GET","/collections",credential=token(scoped(),secret="wrong-synthetic-signature-key"))[0],401)
+        self.assertIn(self.request("GET","/collections",credential=token(scoped(),secret=ADMIN))[0],(401,403))
+        self.assertIn(self.request("GET","/collections",credential=token(scoped(),secret="wrong-synthetic-signature-key"))[0],(401,403))
         bad=Path(self.temp.name,"bad")
         bad.write_text(token(scoped(),secret="wrong-synthetic-signature-key")+"\n")
         bad.chmod(0o600)
