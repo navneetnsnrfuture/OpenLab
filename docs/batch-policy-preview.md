@@ -1,0 +1,3 @@
+# Batch flag-only policy preview
+
+Use an actual local Resource review JSON export (sanitized generic resource labels, 1–200 rows/128 KiB). Define up to 10 closed flag-only rules for monthly cost/currency, CPU/RAM peak and monthly hours, explicit threshold/comparison/enabled state. Exact comparison and status per rule/resource, unknown observed values and nonmatching currency distinguished, disabled and explicit paused preview not evaluated. JSON export of dry-run decisions, no real-time monitoring, notification, schedule, restart/delete/resize, permission or operational emergency stop. The pause switch controls only this local preview. No report authenticity/actual account verification. Synthetic tests.
