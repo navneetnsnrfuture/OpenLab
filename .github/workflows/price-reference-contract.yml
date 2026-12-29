@@ -1,0 +1,44 @@
+name: Public price reference cross-language contract
+on:
+  push:
+    paths:
+      - 'tools/aws_offer.py'
+      - 'tools/azure_retail.py'
+      - 'tools/gcp_catalog.py'
+      - 'tools/tests/test_aws_offer.py'
+      - 'tools/tests/test_azure_retail.py'
+      - 'tools/tests/test_gcp_catalog.py'
+      - 'tools/tests/test_price_reference_contract.py'
+      - 'web/lib/price-reference.mjs'
+      - 'public-lab/lab/public-price-reference.mjs'
+      - '.github/workflows/price-reference-contract.yml'
+  pull_request:
+    paths:
+      - 'tools/aws_offer.py'
+      - 'tools/azure_retail.py'
+      - 'tools/gcp_catalog.py'
+      - 'tools/tests/test_aws_offer.py'
+      - 'tools/tests/test_azure_retail.py'
+      - 'tools/tests/test_gcp_catalog.py'
+      - 'tools/tests/test_price_reference_contract.py'
+      - 'web/lib/price-reference.mjs'
+      - 'public-lab/lab/public-price-reference.mjs'
+      - '.github/workflows/price-reference-contract.yml'
+permissions:
+  contents: read
+jobs:
+  exact-synthetic-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual extractors to public and private exact calculator core
+        run: python -m unittest -v tools.tests.test_price_reference_contract
