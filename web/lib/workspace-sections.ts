@@ -39,6 +39,7 @@ export const workspaceGroups=[
         "◉",
         "budget mapping trends gross net credits"
       ],
+      ["Billing comparison","⇄","before after observed bill comparison cost change net credits variance"],
       [
         "Resource review",
         "▦",
