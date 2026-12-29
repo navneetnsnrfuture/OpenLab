@@ -1,0 +1,2 @@
+# Optional local CLI, not dashboard runtime.
+pymongo==4.20.3
