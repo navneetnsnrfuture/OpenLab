@@ -1,7 +1,11 @@
-# OpenLab public lab
+# OpenLab static public workspace
 
-The static public docs and browser-only cost estimator are independent of the localhost-only OpenLab application (formerly OpenCostLab). No cloud credentials, networked API, telemetry, third-party JavaScript, or secrets. Input calculations use BigInt exact fixed-point decimal math, rounded independently to two cents. Estimates are not provider invoices. No GitHub search calls from the public page.
+Canonical URL: https://openlab.nsnrfuture.com/lab (the same site's root redirects to /lab).
 
-Deployment scope: static `public-lab/` only, project root with Vercel's static preset. URL is `https://open.nsnrfuture.com/lab`; root redirects to `/lab`. The local application must never be deployed as this public surface. Read the repository root README and SECURITY.md to self-host the full tool privately.
+This is a separate static browser workspace, not the localhost-only private OpenLab application. It provides 59 technology guides, 20 detailed database profiles, 10 project playbooks, an exact decimal estimate, a bounded normalized CSV analysis, and static screening of redacted npm manifests or Dockerfile text. No uploads, server persistence, provider account connections, package installs or code execution. Never paste credentials or sensitive billing data. CSV analysis is a limited subset: 256 KiB, 2,000 rows, 6 decimal places, exact per-currency net/gross/credits and top provider/service groups; no conversion, mapping, budgets, forecasts or invoice verification.
 
-CI: Node tests for arithmetic, validation and no-network design; Playwright Chromium desktop/mobile checks and screenshots. All fixtures synthetic. 
+Repo Explorer makes explicit public GitHub HTTPS requests only after the user clicks lookup/search. No token, private repository, repository clone or working-status claim. GitHub sees public search terms, repo names and the visitor's network address. No other browser network interactions. The CSP restricts outbound connections to api.github.com; the static review never fetches or executes code. A missing finding does not establish safety.
+
+The source catalog, project/database playbooks and static review are browser-compatible copies from verified local v0.2 main 171f9d8b6f392cbe3d35ad50c1fd321dc997ccba; Repo Explorer removes Node User-Agent and uses no credentials or referrer. The full local application remains private (localhost); do not deploy those API endpoints publicly.
+
+Verification: node tests, static local server and Playwright desktop/mobile synthetic fixtures, including request allowlisting and no external calls before explicit GitHub button. Static deployment publishes only reviewed lab/ assets and vercel.json, not the local app or runtime files.
