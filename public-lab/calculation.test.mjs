@@ -76,7 +76,7 @@ import './public-project-workspace.test.mjs';
 
 import {deploymentRecipe,allRecipePairs} from './lab/deployment-recipe.mjs';test('all 36 public practical walkthrough pairs resolve real source guides and explicit unsupported capabilities',()=>{const pairs=allRecipePairs();assert.equal(pairs.length,36);for(const pair of pairs){const r=deploymentRecipe(pair.project,pair.provider),provider=providers.find(p=>p.name===pair.provider);assert.ok(r.local_steps.length>0&&r.provider_steps.length>0&&r.advanced_steps.length>0);assert.equal(r.provider,provider.name);assert.ok(r.rows.length>0);for(const row of r.rows){assert.equal(row.coverage,row.services.length?'guide_available':'separate_design_required');if(['payment','maps','telephony','gpu','realtime','externaldata'].includes(row.capability))assert.equal(row.coverage,'separate_design_required');for(const s of row.services){assert.ok(provider.services.some(x=>x[0]===s.name&&x[4]===s.docs));assert.equal(new URL(s.docs).protocol,'https:')}}}assert.throws(()=>deploymentRecipe('website','AWS'));assert.throws(()=>deploymentRecipe('bad','AWS'));});
 
-import {statusRecords,filterStatus} from './lab/status-data.mjs';test('scope status entries have bounded actual evidence links, no planned test claims',()=>{assert.equal(statusRecords.length,33);assert.equal(filterStatus('public').length,14);assert.equal(filterStatus('local').length,14);assert.equal(filterStatus('planned').length,5);assert.ok(statusRecords.filter(r=>r.scope!=='planned').every(r=>/^\d{11}$/.test(r.run)&&r.path));assert.ok(filterStatus('planned').every(r=>r.run===null));assert.throws(()=>filterStatus('done'));assert.ok(searchIndex(buildSearchIndex(),'status roadmap').some(x=>x.tool==='status'));});
+import {statusRecords,filterStatus} from './lab/status-data.mjs';test('scope status entries have bounded actual evidence links, no planned test claims',()=>{assert.equal(statusRecords.length,34);assert.equal(filterStatus('public').length,15);assert.equal(filterStatus('local').length,14);assert.equal(filterStatus('planned').length,5);assert.ok(statusRecords.filter(r=>r.scope!=='planned').every(r=>/^\d{11}$/.test(r.run)&&r.path));assert.ok(filterStatus('planned').every(r=>r.run===null));assert.throws(()=>filterStatus('done'));assert.ok(searchIndex(buildSearchIndex(),'status roadmap').some(x=>x.tool==='status'));});
 
 import './recipe-library.test.mjs';
 
@@ -89,3 +89,7 @@ import './python-components.test.mjs';
 import './stack-review.test.mjs';
 
 import {stackCatalog as publicStackCatalog} from './lab/stack-review.mjs';test('46 curated stack source links',()=>{assert.equal(publicStackCatalog.length,46);assert.ok(publicStackCatalog.every(x=>new URL(x[3]).protocol==='https:'));});
+
+import './workload-assistant.test.mjs';
+
+test('additional local coverage links are dated exact evidence, not planned claims',()=>{const local=filterStatus('local');assert.ok(local.some(r=>r.extra?.some(e=>e.label.includes('Qdrant'))));assert.ok(local.flatMap(r=>r.extra??[]).every(e=>/^\d{11}$/.test(e.run)&&e.path.startsWith('docs/'))||local.flatMap(r=>r.extra??[]).every(e=>/^\d{11}$/.test(e.run)&&(e.path.startsWith('docs/')||e.path==='README.md')));assert.ok(filterStatus('planned').every(r=>!r.extra));});
