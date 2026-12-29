@@ -108,4 +108,9 @@ Exact JSON formatting preserves lexical big numbers/duplicate-key guard, synthet
 
 Analyze authorized sanitized JSONL HTTP sample records, exact latency percentiles, status/error mix by generic service and observed time coverage. Export aggregates only; no live uptime, telemetry, request bodies, endpoints or provider reads. [CI 52421576567](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421576567).
 
+
+### Bulk observed resource review
+
+Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency totals, explicit unknowns, validated averages/peaks, review-only utilization heuristics and optional source-dated confirmed-equivalent replacement cost arithmetic. [Verified CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864). No actual cloud inventory access, resize, mutation or savings guarantee.
+
 **OpenLab — Built for Developers. Open for Everyone.**

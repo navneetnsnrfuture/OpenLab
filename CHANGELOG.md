@@ -78,3 +78,7 @@ Public optional 100–1m hypothetical scale planner and actual sanitized CSV loc
 Public identical precise lexical JSON formatting, synthetic JWT confirmation/decode-only, secure UUID batch and validation, numeric cron, sanitized HTTP/Docker static hints and 14 official AI/GPU references. [CI 52421530078](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421530078), HTTPS deployed. No code/inference/network except explicit GitHub tool.
 
 Local observed sanitized HTTP JSONL sample analysis: nearest-rank latency, error/status proportions, per-service aggregates and coverage, export JSON. [CI 52421576567](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421576567). Not live monitoring or uptime assurance.
+
+## Bulk observed resource review — 2026-12-29
+
+Actual bounded sanitized CSV resource metrics, duplicate scope/percentage/hours validation, low-utilization and peak review rules, optional equivalent sourced proposed cost. Per-currency totals, known partial subtotals and comparison count. [CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864) synthetic desktop/mobile and local build. No cloud inventory or mutation.
