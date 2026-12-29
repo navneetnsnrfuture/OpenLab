@@ -118,3 +118,7 @@ Local actual bounded project plans, editable custom tasks/status and environment
 ## Actual local MariaDB metadata-only connector — 2026-12-29
 
 Optional pinned PyMySQL local direct loopback tool, restricted per-table SELECT grant validation and verified read-only transaction, protected password file, fixed ordinary InnoDB catalog metadata only; no actual table rows, arbitrary SQL, remote hosts or user DB. [10 isolated MariaDB 11.8.10 integration tests, CI 52425535839](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425535839), pinned test image. MySQL unverified.
+
+## Public schema comparison and component inventory subtools — 2026-12-29
+
+Public browser-local logical schema diff and sanitized npm component inventory, unsigned component-only BOM and user-supplied explicit OSV version matching, collapsible existing Dataset/Static Review surfaces, 27 actual search intents / 210 entries. [Desktop/390/320 CI 52425417074](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425417074), local/preflight separately green, canonical HTTPS deployed. No actual DB/query/migration, live vulnerability lookup, range evaluation, account credentials or data upload. No matches never means no vulnerabilities.

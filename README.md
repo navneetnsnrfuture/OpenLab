@@ -96,7 +96,7 @@ The actual Rust CLI under `local-agent/` validates bounded closed-schema declara
 
 ### Offline component inventory and advisory review
 
-Inspect sanitized npm v2/v3 lockfiles, exact component occurrences, draft unsigned component-only CycloneDX JSON. Optional user-supplied OSV JSON explicitly listed version match, no range or live status evaluation. No matches never means no vulnerabilities. [CI 52420702853](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420702853). No package execution or network.
+Inspect sanitized npm v2/v3 lockfiles, exact component occurrences, draft unsigned component-only CycloneDX JSON. Optional user-supplied OSV JSON explicitly listed version match, no range or live status evaluation. No matches never means no vulnerabilities. The public subtool also [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425417074). [CI 52420702853](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420702853). No package execution or network.
 
 
 ### Verified local developer toolkit, free tier, outage/traffic models
@@ -131,7 +131,7 @@ Self-check regression for exact static CSP/headers, bounded reviewed public asse
 
 ### Local declarative schema comparison
 
-Bounded sanitized logical schema JSON before/proposed diff, table/column/types/nullability/default/key/index/relationship review with potential breaking prompts. No live DB query, exact SQL compatibility or migration. [CI 52423839167](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423839167).
+Bounded sanitized logical schema JSON before/proposed diff, table/column/types/nullability/default/key/index/relationship review with potential breaking prompts. No live DB query, exact SQL compatibility or migration. Public schema subtool [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425417074). [CI 52423839167](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423839167).
 
 
 ### Local direct-loopback PostgreSQL metadata inspector
