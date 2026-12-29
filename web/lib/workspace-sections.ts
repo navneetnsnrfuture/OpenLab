@@ -156,6 +156,7 @@ export const workspaceGroups=[
         "◈",
         "npm sbom cyclonedx osv advisory component"
       ],
+      ["Python dependencies","◈","python pypi pip requirements components library declarations osv security"],
       [
         "Log sample",
         "▥",

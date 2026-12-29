@@ -1,8 +1,9 @@
+import {parseValidatedJson} from './devtools-json.mjs';
 /** Local npm lock inventory and explicitly listed OSV versions only; no network. */
 const MAX=512*1024,MAX_PACKAGES=4000,MAX_ADVISORIES=200,MAX_VERSIONS=5000;
 const NAME=/^(?:@[a-z0-9][a-z0-9._-]{0,99}\/)?[a-z0-9][a-z0-9._-]{0,99}$/;
 const VERSION=/^(?:0|[1-9]\d{0,15})\.(?:0|[1-9]\d{0,15})\.(?:0|[1-9]\d{0,15})(?:-[0-9A-Za-z.-]{1,80})?(?:\+[0-9A-Za-z.-]{1,80})?$/;
-function parse(text,label){if(typeof text!=="string"||!text.trim()||new TextEncoder().encode(text).length>MAX)throw Error(label+" requires nonempty JSON up to 512 KiB.");try{return JSON.parse(text)}catch{throw Error("Malformed "+label+" JSON.")}}
+function parse(text,label){if(typeof text!=="string"||!text.trim()||new TextEncoder().encode(text).length>MAX)throw Error(label+" requires nonempty JSON up to 512 KiB.");try{return parseValidatedJson(text,MAX)}catch{throw Error("Malformed "+label+" JSON or duplicate-key/structural overflow.")}}
 function obj(value){return !!value&&typeof value==="object"&&!Array.isArray(value)}
 function registryVersion(s){return typeof s==="string"&&s.length<=150&&VERSION.test(s);}
 function key(name,version){return name+"@"+version}
