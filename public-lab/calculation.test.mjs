@@ -57,3 +57,7 @@ test("explicit all-empty row preserved, blank physical line ignored",()=>{const 
 
 
 import './devtools.test.mjs';
+
+import './allowance-planner.test.mjs';
+
+import './twin-scenarios.test.mjs';
