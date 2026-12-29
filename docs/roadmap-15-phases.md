@@ -43,3 +43,9 @@ Phase 15 partial verified source security preflight: exact reviewed CSP/headers,
 - Azure retail reference: exact offline item parser and actual bounded unauthenticated public static retail price smoke [52429121689](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429121689). GCP catalog offline parser [52429657835](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429657835) uses synthetic official-format data only, no real API request. No account credentials or provisioning.
 - Loopback HTTP smoke: explicit authorized local endpoint only, actual synthetic server [52429956909](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429956909), no remote scanner or response bodies.
 - DuckDB trusted snapshot inspector: actual engine 2.0.1 [52430626381](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52430626381), metadata only, no arbitrary SQL, no hostile-file sandbox or external read; engine-internal allowlist and sidecars validated.
+
+### Further local verified starters
+
+- [Batch policy preview](batch-policy-preview.md) evaluates bounded rules against user-supplied sanitized observation reports, e.g. high cost/CPU and explicit insufficient data/currency mismatch, disabled and paused states. Review flags only; no action, notification or schedule. [CI 52431253326](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52431253326).
+- [ClickHouse metadata inspector](phase-clickhouse-inspector.md) tested 25.8.33.6, exact image digest, TLS loopback IP SAN and trusted CA, metadata-only SHOW grants without app SELECT, active readonly/profile verification, no application rows or arbitrary query. [CI 52431551807](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52431551807). Synthetic container only.
+- Azure public retail source smoke passed 52429121689; later main recheck encountered HTTP 429, now manual to respect rate limit. Offline parser remains automatically tested.
