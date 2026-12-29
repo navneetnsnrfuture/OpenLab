@@ -34,3 +34,5 @@ This is a product and implementation roadmap, not a claim that all features alre
 ### Verified additions (2026-12-29)
 
 Phase 1/4/6/7/11/12 bounded increments: manual free allowance and one-time credit planning, local hardened developer toolkit, AI/GPU source guides, exact scale and cache/storage/traffic price scenarios, declared failure propagation, Rust offline dry-run validation. Each remains partial relative to complete macro spec. [Combined integration CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898), [Rust CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644). No credential broker, live provider executor, independent production audit or market automation.
+
+Phase 15 partial verified source security preflight: exact reviewed CSP/headers, public assets, local Compose baseline, narrow credential marker scan and unsigned source hashes, [CI 52423603151](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423603151). Independent ASVS-aligned security assessment, real authentication/vault/tenant isolation, signing/provenance and production deployment remain blocked until independently verified.

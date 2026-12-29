@@ -92,3 +92,9 @@ Local grouped sidebar/mobile optgroup+bottom navigation, search actual workspace
 ## Trusted local SQLite database starter — 2026-12-29
 
 Optional standalone POSIX-only CLI for explicitly chosen trusted immutable rollback-format SQLite snapshot; mode=ro, strict authorizer, ordinary tables only, catalog metadata, explicit bounded selected preview max25. Reject symlink/WAL/sidecars/virtual/shadow/view paths and unsafe statements; no arbitrary SQL or remote DB. [11 exact SQLite integration tests, CI 52423368643](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423368643). Synthetic local fixtures only; no cloud or user database accessed.
+
+## Public observed sample tools and Phase 15 source preflight — 2026-12-29
+
+Public exact local sanitized HTTP JSONL log and generic resource metrics CSV tools, actual local file selection, filtering/export, observed latency/errors and exact source-dated comparable cost difference. Synthetic [CI 52423417621](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423417621), HTTPS deployed. No actual telemetry/provider access or uploaded data.
+
+Source security preflight narrow static policy/network/container/asset/credential markers, deterministic unsigned public source/dependency hashes. [CI 52423603151](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423603151). Not full audit, signature, deployed artifact assurance or production readiness; review remaining gates in docs/phase-15-security-evidence.md.

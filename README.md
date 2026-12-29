@@ -111,7 +111,7 @@ Analyze authorized sanitized JSONL HTTP sample records, exact latency percentile
 
 ### Bulk observed resource review
 
-Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency totals, explicit unknowns, validated averages/peaks, review-only utilization heuristics and optional source-dated confirmed-equivalent replacement cost arithmetic. [Verified CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864). No actual cloud inventory access, resize, mutation or savings guarantee.
+Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency totals, explicit unknowns, validated averages/peaks, review-only utilization heuristics and optional source-dated confirmed-equivalent replacement cost arithmetic. [Verified CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864). No actual cloud inventory access, resize, mutation or savings guarantee. Public observed log/resource sample counterparts also [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423417621).
 
 
 ### Grouped local workspace
@@ -122,5 +122,10 @@ Actual modules organized by Start, cloud/cost, architecture/data, developer/secu
 ### Trusted local SQLite snapshot inspector
 
 Actual POSIX-only stdlib CLI under `tools/sqlite_inspect.py`, explicitly supplied trusted offline standalone read-only SQLite snapshot. Bounded ordinary-table schema/columns/index/FK metadata, opt-in selected ordinary table max 25 rows, rejects links/WAL/sidecars and disallows arbitrary SQL/writes/extensions/virtual views. [11 real SQLite tests, CI 52423368643](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423368643). Read exact [scope and safety limits](docs/phase-sqlite-inspector.md). No upload, remote/live DB, arbitrary malicious file guarantee or web exposure. Snapshot may be stale.
+
+
+### Source boundary preflight (not independent audit)
+
+Self-check regression for exact static CSP/headers, bounded reviewed public asset types and common credential markers, local Compose loopback/no privilege baseline, unsigned deterministic SHA256 source/dependency file manifest. [Actual preflight tests, CI 52423603151](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423603151). See [security evidence and unresolved gates](docs/phase-15-security-evidence.md); not penetration testing, full secret detection, signed release, deployed byte verification or ASVS2 certification. Private internet-facing multi-user application remains unsupported.
 
 **OpenLab — Built for Developers. Open for Everyone.**

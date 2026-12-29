@@ -61,3 +61,7 @@ import './devtools.test.mjs';
 import './allowance-planner.test.mjs';
 
 import './twin-scenarios.test.mjs';
+
+import './log-sample.test.mjs';
+
+import './resource-review.test.mjs';
