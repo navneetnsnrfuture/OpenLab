@@ -652,5 +652,161 @@
       "Observe CPU/RAM/IO and backup/recovery; estimate electricity from measured watts×hours×actual tariff.",
       "Review identity, tenant isolation, TLS and firewall before introducing any shared/public service."
     ]
+  },
+  {
+    "name": "IBM Cloud",
+    "kind": "General cloud",
+    "best": "Enterprise cloud services, VPC compute, storage and cloud-native deployment.",
+    "avoid": "Do not choose enterprise infrastructure for a simple local/static project without evaluating cost.",
+    "pricing": "https://cloud.ibm.com/catalog",
+    "free": "https://cloud.ibm.com/docs/overview?topic=overview-get-started-checklist",
+    "docs": "https://cloud.ibm.com/docs/overview?topic=overview-get-started-checklist",
+    "checked": "2026-12-29",
+    "eligibility": "Review account type, catalog plan, regions, quotas, service dependencies, usage notifications and required enterprise/security features before activation.",
+    "services": [
+      [
+        "VPC Virtual Server",
+        "Virtual compute in private network.",
+        "Model instance profile, boot/storage/network and operating costs.",
+        "Use private networks, scoped access groups and firewall/security groups.",
+        "https://cloud.ibm.com/docs/vpc?topic=vpc-getting-started"
+      ],
+      [
+        "IAM / Billing",
+        "Scoped identity and account/cost management.",
+        "Review catalog pricing and usage scope before resources.",
+        "MFA, narrowly scoped roles, audit; never collect credentials in OpenLab.",
+        "https://cloud.ibm.com/docs/overview?topic=overview-get-started-checklist"
+      ]
+    ],
+    "beginner": [
+      "Read IBM onboarding checklist and account pricing options.",
+      "Select authorized account/resource group/region; review IAM and spending limits.",
+      "Design a local test service first; choose VPC instance only if machine control required.",
+      "Follow official VPC getting started guide after reviewing cost, security and approval; verify test service safely.",
+      "Review active resources, billing and authorized cleanup; associated volumes/network can cost separately."
+    ],
+    "advanced": [
+      "Design subnets, access controls and scoped service identity first.",
+      "Measure capacity and availability, test backup/rollback, separate logs and transfer charges.",
+      "Review catalog plan/license and service region constraints."
+    ]
+  },
+  {
+    "name": "Akamai Cloud / Linode",
+    "kind": "Virtual machines",
+    "best": "Persistent VM hosting with configurable Linux server sizes and optional storage.",
+    "avoid": "Avoid operating your own server if a static site or managed runtime meets needs; don't assume promotional credits.",
+    "pricing": "https://www.akamai.com/cloud/pricing/cpu",
+    "free": "https://techdocs.akamai.com/cloud-computing/docs/getting-started",
+    "docs": "https://techdocs.akamai.com/cloud-computing/docs/create-a-compute-instance",
+    "checked": "2026-12-29",
+    "eligibility": "Review region/CPU plan, volume/backup/traffic and promotions directly. Actual price varies by region/resources, no assumed perpetual free VM.",
+    "services": [
+      [
+        "Linode Compute",
+        "Linux VM instances.",
+        "Price shared/dedicated CPU and storage/transfer; benchmark workload.",
+        "Secure SSH keys, scoped access, patching/firewall and backups.",
+        "https://techdocs.akamai.com/cloud-computing/docs/compute-instance"
+      ],
+      [
+        "Cloud Manager",
+        "Manage server and resources and view authorized configuration.",
+        "Use for approved scoped resource inspection and billing review.",
+        "Least privileges; no root/shared keys in browser tools.",
+        "https://techdocs.akamai.com/cloud-computing/docs/getting-started"
+      ]
+    ],
+    "beginner": [
+      "Build/test a local app and choose whether a VM is necessary.",
+      "Review official plan prices and authorized cloud account; determine region, OS and SSH/firewall policy.",
+      "Follow official Create a Linode guide only after approving charges, choose reviewed plan with explicit scope.",
+      "Deploy a test app and verify health via secure path; keep management/database ports private.",
+      "Monitor actual charges, storage/backup/network and authorized cleanup."
+    ],
+    "advanced": [
+      "Measure sustained CPU/RAM and I/O, price capacity vs PaaS, account for maintenance.",
+      "Use scoped keys, backups and tested restore; confirm network segmentation.",
+      "Test uptime/failover and security before public exposure."
+    ]
+  },
+  {
+    "name": "Netlify",
+    "kind": "Frontend / web hosting",
+    "best": "Static frontend deployments, build previews and supported managed web runtime.",
+    "avoid": "Don't assume credit-based plan permits unlimited deploys/API/traffic or meets persistent worker needs.",
+    "pricing": "https://www.netlify.com/pricing/",
+    "free": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+    "docs": "https://docs.netlify.com/start/quickstarts/deploy-from-repository/",
+    "checked": "2026-12-29",
+    "eligibility": "Review credit-based pricing, included deploy/compute/traffic limits and auto-recharge setting; no blanket free guarantee.",
+    "services": [
+      [
+        "Projects / Deploy previews",
+        "Git-connected frontend build and preview.",
+        "Static output when no backend; review build/credit consumption.",
+        "Scope Git permissions, preview access and no frontend secrets.",
+        "https://docs.netlify.com/deploy/create-deploys/"
+      ],
+      [
+        "Functions / runtime",
+        "Server-side web capabilities for supported runtimes.",
+        "Review runtime/requests, credit plan and database dependencies.",
+        "Protect private APIs with auth/input validation/limits.",
+        "https://docs.netlify.com/"
+      ]
+    ],
+    "beginner": [
+      "Build static site locally and confirm output directory.",
+      "Review credit-based plan and eligibility, disable unneeded automatic paid top-ups.",
+      "Import only authorized Git repository or reviewed generated static files.",
+      "Select build command/publish folder and review deployment before making it public.",
+      "Test preview/routes and review usage; add a domain only with explicit exact-host authorization."
+    ],
+    "advanced": [
+      "Separate static, server runtime and DB costs; measure build traffic and runtime.",
+      "Review preview protection, secrets and data access; cache appropriate public assets only.",
+      "Use rollback, source-controlled config and scoped deployment permissions."
+    ]
+  },
+  {
+    "name": "Fly.io",
+    "kind": "Managed VM / container",
+    "best": "Container workloads with configurable regions and Machines.",
+    "avoid": "Don't assume finite credits or free allocation covers storage, VM or networking.",
+    "pricing": "https://fly.io/pricing/",
+    "free": "https://docs.fly.io/getting-started/sign-up-sign-in",
+    "docs": "https://docs.fly.io/reference/fly-launch",
+    "checked": "2026-12-29",
+    "eligibility": "Read plan usage/credit conditions, post-credit billing, machine/storage/transfer and region limits; no auto activation.",
+    "services": [
+      [
+        "Machines",
+        "Run apps on configurable machine sizes and regions.",
+        "Estimate runtime, RAM/CPU, volume, networking and scaled replicas.",
+        "Scoped deployment authority, secrets, app routing and private service network.",
+        "https://docs.fly.io/machines/"
+      ],
+      [
+        "Fly Launch",
+        "Config and deployment helper.",
+        "Inspect generated configuration and resource plan before actually launching.",
+        "No automated provisioning from OpenLab; review app exposure and permissions.",
+        "https://docs.fly.io/reference/fly-launch"
+      ]
+    ],
+    "beginner": [
+      "Prepare and test container locally.",
+      "Review account plan, price estimates and intended region; decide if machine deployment fits.",
+      "Read official Fly Launch guide and inspect intended config rather than creating resources blindly.",
+      "Only after explicit approval deploy a private/test app, verify health and runtime logs.",
+      "Review machine/volume/DB/transfer billing and authorized cleanup before using production."
+    ],
+    "advanced": [
+      "Tune selected machine size, region, scaling and storage based on actual metrics.",
+      "Test availability, secure network/secret boundaries and restoration.",
+      "Price always-on vs suspended runtime and residual storage/network charges separately."
+    ]
   }
 ]
