@@ -19,7 +19,7 @@ OpenLab helps developers **understand their cloud, plan a project, compare techn
 | Find useful open-source code | Bounded public GitHub metadata/search by keyword/topic, category, stars/update, custom list; exact public metadata only, not code working-status or security verification. |
 | Plan costs | Exact estimates from manual source-dated rates; 100–1m hypothetical scale scenarios; daily/monthly/annual/user estimates; verified recurring allowances/one-time credits; business, personal cloud and AI/GPU calculators. |
 | Understand actual supplied data | Local sanitized billing CSV totals/charts, observed resource metrics and replacement arithmetic, HTTP log sample error/latency, CSV table profiles, duplicates, literal filter and spreadsheet-safe export. |
-| Review risk | Static sanitized manifest/Docker/HTTP review, npm component-only unsigned BOM draft, pinned Python declaration inventory and supplied exact OSV version matching; logical schema diff, declared outage/traffic/cache/storage simulations. No execution or automatic changes. |
+| Review risk | Static sanitized manifest/Docker/HTTP review, npm component-only unsigned BOM draft, pinned Python declaration inventory, optional local Cargo/uv default registry lock inventory and supplied exact OSV version matching; logical schema diff, declared outage/traffic/cache/storage simulations. No execution or automatic changes. |
 | Developer tools | Exact lexical JSON, synthetic JWT decode-only, secure UUID v4, numeric cron, 14 official AI/GPU resource guides, plus local sanitized declared OpenAPI contract review (no endpoint calls). |
 
 ### Two deliberately different surfaces
