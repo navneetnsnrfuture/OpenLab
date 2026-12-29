@@ -1,0 +1,1 @@
+export type MappingFieldSuggestion={field:string;required:boolean;candidates:string[];suggested_column:string|null;status:string};export function suggestBillMapping(csv:string):{kind:"suggested_header_mapping";headers:string[];fields:MappingFieldSuggestion[];date_format:"YYYY-MM-DD"|"YYYY-MM"|null;date_warning:string;assumptions:string[]};
