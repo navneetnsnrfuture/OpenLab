@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'public-lab/**'
+      - 'README.md'
+      - 'docs/**'
       - 'compose.yaml'
       - 'backend/Dockerfile'
       - 'backend/requirements.txt'
@@ -16,6 +18,8 @@ on:
   pull_request:
     paths:
       - 'public-lab/**'
+      - 'README.md'
+      - 'docs/**'
       - 'compose.yaml'
       - 'backend/Dockerfile'
       - 'backend/requirements.txt'
