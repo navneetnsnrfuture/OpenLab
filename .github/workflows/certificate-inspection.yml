@@ -1,0 +1,33 @@
+name: Offline public certificate inspection
+on:
+  push:
+    paths:
+      - 'tools/inspect_certificate.py'
+      - 'tools/recipe_signature_verify.py'
+      - 'tools/recipe-verification-requirements.txt'
+      - 'tools/tests/test_inspect_certificate.py'
+      - '.github/workflows/certificate-inspection.yml'
+  pull_request:
+    paths:
+      - 'tools/inspect_certificate.py'
+      - 'tools/recipe_signature_verify.py'
+      - 'tools/recipe-verification-requirements.txt'
+      - 'tools/tests/test_inspect_certificate.py'
+      - '.github/workflows/certificate-inspection.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-x509:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/recipe-verification-requirements.txt
+      - run: python -m pip check
+      - run: python -m unittest -v tools.tests.test_inspect_certificate

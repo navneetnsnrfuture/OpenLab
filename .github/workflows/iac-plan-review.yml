@@ -1,0 +1,51 @@
+name: Offline IaC plan review
+on:
+  push:
+    paths:
+      - 'tools/iac_plan_review.py'
+      - 'tools/tests/test_iac_plan_review.py'
+      - '.github/workflows/iac-plan-review.yml'
+  pull_request:
+    paths:
+      - 'tools/iac_plan_review.py'
+      - 'tools/tests/test_iac_plan_review.py'
+      - '.github/workflows/iac-plan-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic no-provider OpenTofu plan in disposable offline container
+        run: |
+          set -euo pipefail
+          umask 077
+          image=ghcr.io/opentofu/opentofu@sha256:7ef3f8e7cef9ea30b53e27a00ddfd9029a03153e45f1135ab0181a7a09de4309
+          docker pull "$image"
+          docker image inspect "$image" --format '{{index .RepoDigests 0}}'
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/main.tf" <<'HCL'
+          variable "fixture" {
+            type = string
+            sensitive = true
+            default = "fixture-secret-not-real"
+          }
+          resource "terraform_data" "synthetic" {
+            input = var.fixture
+          }
+          HCL
+          tofu() {
+            docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -e HOME=/tmp --mount "type=bind,source=$work,target=/work" -w /work "$image" "$@"
+          }
+          tofu version
+          tofu init -backend=false -input=false -no-color > "$work/init.log" 2>&1
+          tofu plan -refresh=false -input=false -no-color -out=fixture.plan > "$work/plan.log" 2>&1
+          tofu show -json fixture.plan > "$work/plan.json"
+          chmod 600 "$work/plan.json"
+          OPENLAB_SYNTHETIC_TOFU_PLAN="$work/plan.json" python -m unittest discover -s tools/tests -p test_iac_plan_review.py -v
