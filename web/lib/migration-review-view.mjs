@@ -1,5 +1,5 @@
 /** Local-only display of sanitized OpenLab migration readiness CLI v1 output. */
-import {parseValidatedJson} from './devtools-json.mjs';
+import {parseStrictIntegerJson} from './devtools-json.mjs';
 const MAX=128*1024;
 const string=x=>typeof x==="string"&&x.length>=1&&x.length<=512&&!/[\u0000-\u001f\u007f]/.test(x);
 const bool=x=>typeof x==="boolean";const number=x=>Number.isSafeInteger(x)&&x>=0;
@@ -31,7 +31,7 @@ function consistent(r){
  if(new Set(s).size!==s.length||new Set(t).size!==t.length)return false;
  return r.tables.every(t=>t.common_columns.every(c=>c.family_status===stateFor(c.source.family,c.target.family)&&c.nullable_status===stateFor(c.source.nullable_declaration,c.target.nullable_declaration)&&c.generated_status===stateFor(c.source.generated_reported,c.target.generated_reported)));
 }
-export function inspectMigrationReview(text){let r;try{r=parseValidatedJson(text,MAX)}catch{throw Error("Malformed, duplicate-key or oversized sanitized migration review JSON (128 KiB).")}if(!reportShape(r)||!consistent(r))throw Error("Unsupported or inconsistent migration readiness report. Use exact sanitized v1 CLI output only, no raw reports or rows.");
+export function inspectMigrationReview(text){let r;try{r=parseStrictIntegerJson(text,MAX)}catch{throw Error("Malformed, duplicate-key or oversized sanitized migration review JSON (128 KiB).")}if(!reportShape(r)||!consistent(r))throw Error("Unsupported or inconsistent migration readiness report. Use exact sanitized v1 CLI output only, no raw reports or rows.");
  const common=r.tables.flatMap(t=>t.common_columns);const states=common.flatMap(c=>[c.family_status,c.nullable_status,c.generated_status]);
  const counts={paired_tables:r.paired_table_count,source_unpaired:r.source_tables_not_paired.length,target_unpaired:r.target_tables_not_paired.length,common_columns:common.length,source_only_reported_columns:r.tables.reduce((n,t)=>n+t.source_only_reported_columns.length,0),target_only_reported_columns:r.tables.reduce((n,t)=>n+t.target_only_reported_columns.length,0),unknown_flags:states.filter(x=>x==="unknown_review").length,different_flags:states.filter(x=>x==="different_reported_value_review").length,same_reported_flags:states.filter(x=>x==="same_reported_value_not_equivalence").length};
  return {...r,limitations:["Manual review required. Reported metadata only; no compatibility guarantee or actual migration result. Same reported type/key/relation shape is not semantic equivalence.","Source hashes are declared report provenance, not independently verified against underlying files. No connection, SQL generation, row reads, migration, backup, restore or execution.","Sanitize identifiers before import; input remains in browser session. Unpaired tables and unknown/partial data mean further investigation."],counts};

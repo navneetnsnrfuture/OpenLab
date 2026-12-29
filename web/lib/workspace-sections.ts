@@ -190,6 +190,7 @@ export const workspaceGroups=[
         "▧",
         "save local session reports"
       ],
+      ["IaC plan review","⇥","terraform opentofu infrastructure plan dry run aggregate change replacement drift review"],
       [
         "Policy preview",
         "◌",

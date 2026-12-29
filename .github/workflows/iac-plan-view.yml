@@ -1,0 +1,62 @@
+name: Local IaC aggregate viewer
+on:
+  push:
+    paths:
+      - 'web/lib/iac-plan-view*'
+      - 'web/app/iac-plan-view.tsx'
+      - 'tools/iac_plan_review.py'
+      - '.github/workflows/iac-plan-view.yml'
+  pull_request:
+    paths:
+      - 'web/lib/iac-plan-view*'
+      - 'web/app/iac-plan-view.tsx'
+      - 'tools/iac_plan_review.py'
+      - '.github/workflows/iac-plan-view.yml'
+permissions:
+  contents: read
+jobs:
+  view:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify actual CLI aggregate against browser parser
+        run: |
+          set -euo pipefail
+          umask 077
+          image=ghcr.io/opentofu/opentofu@sha256:7ef3f8e7cef9ea30b53e27a00ddfd9029a03153e45f1135ab0181a7a09de4309
+          docker pull "$image"
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/main.tf" <<'HCL'
+          variable "fixture" {
+            type = string
+            sensitive = true
+            default = "fixture-secret-not-real"
+          }
+          resource "terraform_data" "synthetic" {
+            input = var.fixture
+          }
+          HCL
+          tofu() {
+            docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -e HOME=/tmp --mount "type=bind,source=$work,target=/work" -w /work "$image" "$@"
+          }
+          tofu init -backend=false -input=false -no-color > "$work/init.log" 2>&1
+          tofu plan -refresh=false -input=false -no-color -out=fixture.plan > "$work/plan.log" 2>&1
+          tofu show -json fixture.plan > "$work/plan.json"
+          chmod 600 "$work/plan.json"
+          python tools/iac_plan_review.py --file "$work/plan.json" --confirm-local-plan-only > "$work/aggregate.json"
+          OPENLAB_SANITIZED_IAC_FIXTURE="$work/aggregate.json" node --test web/lib/iac-plan-view.test.mjs
+      - name: Verify web source lint, typecheck and build
+        working-directory: web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run build

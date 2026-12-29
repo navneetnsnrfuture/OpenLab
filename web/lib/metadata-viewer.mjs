@@ -1,4 +1,4 @@
-import {formatJson} from './devtools.mjs';
+import {parseStrictIntegerJson} from './devtools-json.mjs';
 const err=()=>{throw Error("Unsupported or unsafe metadata report. Use a sanitized metadata-only export from the listed OpenLab CLI; row previews are refused.")};
 const object=x=>x&&typeof x==="object"&&!Array.isArray(x);
 const str=x=>typeof x==="string"&&x.length<=512&&!/[\u0000-\u001f\u007f]/.test(x);
@@ -36,7 +36,7 @@ const modes=[
 function label(x){return x===null?"Unknown":typeof x==="boolean"?(x?"Yes":"No"):String(x)}
 function line(x){return Object.entries(x).map(([k,v])=>k.replaceAll("_"," ")+": "+(Array.isArray(v)?v.map(z=>object(z)?line(z):label(z)).join(" · "):label(v))).join(" | ")}
 export function inspectMetadata(text){
- let r;try{r=JSON.parse(formatJson(text).compact)}catch{throw Error("Malformed, duplicate-key or oversized JSON (128 KiB maximum).")}
+ let r;try{r=parseStrictIntegerJson(text)}catch{throw Error("Malformed, duplicate-key or oversized JSON (128 KiB maximum).")}
  const match=modes.find(([,check])=>check(r));if(!match)err();
  const engine=match[0],items=r.tables||r.collections||[];
  const metadata=(engine==="Qdrant"?[]:items).map(t=>({name:(t.schema?t.schema+".":"")+t.name,columns:(t.columns||[]).map(c=>({name:c.name,detail:line(c)})),indexes:(t.indexes||t.secondary_indexes||[]).map(i=>({name:i.name,detail:line(i)})),foreign_keys:(t.foreign_keys||[]).map((key,i)=>({name:key.name||"FK "+(i+1),detail:line(key)}))}));
