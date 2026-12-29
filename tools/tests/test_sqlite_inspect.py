@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.sqlite_inspect import (
     MAX_FILE_BYTES,
     InspectionError,
@@ -79,6 +80,10 @@ class SQLiteInspectorTests(unittest.TestCase):
         self.assertEqual(report["kind"], "trusted_local_sqlite_snapshot_metadata")
         self.assertFalse(report["row_values_included"])
         self.assertIsNone(report["preview"])
+        assert_metadata_contract(self, ok.stdout, "SQLite")
+        preview = subprocess.run(cmd + ["--trusted-offline-snapshot", "--table", "parents", "--include-row-values", "--limit", "1"],capture_output=True,text=True,check=False,timeout=15)
+        self.assertEqual(preview.returncode,0,preview.stderr)
+        assert_metadata_contract(self,preview.stdout,"SQLite",reject=True)
         self.assertEqual(report["ordinary_table_count"], 6)
         self.assertEqual(report["inspected_table_count"], 6)
         self.assertGreaterEqual(report["excluded_schema_objects"]["internal"], 1)

@@ -1,6 +1,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.duckdb_inspect import InspectError, CONFIG, _guard, _open, _type_family, inspect_snapshot
 
 
@@ -157,6 +158,7 @@ class RealDuckDBTests(unittest.TestCase):
                           "--trusted-offline-snapshot"],capture_output=True,text=True,env=env,timeout=15)
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)["mode"],"local_duckdb_snapshot_metadata_only")
+        assert_metadata_contract(self, p.stdout, "DuckDB")
 
 
 if __name__=="__main__":

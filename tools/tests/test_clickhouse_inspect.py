@@ -1,6 +1,7 @@
 import base64,http.client,json,os,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.clickhouse_inspect import InspectError, Transport, _type_family, _verify_grants, inspect_database,make_tls_context, read_password_file,validate
 
 
@@ -157,6 +158,7 @@ class LocalClickHouseTests(unittest.TestCase):
             capture_output=True,text=True,env=env,timeout=25)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["mode"],"local_clickhouse_metadata_only")
+        assert_metadata_contract(self, r.stdout, "ClickHouse")
 
 
 if __name__=="__main__":

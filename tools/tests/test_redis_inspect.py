@@ -1,6 +1,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.redis_inspect import (
     InspectError, _command, _keyspace, _selected, inspect_server, read_password_file, validate,
 )
@@ -145,6 +146,7 @@ class LocalRedisTests(unittest.TestCase):
             text=True,env=env,timeout=15)
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)["mode"],"local_redis_aggregates_only")
+        assert_metadata_contract(self, p.stdout, "Redis")
         self.assertNotIn(self.SECRET,p.stdout+p.stderr)
 
 
