@@ -1,0 +1,200 @@
+export const workspaceGroups=[
+  [
+    "Start",
+    [
+      [
+        "Build My Project",
+        "▣",
+        "project wizard beginner idea deployment free hosting"
+      ],
+      [
+        "Cloud Learning",
+        "◇",
+        "learn cloud provider service tutorial"
+      ],
+      [
+        "Overview",
+        "▦",
+        "dashboard home summaries"
+      ]
+    ]
+  ],
+  [
+    "Cloud & cost",
+    [
+      [
+        "Cost calculator",
+        "∑",
+        "price calculate cost per user monthly rates"
+      ],
+      [
+        "Billing import",
+        "⇩",
+        "invoice csv upload"
+      ],
+      [
+        "Billing intelligence",
+        "◉",
+        "budget mapping trends gross net credits"
+      ],
+      [
+        "Resource review",
+        "▦",
+        "cpu ram memory bulk resource inventory utilization"
+      ],
+      [
+        "Optimization",
+        "↗",
+        "idle rightsizing performance review"
+      ],
+      [
+        "Scenarios",
+        "◴",
+        "runtime fixed variable scheduling what if"
+      ],
+      [
+        "Rate library",
+        "≡",
+        "compare equivalent manual rates pricing"
+      ],
+      [
+        "Credit finder",
+        "☆",
+        "free credits research provider trials"
+      ],
+      [
+        "Free tier planner",
+        "∑",
+        "zero budget allowance overage credit scenario"
+      ],
+      [
+        "Connections",
+        "⌁",
+        "read only provider import setup account"
+      ]
+    ]
+  ],
+  [
+    "Architecture & data",
+    [
+      [
+        "Architecture",
+        "⌘",
+        "stack advisor workloads design"
+      ],
+      [
+        "Scale planning",
+        "↗",
+        "1000000 users traffic growth daily annual"
+      ],
+      [
+        "Digital twin",
+        "⌬",
+        "runtime dependency what if graph"
+      ],
+      [
+        "Failure & traffic",
+        "◎",
+        "outage cache storage price simulation"
+      ],
+      [
+        "Technology guides",
+        "◇",
+        "encyclopedia language frontend backend DevOps"
+      ],
+      [
+        "Compare",
+        "⇄",
+        "technology database comparison"
+      ],
+      [
+        "Project playbooks",
+        "▤",
+        "project use cases database profiles"
+      ],
+      [
+        "Table preview",
+        "▤",
+        "csv sample inspect columns duplicates filter database"
+      ],
+      [
+        "SQL advisor",
+        "◎",
+        "query static SQL optimization"
+      ],
+      [
+        "Migration plan",
+        "⇥",
+        "database migration rollback checklist"
+      ]
+    ]
+  ],
+  [
+    "Developer & security",
+    [
+      [
+        "Repo Explorer",
+        "⌘",
+        "github repositories open source stars search"
+      ],
+      [
+        "Developer tools",
+        "⌘",
+        "json jwt uuid cron docker http toolkit"
+      ],
+      [
+        "Static review",
+        "◇",
+        "manifest dockerfile static security review"
+      ],
+      [
+        "Dependency inventory",
+        "◈",
+        "npm sbom cyclonedx osv advisory component"
+      ],
+      [
+        "Log sample",
+        "▥",
+        "monitoring latency p95 errors performance"
+      ]
+    ]
+  ],
+  [
+    "Business & advanced",
+    [
+      [
+        "Personal cloud",
+        "⌂",
+        "hardware electricity self host energy"
+      ],
+      [
+        "Business analytics",
+        "▥",
+        "profit profitability burn runway break even payroll"
+      ],
+      [
+        "AI & GPU cost",
+        "∑",
+        "token model gpu vram memory directory inference"
+      ],
+      [
+        "Report shelf",
+        "▧",
+        "save local session reports"
+      ],
+      [
+        "Policy preview",
+        "◌",
+        "automation threshold dry run budget"
+      ],
+      [
+        "Recipe desk",
+        "▣",
+        "community declarative recipe validation"
+      ]
+    ]
+  ]
+] as const;
+export type WorkspaceTab=typeof workspaceGroups[number][1][number][0];
+export type WorkspaceSection=readonly [WorkspaceTab,string,string];
+export const workspaceSections:readonly WorkspaceSection[]=workspaceGroups.flatMap(([,rows])=>rows as readonly WorkspaceSection[]);

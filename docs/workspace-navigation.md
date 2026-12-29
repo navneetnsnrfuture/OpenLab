@@ -1,0 +1,3 @@
+# Simple grouped workspace search and navigation
+
+Local desktop tools are grouped by job (Start, cloud/cost, architecture/data, developer/security, business/advanced), mobile uses optgroup selector and existing bottom quick nav. Search finds real workspace tools by task aliases plus actual wizard projects, provider/service, DB/technology and playbook guides. Keyboard Enter opens best match and Esc clears query; explicit result buttons remain. Light default Poppins licensed self-hosted Latin subset and dark theme kept. No new backend or requests. Tests actual routes for runway/outage/zero budget plus existing routes.
