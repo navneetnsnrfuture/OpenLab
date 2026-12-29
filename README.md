@@ -101,7 +101,7 @@ Inspect sanitized npm v2/v3 lockfiles, exact component occurrences, draft unsign
 
 ### Verified local developer toolkit, free tier, outage/traffic models
 
-Exact JSON formatting preserves lexical big numbers/duplicate-key guard, synthetic JWT decode only, random UUID v4/format validation, five-field numeric cron, sanitized HTTP/Docker static review, 14 official AI/GPU guide entries. [Integrated CI 52420999986](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420999986). Manually verified per-meter allowances, source-dated rates/fees, 0/custom budget, one-time verified credit scoped to selected month [CI 52421021502](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421021502). Declared hard-dependency failure propagation/restoration order and explicit before/after traffic, cache, storage, price scenarios [CI 52421028898](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898). No actual scheduling, migration, failover, provider eligibility, live outages, model execution or cloud operations. Public hardened developer toolkit and 14 AI/GPU guide directory also [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421530078); public allowance/failure variants await independent verification.
+Exact JSON formatting preserves lexical big numbers/duplicate-key guard, synthetic JWT decode only, random UUID v4/format validation, five-field numeric cron, sanitized HTTP/Docker static review, 14 official AI/GPU guide entries. [Integrated CI 52420999986](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420999986). Manually verified per-meter allowances, source-dated rates/fees, 0/custom budget, one-time verified credit scoped to selected month [CI 52421021502](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421021502). Declared hard-dependency failure propagation/restoration order and explicit before/after traffic, cache, storage, price scenarios [CI 52421028898](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898). No actual scheduling, migration, failover, provider eligibility, live outages, model execution or cloud operations. Public hardened developer toolkit and 14 AI/GPU guide directory also [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421530078); public allowance/failure/traffic variants are also [verified live](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422552983).
 
 
 ### Observed log sample analytics
@@ -112,5 +112,10 @@ Analyze authorized sanitized JSONL HTTP sample records, exact latency percentile
 ### Bulk observed resource review
 
 Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency totals, explicit unknowns, validated averages/peaks, review-only utilization heuristics and optional source-dated confirmed-equivalent replacement cost arithmetic. [Verified CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864). No actual cloud inventory access, resize, mutation or savings guarantee.
+
+
+### Grouped local workspace
+
+Actual modules organized by Start, cloud/cost, architecture/data, developer/security, business/advanced; mobile group selector and bottom nav, actual tool aliases and route search with keyboard support, verified rendered self-hosted Poppins. [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).
 
 **OpenLab — Built for Developers. Open for Everyone.**

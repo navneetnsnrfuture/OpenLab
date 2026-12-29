@@ -82,3 +82,9 @@ Local observed sanitized HTTP JSONL sample analysis: nearest-rank latency, error
 ## Bulk observed resource review — 2026-12-29
 
 Actual bounded sanitized CSV resource metrics, duplicate scope/percentage/hours validation, low-utilization and peak review rules, optional equivalent sourced proposed cost. Per-currency totals, known partial subtotals and comparison count. [CI 52422080864](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422080864) synthetic desktop/mobile and local build. No cloud inventory or mutation.
+
+## Public free-tier and failure/traffic scenarios + grouped local navigation — 2026-12-29
+
+Public exact manual recurring allowance and one-time selected month credit model, declared dependency failure/cycle validation and before/after traffic/cache/storage/rate scenario calculator. [Desktop/mobile CI 52422552983](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422552983), HTTPS live; not actual eligibility, outage or provider operation.
+
+Local grouped sidebar/mobile optgroup+bottom navigation, search actual workspace tools via intent aliases plus real guide index, Enter/Escape, rendered bundled Poppins verified. [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).

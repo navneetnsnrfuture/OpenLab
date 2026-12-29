@@ -25,3 +25,6 @@ Optional browser-local 100–1m scale scenarios use measured sustainable through
 
 ### Developer Toolkit and AI/GPU references
 Lossless bounded JSON preserves exact number lexemes and rejects duplicate decoded keys; synthetic-only JWT requires explicit UI confirmation (decode strings only, never verification). UUID validation and bounded batch generation, numeric cron semantics, redacted Dockerfile and response-header static prompts with no raw output from findings. The 14 primary-source AI/GPU/model/runtime guides are not live prices, model access, hardware benchmarks, license grants or compatibility verification. Links open only on user click; no model downloads or live scanning.
+
+### Free-tier planning and declared what-if models
+Optional browser-local zero-budget estimate with 1–10 explicit charge components, manual verified recurring allowances/overage, account eligibility and dated source links, fixed charges and one-time eligible credit only in the selected month. Annual gross excludes credit. No guaranteed free service. Declared hard dependencies only (not real health); offline before/after request, cache, storage and pricing comparisons with unknowns preserved. No infrastructure, provider requests, telemetry or deployment.
