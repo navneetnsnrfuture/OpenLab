@@ -162,7 +162,7 @@ class Transport:
             path,authenticated,want,status_only="/collections",True,200,False
         elif operation=="global_denial" and collection is None:
             path,authenticated,want,status_only="/cluster",True,403,True
-        elif operation=="collection" and isinstance(collection,str) and collection in self.names:
+        elif operation=="collection" and isinstance(collection,str) and NAME.fullmatch(collection) and collection in self.names:
             path,authenticated,want,status_only="/collections/"+collection,True,200,False
         else:
             raise InspectError("Unsupported or out-of-scope metadata request.")
