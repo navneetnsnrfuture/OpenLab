@@ -1,0 +1,5 @@
+# Scale planning — five hypothetical scenarios
+
+For the same app, enter measured sustainable workload and equivalent source-dated rates before comparing 100, 1k, 10k, 100k and 1m active users. Explicit per-user plus fixed request, storage and transfer volumes. The compute-hour lower bound uses measured requests/hour and minimum aggregate runtime. Daily average uses entered period days, monthly total, annual repeats the same month, cost/user explicit. Unknown costs remain null; no guessed capacity or indicated real provider availability. Rates supplied for components require source/region/date. Export JSON with assumptions. No actual provider requests or provisioning. Conceptual diagram is a guide, not discovered topology. Need separate peak load, resilience and security verification.
+
+Local UI typography: bundled Latin Poppins normal 400/700 via Fontsource package @fontsource/poppins@5.3.1 (SIL OFL-1.1; exact included license in web/public/fonts/LICENSE). Package integrity and WOFF2 magic verified by public website contributor, no external font requests; system fallback for other scripts. Actual browser smoke uses synthetic values only.
