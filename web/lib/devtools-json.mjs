@@ -129,6 +129,16 @@ function renderJson(root,indent) {
   return result;
 }
 
+/** Validate duplicate keys/structure before conversion. For manifest metadata only;
+ * callers must separately validate numeric precision and fields. */
+export function parseValidatedJson(text,maxBytes=128*1024){
+  if(!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>512*1024)throw Error("Invalid JSON input capacity.");
+  bounded(text,maxBytes,"JSON input");
+  if(!text.trim())throw Error("Enter JSON text.");
+  parseJson(text);
+  return JSON.parse(text);
+}
+
 export function formatJson(text,indent=2) {
   bounded(text,MAX_JSON,"JSON input");
   if(indent!==2&&indent!==4)throw new Error("Use either two or four indentation spaces.");
