@@ -93,4 +93,9 @@ Upload/paste authorized sanitized CSV sample and inspect actual column type hint
 
 The actual Rust CLI under `local-agent/` validates bounded closed-schema declarative read-only planning requests via stdin. It requires dry-run, exact operation grants/scope, fee acknowledgment for hypothetical AWS billing-only plan, and refuses credential access, cloud mutations, network, files, writes and unsupported operations. **It is not an executor, signed update mechanism, secure vault, credential broker or production agent.** [Reproducible locked offline build + 12 CLI/unit tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644); [unsigned Linux QA binary and checksum](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644/artifacts/18101343254). Read phase docs before use.
 
+
+### Offline component inventory and advisory review
+
+Inspect sanitized npm v2/v3 lockfiles, exact component occurrences, draft unsigned component-only CycloneDX JSON. Optional user-supplied OSV JSON explicitly listed version match, no range or live status evaluation. No matches never means no vulnerabilities. [CI 52420702853](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420702853). No package execution or network.
+
 **OpenLab — Built for Developers. Open for Everyone.**
