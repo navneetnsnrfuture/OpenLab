@@ -26,7 +26,7 @@ OpenLab helps developers **understand their cloud, plan a project, compare techn
 
 **[Public browser workspace](https://openlab.nsnrfuture.com/)**: white-first self-hosted Poppins and dark toggle, 12 project types, compact groups, five mobile shortcuts, searchable actual guides and 27 tool intents (210 indexed entries), scoped English/Hindi/Hinglish wizard help. Safe optional pure browser tools include finance, scale, table preview, allowance, failure/traffic, log/resource sample, developer utilities and schema/component inventory. Inputs remain in browser memory; explicit exports only. Public GitHub metadata is the sole explicit external network operation in these tools. No private API or cloud account credentials.
 
-**Private local workspace**: Docker + Next.js/TypeScript/Tailwind + FastAPI, localhost-only. Adds provider CSV mapping, observed budget intelligence, rate library, static SQL advisor, optimization, report shelf, migration/policy/recipe dry runs, project session plans and verified optional local-only CLIs. This is a single-user prototype, not internet-facing authentication or tenant isolation.
+**Private local workspace**: Docker + Next.js/TypeScript/Tailwind + FastAPI, localhost-only. Adds provider CSV mapping and conservative actual header suggestions, observed budget intelligence, rate library, static SQL advisor, optimization, report shelf, migration/policy/recipe dry runs, 12 source-linked text recipe use cases with session collection, project session plans and verified optional local-only CLIs. This is a single-user prototype, not internet-facing authentication or tenant isolation.
 
 ## Try the private workspace (Docker)
 
@@ -41,7 +41,7 @@ python -c "import secrets; print(secrets.token_hex(32))"
 docker compose up --build
 ```
 
-Open **http://127.0.0.1:3000**. The private FastAPI engine stays on the Compose internal network. The dashboard checks configured browser origin and passes a server-only local token to the API. Do not expose private APIs, .env or token. Stop with `docker compose down`. Report and project inputs are in-session; export JSON/CSV before refreshing or closing. Optional explicit local SQLite invoice snapshot CLI exists; see [API docs](docs/cost-engine-api.md).
+Open **http://127.0.0.1:3000**. The private FastAPI engine stays on the Compose internal network. The dashboard checks configured browser origin and passes a server-only local token to the API. Do not expose private APIs, .env or token. Stop with `docker compose down`. Report/recipe shelves and project inputs retain across local tab navigation in-session; export JSON/CSV before refreshing or closing. Optional explicit local SQLite invoice snapshot CLI exists; see [API docs](docs/cost-engine-api.md).
 
 ## Actual local database and agent tools
 

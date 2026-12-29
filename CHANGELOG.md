@@ -138,3 +138,9 @@ Optional CPU/logical cores/physical memory report, generic OS/architecture only,
 ## Actual local MongoDB metadata inspector — 2026-12-29
 
 Optional pinned direct-loopback scoped MongoDB read-role CLI, fixed connectionStatus identity/role + ordinary collection/index metadata, bounded batches, no document reads, pipelines/validators/raw index options, arbitrary commands or Atlas/remote. [10 actual isolated pinned MongoDB Community 8.0.40 tests, CI 52427873977](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52427873977), wire-command monitoring and synthetic role denial. No user database/credentials accessed.
+
+## Local billing mapping and community recipes — 2026-12-29
+
+Conservative actual CSV header mapping assistant with recognized exact labels, ambiguous cost and date guards, manual correction and explicit existing API normalization. [CI 52427200136](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52427200136). No automatic provider schema/price/semantics assumptions.
+
+12 actual OpenLab-authored source-linked declarative recipes, search/filter/load, duplicate-key guard, session collection/import/export/removal, report and recipe state retained across tabs. [CI 52427748489](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52427748489). No executable recipe, marketplace, external fetching or automatic actions.
