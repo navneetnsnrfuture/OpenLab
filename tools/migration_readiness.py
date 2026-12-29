@@ -249,6 +249,23 @@ def _relationships(engine,table,key,columns):
     return signatures,unknown
 
 
+def _engine_features(engine,table):
+    if engine=="sqlite":
+        return {"storage_engine":None,"sqlite_strict":_bool(table.get("strict")),
+                "sqlite_without_rowid":_bool(table.get("without_rowid"))}
+    if engine in {"mysql","mariadb"}:
+        return {"storage_engine":"InnoDB" if table.get("engine")=="InnoDB" else None}
+    if engine=="duckdb":
+        return {"storage_engine":None,"duckdb_reported_primary_key":_bool(table.get("has_primary_key"))}
+    if engine=="clickhouse":
+        allowed={"MergeTree","ReplacingMergeTree","SummingMergeTree","AggregatingMergeTree",
+                 "CollapsingMergeTree","VersionedCollapsingMergeTree","GraphiteMergeTree",
+                 "Memory","Log","TinyLog","StripeLog"}
+        value=table.get("engine")
+        return {"storage_engine":value if isinstance(value,str) and value in allowed else None}
+    return {"storage_engine":None}
+
+
 def normalize(report):
     report=_mapping(report)
     if report.get("kind")=="trusted_local_sqlite_snapshot_metadata":
@@ -286,7 +303,8 @@ def normalize(report):
         shapes,uncertain_indexes,index_count=_index_shapes(engine,table,columns)
         fks,uncertain_fks=_relationships(engine,table,key,columns)
         tables[key]={"columns":columns,"shapes":shapes,"uncertain_indexes":uncertain_indexes,
-            "reported_index_count":index_count,"fks":fks,"uncertain_fks":uncertain_fks}
+            "reported_index_count":index_count,"fks":fks,"uncertain_fks":uncertain_fks,
+            "engine_features":_engine_features(engine,table)}
     # Out-of-report FK target detail is not evidence of a complete relationship.
     for table in tables.values():
         if table["fks"] is not None:
@@ -390,7 +408,8 @@ def compare_reports(source_report,target_report,mapping=None):
         comparisons.append({"source":_id(left),"target":_id(right),"mapping":method,
             "source_only_reported_columns":sorted(set(ac)-set(bc)),
             "target_only_reported_columns":sorted(set(bc)-set(ac)),
-            "common_columns":common,"indexes":_shapes(a,b),"foreign_keys":_fks(a,b,pairs)})
+            "common_columns":common,"source_engine_features":a["engine_features"],
+            "target_engine_features":b["engine_features"],"indexes":_shapes(a,b),"foreign_keys":_fks(a,b,pairs)})
     report={"version":1,"mode":"offline_metadata_migration_readiness_review",
             "status":"manual_review_required","source_engine":source_engine,"target_engine":target_engine,
             "source_reported_table_count":len(source),"target_reported_table_count":len(target),

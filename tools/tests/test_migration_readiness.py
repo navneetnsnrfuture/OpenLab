@@ -1,5 +1,6 @@
 import json,os,sqlite3,subprocess,sys,tempfile,unittest
 from pathlib import Path
+from unittest.mock import patch
 from tools.migration_readiness import CompareError, compare_reports, read_report
 
 
@@ -92,6 +93,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(table["common_columns"][0]["family_status"],"unknown_review")
         self.assertEqual(table["indexes"]["status"],"unknown_key_shapes")
         self.assertEqual(table["foreign_keys"]["status"],"unknown_relation_metadata")
+        self.assertEqual(table["target_engine_features"]["storage_engine"],"MergeTree")
 
     def test_malformed_and_row_report_rejected(self):
         src,dst,mapping=fixture_reports()
@@ -105,6 +107,11 @@ class ComparisonTests(unittest.TestCase):
         dst["tables"][0]["columns"].append(my_col("id"))
         with self.assertRaises(CompareError):
             compare_reports(src,dst,mapping)
+
+    def test_output_limit(self):
+        source,target,mapping=fixture_reports()
+        with patch("tools.migration_readiness.LIMIT",100),self.assertRaises(CompareError):
+            compare_reports(source,target,mapping)
 
     def test_path_hash_and_actual_cli(self):
         src,dst,mapping=fixture_reports()
@@ -167,6 +174,8 @@ class ActualSnapshotReports(unittest.TestCase):
             col=next(c for c in parent["common_columns"] if c["name"]=="id")
             self.assertEqual(col["source"]["type_basis"],"sqlite_affinity_hint")
             self.assertIsNone(col["source"]["nullable_declaration"])
+            self.assertFalse(parent["source_engine_features"]["sqlite_strict"])
+            self.assertTrue(parent["target_engine_features"]["duckdb_reported_primary_key"])
             self.assertNotIn("private_row_sentinel",json.dumps(report))
             self.assertNotIn("private_default_sentinel",json.dumps(report))
             partial=sqlite_report(sqlite_path,trusted_offline_snapshot=True,table="parent")

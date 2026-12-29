@@ -33,7 +33,7 @@ identity, not a database named null. Mapping JSON example:
 Output includes source/target engines and reported table counts/scopes,
 unpaired source/target tables, paired tables with exact common and unpaired
 column names, coarse reported type families, nullability/generated flags where
-available, simple index key shape differences and reported foreign-key shapes
+available, selected observed table-engine-specific flags (not compatibility), simple index key shape differences and reported foreign-key shapes
 where comparable. A foreign-key target is mapped through the same explicit/
 exact table mapping. Out-of-report or unmapped relationships are unknown, not
 assumed absent. SQLite type comparisons are affinity hints, not SQL type
