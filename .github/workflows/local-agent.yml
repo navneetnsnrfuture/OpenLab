@@ -1,0 +1,62 @@
+name: Local agent validation
+on:
+  push:
+    paths:
+      - 'local-agent/**'
+      - 'docs/phase-12-local-agent.md'
+      - '.github/workflows/local-agent.yml'
+  pull_request:
+    paths:
+      - 'local-agent/**'
+      - 'docs/phase-12-local-agent.md'
+      - '.github/workflows/local-agent.yml'
+permissions:
+  contents: read
+jobs:
+  offline-plan-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: local-agent
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust toolchain evidence
+        run: |
+          rustc --version
+          cargo --version
+          rustup component add rustfmt clippy
+      - name: Generate lock and formatted source evidence (bootstrap only)
+        run: |
+          cargo generate-lockfile
+          cargo fmt --all
+          cargo fetch --locked
+          for f in Cargo.lock src/lib.rs src/main.rs tests/cli.rs; do
+            printf 'OPENLAB_FILE_BEGIN %s\n' "$f"
+            cat "$f"
+            printf 'OPENLAB_FILE_END %s\n' "$f"
+          done
+      - name: Offline tests, clippy and release build
+        run: |
+          cargo fmt --all --check
+          cargo test --frozen
+          cargo clippy --frozen --all-targets -- -D warnings
+          cargo build --frozen --release
+          cargo tree --frozen
+      - name: Actual offline binary smoke and checksum
+        run: |
+          ./target/release/openlab-local-agent --version
+          ./target/release/openlab-local-agent status
+          ./target/release/openlab-local-agent validate-plan < examples/local-plan.json
+          ./target/release/openlab-local-agent validate-plan < examples/aws-hypothetical-plan.json
+          cd target/release
+          sha256sum openlab-local-agent > openlab-local-agent.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-agent-linux-qa
+          path: |
+            local-agent/target/release/openlab-local-agent
+            local-agent/target/release/openlab-local-agent.sha256
+          retention-days: 7
