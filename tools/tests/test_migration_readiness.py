@@ -148,7 +148,10 @@ class ActualSnapshotReports(unittest.TestCase):
             with duckdb.connect(duck_path) as db:
                 db.execute("CREATE SCHEMA app")
                 db.execute("CREATE TABLE app.parent2(id BIGINT PRIMARY KEY, secret VARCHAR)")
-                db.execute("CREATE TABLE app.child2(id INTEGER, parent_id INTEGER REFERENCES app.parent2(id))")
+                # Both are coarse integer family, but this engine rejects mismatched FK widths.
+                with self.assertRaises(duckdb.BinderException):
+                    db.execute("CREATE TABLE app.incompatible(id INTEGER REFERENCES app.parent2(id))")
+                db.execute("CREATE TABLE app.child2(id INTEGER, parent_id BIGINT REFERENCES app.parent2(id))")
                 db.execute("CREATE INDEX child_idx ON app.child2(parent_id)")
                 db.execute("CHECKPOINT")
             src=sqlite_report(sqlite_path,trusted_offline_snapshot=True)
