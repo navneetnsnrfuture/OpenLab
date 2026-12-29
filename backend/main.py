@@ -14,6 +14,7 @@ from starlette.types import ASGIApp, Scope, Receive, Send
 
 from .model import Calculation, BillingImport, BillingExport, Scenario, Usage, Architecture
 from .engine import calculate, billing_report, billing_csv, parse_billing, BillingError, scenario, recommend, architecture
+from .intelligence import IntelligenceRequest, MappedImport, WideImport, intelligence, mapped_import, wide_import
 
 BODY_LIMIT = 2 * 1024 * 1024
 TOKEN_HEADER = b"x-opencostlab-token"
@@ -181,6 +182,18 @@ def create_app(token: str | None = None, hosts: Iterable[str] | None = None) -> 
     def export_route(data: BillingExport):
         return Response(billing_csv(data.records), media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": 'attachment; filename="opencostlab-billing.csv"'})
+
+    @app.post("/v1/billing/intelligence")
+    def intelligence_route(data: IntelligenceRequest):
+        return intelligence(data)
+
+    @app.post("/v1/billing/map")
+    def mapped_import_route(data: MappedImport):
+        return mapped_import(data)
+
+    @app.post("/v1/billing/map-wide")
+    def wide_import_route(data: WideImport):
+        return wide_import(data)
 
     @app.post("/v1/scenario")
     def scenario_route(data: Scenario):

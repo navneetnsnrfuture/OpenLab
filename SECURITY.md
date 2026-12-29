@@ -1,6 +1,6 @@
 # Security
 
-OpenCostLab v0.1 is an experimental **single-user localhost** tool, not a cloud control plane. No claim of immunity to vulnerabilities. No cloud provider credentials are requested or processed by the web UI. Never paste secrets into billing rows or CSV source fields.
+OpenLab v0.1 is an experimental **single-user localhost** tool, not a cloud control plane. No claim of immunity to vulnerabilities. No cloud provider credentials are requested or processed by the web UI. Never paste secrets into billing rows or CSV source fields.
 
 Report vulnerabilities privately using GitHub security advisories (if enabled) or request a confidential maintainer contact via a generic issue. Do not put exploit details, secrets or personal billing data in a public issue. No guaranteed response SLA.
 

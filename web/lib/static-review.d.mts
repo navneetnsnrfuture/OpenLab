@@ -1,0 +1,1 @@
+export type Finding={id:string;level:"review"|"info";title:string;action:string;count:number};export type StaticReport={kind:string;counts:Record<string,number|boolean>;findings:Finding[];assumptions:string[]};export function reviewManifest(manifestText:string,lockText?:string):StaticReport;export function reviewDockerfile(text:string):StaticReport;

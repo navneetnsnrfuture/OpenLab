@@ -1,4 +1,4 @@
-# OpenCostLab roadmap — 15 phases and use cases
+# OpenLab roadmap — 15 phases and use cases
 
 This is a product and implementation roadmap, not a claim that all features already exist. Phase 1 is verified at main commit 3cbe9d639c471ea3a87f0e6092e10709b9bf8639. Every later phase begins in an isolated branch with synthetic fixtures; a phase becomes "verified" only when its documented scope, tests and limitations have been checked. Broader ambitions remain planned.
 
@@ -8,8 +8,8 @@ This is a product and implementation roadmap, not a claim that all features alre
 |---|---|---|---|
 | 1. Knowledge and transparent cost workspace | Developer chooses PostgreSQL vs SQLite, enters official rates, imports actual invoice, calculates cost per user and scenarios, discovers GitHub repositories | 17 Python, 4 JS, 8 browser tests, build/audit, local Compose; no cloud changes | Verified starter |
 | 2. Billing intelligence | FinOps operator reconciles real multi-cloud invoice export, identifies costly services/regions and tracks month-over-month changes and budgets without mixing currencies | Exact Decimal grouping, source mapping, missing-period/credit handling, parser bounds; no guessed savings | In progress |
-| 3. Project & database playbooks | Founder selects project type (ecommerce, SaaS, food ordering, editing/film, etc.), compares candidate stacks, operational tradeoffs, expected workload risks and official docs | Curated scenario-driven guidance, source links, reproducible search/filter, mobile UI | Planned |
-| 4. Static supply-chain and config review | Developer pastes package manifests or configuration and receives actionable inventory/unsafe-pattern checklist without executing code | Bounded parser and secret-redacted findings, malicious input tests; explicit no CVE/working claim | Planned |
+| 3. Project & database playbooks | Founder selects project type (ecommerce, SaaS, food ordering, editing/film, etc.), compares candidate stacks, operational tradeoffs, expected workload risks and official docs | Curated scenario-driven guidance, source links, reproducible search/filter, mobile UI | Implemented candidate; test pending |
+| 4. Static supply-chain and config review | Developer pastes package manifests or configuration and receives actionable inventory/unsafe-pattern checklist without executing code | Bounded parser and secret-redacted findings, malicious input tests; explicit no CVE/working claim | Implemented candidate; test pending |
 | 5. Database manager & query planning | Engineer reviews a query/schema and safe read-only diagnostics/runbook before tuning | No arbitrary SQL execution, injection tests, verified DB-specific suggestions; local agent review before actual connection | Planned |
 | 6. Rate library & alternative comparison | Founder compares user-verified official prices for equivalent SKUs/regions/units, fixed/variable expenses and constraints | Decimal provenance, stale/unknown rate handling, no conversion or unsupported equivalence | Planned |
 | 7. Architecture digital twin & what-if | Architect models component dependencies, runtime hours and scenarios before any deployment or migration | Deterministic model, dependency cycle handling, cost and availability caveats, no provider mutation | Planned |

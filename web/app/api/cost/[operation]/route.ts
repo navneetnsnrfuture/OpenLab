@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from "next/server";
-const paths:Record<string,string>={calculate:"/v1/calculate",billing:"/v1/billing/import",export:"/v1/billing/export",scenario:"/v1/scenario",recommend:"/v1/recommend",architecture:"/v1/architecture"};
+const paths:Record<string,string>={calculate:"/v1/calculate",billing:"/v1/billing/import",export:"/v1/billing/export",scenario:"/v1/scenario",recommend:"/v1/recommend",architecture:"/v1/architecture",intelligence:"/v1/billing/intelligence",map:"/v1/billing/map","map-wide":"/v1/billing/map-wide"};
 const maxBytes=2*1024*1024;
 const failure=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(req:NextRequest,{params}:{params:Promise<{operation:string}>}){
