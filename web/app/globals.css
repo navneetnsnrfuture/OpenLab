@@ -5,3 +5,4 @@
 
 @media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.sidebar{min-width:0;width:100%}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;white-space:normal;gap:4px}.nav button{width:100%;min-width:0;min-height:44px;padding:8px;gap:6px}.top{min-width:0}.grid,.split,.panel,.tool-card{min-width:0}.logo{flex:0 0 41px}.brand{overflow-wrap:anywhere}.hero,.panel{overflow-wrap:anywhere}}
 .brand-mark{display:block;object-fit:contain;border-radius:10px;background:#000;flex:0 0 47px}.sidebar{overflow-y:auto}@media(max-width:800px){.sidebar{overflow:visible}}
+.workspace-select{display:none}@media(max-width:800px){.workspace-select{display:grid}.nav{display:none}.sidebar{gap:10px}.workspace-select select{min-height:48px}.brand-mark{width:43px;height:43px;flex-basis:43px}}

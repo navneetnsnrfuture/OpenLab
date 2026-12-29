@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {evaluatePolicy} from "./policy-preview.mjs";
+const input={metric:"monthly_cost",comparison:"at_or_above",threshold:"10.000001",observed:"10.000001",currency:"USD"};
+test("exact boundary and unknown zero semantics",()=>{assert.equal(evaluatePolicy(input).status,"would_flag");assert.equal(evaluatePolicy({...input,observed:"10"}).status,"would_not_flag");assert.equal(evaluatePolicy({...input,observed:""}).status,"unknown");assert.equal(evaluatePolicy({...input,observed:"0"}).status,"would_not_flag")});
+test("metric/currency bounds and unsupported actions rejected",()=>{assert.throws(()=>evaluatePolicy({...input,currency:"bad"}));assert.throws(()=>evaluatePolicy({...input,metric:"cpu_peak",threshold:"101"}));assert.throws(()=>evaluatePolicy({...input,metric:"stop_instance"}))});

@@ -1,0 +1,3 @@
+# Phase 8 — credit and alternative research starter
+
+Use case: early founder discovers official AWS Activate, Google for Startups Cloud, Microsoft for Startups, Oracle Free Tier and AWS Free Tier entry points. Official source links checked 2026-12-29. Each entry lists conditions to verify and post-credit risk, with category search/shortlist export. No promotional credit amount hardcoded, no automated eligibility determination/application, account access or cloud activation. Program terms change; verify with official provider. Alternative checklist points to local/self-hosted and equivalent workload comparison. Future: broader source registry with dated verification and region-specific constraints, never auto-apply or provision.

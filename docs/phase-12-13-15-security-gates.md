@@ -1,0 +1,10 @@
+# Phases 12, 13 and 15 — boundaries and gates
+
+## 12 Local agent / secure credential isolation — planned, not implemented
+Use case: operator grants a dedicated existing read-only provider identity to a reviewed local agent. Design target Rust process with OS keychain integration (no browser secrets), explicit capability/identity scopes and per-action approval, encrypted data/transport, redacted audit, account/scope verification, local revocation, signed release, SBOM, independent vulnerability review and least-privilege IAM. Separate optional v0.1 AWS Cost Explorer CLI already uses existing local profile with explicit API-fee acknowledgment; not a full agent or vault. No provider credentials collected by current UI, no automatic provider actions. Do not implement credential handling without independent review and explicit authorization.
+
+## 13 Policy dry-run preview — implemented local starter
+Use case: evaluate a proposed monthly cost or measured CPU/RAM/hours threshold before creating any automation. Exact BigInt decimal comparisons, blank observation means unknown (zero remains real), percentage and runtime bounds, one currency for cost. Status would flag/would not flag/unknown, export JSON. No automatic monitoring, scheduled alerts, messages, resource changes, permission escalation or shutdown. Real automations require reviewed event sources, authorization, privacy, rate/fee limits and safe failure behavior.
+
+## 15 Production readiness — audit gate, not completed
+Before exposing private app outside localhost, independently threat-model, test and verify authenticated HTTPS, multi-tenant authN/AuthZ/RLS where applicable, protection from CSRF/SSRF/injection, origin/host and session security, secret management, least privilege, vulnerability/remediation policy, dependency/SBOM provenance, data retention/deletion/backups, audit redaction and incident response. Establish independent penetration test and deployment approval. No claim of being unhackable. The separate static public documentation site is not the private dashboard and does not expose provider APIs, credentials, sensitive state or workers.
