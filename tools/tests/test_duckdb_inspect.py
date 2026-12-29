@@ -115,7 +115,8 @@ class RealDuckDBTests(unittest.TestCase):
     def test_effective_allowlists(self):
         with self.driver.connect(self.path,read_only=True,config=CONFIG) as conn:
             paths=conn.execute("SELECT system.main.current_setting('allowed_paths'), system.main.current_setting('allowed_directories')").fetchone()
-            self.assertEqual(paths,([],[]))
+            self.assertEqual(set(paths[0]),{self.path,self.path+'.wal',self.path+'.wal.recovery',self.path+'.wal.checkpoint'})
+            self.assertEqual(set(paths[1]),{self.path+'.tmp/'})
 
     def test_verified_config_readonly_external_access(self):
         with _open(self.path) as conn:

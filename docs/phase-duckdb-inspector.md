@@ -20,7 +20,11 @@ cooperative offline fingerprint check, not a race-proof barrier against hostile
 processes or adversarial data. Keep the file isolated and unchanged.
 
 DuckDB opens the exact file read-only and fixes security/resource settings:
-external access disabled, no allowed paths/directories, extension autoload and
+external access disabled; DuckDB 2.0.1 internally allowlists the opened snapshot,
+its exact WAL/recovery/checkpoint names and its own temporary directory. The CLI
+checks that these are the only allowlisted locations, rejects every such adjacent
+sidecar, and sets zero temp spill bytes; no additional paths/directories are allowed.
+ extension autoload and
 autoinstall disabled, unsigned/community/mismatched extension loading forbidden,
 extension repositories disabled, persistent/unredacted secrets disabled, 1
 thread, 128 MiB DuckDB-managed memory limit, zero allowed spill/temp bytes,

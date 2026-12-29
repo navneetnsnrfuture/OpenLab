@@ -11,7 +11,7 @@ MAX_FILE = 64 * 1024 * 1024
 MAX_OUTPUT = 1_048_576
 MAX_TABLES = 100
 MAX_ROWS = 5000
-SIDECARS = (".wal", ".tmp", ".wal.tmp", "-wal", "-shm", "-journal")
+SIDECARS = (".wal", ".tmp", ".wal.tmp", ".wal.recovery", ".wal.checkpoint", "-wal", "-shm", "-journal")
 CONFIG = {
     "allow_unsigned_extensions": "false",
     "allow_community_extensions": "false",
@@ -90,7 +90,7 @@ def _rows(conn, sql, params=(), cap=MAX_ROWS):
     return rows
 
 
-def _verify_config(conn):
+def _verify_config(conn,path):
     rows = conn.execute("""SELECT name,value FROM system.main.duckdb_settings()
           WHERE name IN ('enable_external_access','allow_unsigned_extensions',
              'allow_community_extensions','allow_extensions_metadata_mismatch',
@@ -102,8 +102,12 @@ def _verify_config(conn):
     expected = {k:v for k,v in CONFIG.items() if k not in ("memory_limit","max_temp_directory_size")}
     expected.update({"lock_configuration":"true",
                      "memory_limit":"128.0 MiB","max_temp_directory_size":"0 bytes"})
-    if conn.execute("SELECT system.main.current_setting('allowed_paths'), system.main.current_setting('allowed_directories')").fetchone() != ([],[]):
-        raise InspectError("DuckDB file-system allowlists are not empty.")
+    paths, directories = conn.execute("SELECT system.main.current_setting('allowed_paths'), system.main.current_setting('allowed_directories')").fetchone()
+    # Version 2.0.1 automatically permits only this DB and its engine sidecars.
+    # The standalone file guard rejects those sidecars, and temp spill is zero.
+    expected_paths = {path, path+".wal", path+".wal.recovery", path+".wal.checkpoint"}
+    if set(paths) != expected_paths or set(directories) != {path+".tmp/"}:
+        raise InspectError("Unexpected DuckDB file-system allowlist.")
     mismatch = [name for name,value in expected.items() if actual.get(name) != value]
     if mismatch:
         raise InspectError("DuckDB controls could not be verified: " + ", ".join(mismatch))
@@ -119,7 +123,7 @@ def _open(path):
     conn = duckdb.connect(database=path, read_only=True, config=CONFIG)
     try:
         conn.execute("SET lock_configuration=true")
-        _verify_config(conn)
+        _verify_config(conn,path)
         return conn
     except Exception:
         conn.close()
