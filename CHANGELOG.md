@@ -48,3 +48,9 @@ Public static site now reflects the same verified 17 cloud providers/55 service 
 - Actual provider-specific read-only import readiness workflow with explicit operator declaration, export, click to real billing mapping, no credentials, optional AWS CLI separate/may incur fees; mobile bottom quick navigation. [CI 52419477968](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419477968).
 - Local scale scenarios 100–1m users with explicit measured throughput, per-user/fixed volumes, source-dated flat rates, daily/monthly/annual/user costs and conceptual architecture diagram. Self-hosted licensed Poppins. [CI 52419487125](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419487125).
 - Actual observed per-currency net monthly bars, exact bounded BigInt ratios, negatives/missing distinguishable, source table preserved. Combined [CI 52419689607](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419689607). Synthetic test records only, no provider access.
+
+## v0.4.4 — 2026-12-29
+
+Local actual CSV table preview: bounded authorized sanitized sample, column profiles, duplicate count, literal text filter/sorting/paging, metadata profile JSON and spreadsheet-safe visible CSV. [CI 52420028981](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420028981). Not a live database manager.
+
+Public optional Finance Tools released with identical verified pure decimal cores for personal energy/hardware, monthly business analysis and source-aware AI token/energy/weight estimates. [Public desktop/mobile CI 52419923294](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419923294). Browser-only, no financial accounts, real device, inference, credentials or private API. Canonical HTTPS live.
