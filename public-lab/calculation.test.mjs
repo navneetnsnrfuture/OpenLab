@@ -89,3 +89,5 @@ import './python-components.test.mjs';
 import './stack-review.test.mjs';
 
 import {stackCatalog as publicStackCatalog} from './lab/stack-review.mjs';test('46 curated stack source links',()=>{assert.equal(publicStackCatalog.length,46);assert.ok(publicStackCatalog.every(x=>new URL(x[3]).protocol==='https:'));});
+
+import './workload-assistant.test.mjs';

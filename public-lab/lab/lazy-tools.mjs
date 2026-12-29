@@ -3,7 +3,7 @@ const paths=Object.freeze({
  finance:['finance.mjs'],scale:['scale-table.mjs'],dataset:['scale-table.mjs','schema-inventory.mjs'],
  toolkit:['developer.mjs'],models:['developer.mjs'],allowance:['budget-scenarios.mjs'],twin:['budget-scenarios.mjs'],
  logs:['observed.mjs'],resource:['observed.mjs'],review:['schema-inventory.mjs','recipe-openapi.mjs','python-review-ui.mjs','stack-review-ui.mjs'],
- recipes:['recipe-openapi.mjs'],plans:['projects.mjs'],prices:['price-reference-ui.mjs']
+ recipes:['recipe-openapi.mjs'],plans:['projects.mjs'],prices:['price-reference-ui.mjs'],workload:['workload-assistant-ui.mjs']
 });
 const promises=new Map(),failures=new Map(),attempts=new Map();
 const networkFailure=e=>e instanceof TypeError&&/Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Load failed/i.test(e.message);
