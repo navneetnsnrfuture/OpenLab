@@ -20,11 +20,12 @@ export const LIMITATIONS=Object.freeze({
   "HEAD is default; optional GET requires explicit operator confirmation for a safe test endpoint. Do not use against unknown or state-changing paths. No POST/PUT/DELETE/PATCH or automatic scheduling."
  ]),
  hardware:Object.freeze([
-  "Only local OS-reported logical CPU count and physical-memory capacity when available. Container/cgroup limits, actual available memory and usable performance can differ; not a load test.",
-  "No GPU enumeration, disk inspection, network, internet/public IP, machine serial, hostname, hardware identifiers, environment credentials, benchmarks or electricity measurement.",
+  "Local OS-reported logical CPU count, physical-memory capacity and explicitly requested filesystem capacity when available. Container/cgroup limits, actual available memory and usable performance can differ; not a load test.",
+  "No GPU enumeration, disk content traversal, network, internet/public IP, machine serial, hostname, hardware identifiers, environment credentials, benchmarks or electricity measurement. Optional disk capacity reports only the filesystem containing the current directory, not free space or total machine storage.",
   "Missing fields are unknown. Enter independently measured average system watts, runtime, tariff and incremental expenses in Personal Cloud. This report cannot establish local AI model fit or deployment capacity."
  ])
 });
+const LEGACY_HARDWARE_LIMITS=[...LIMITATIONS.hardware];LEGACY_HARDWARE_LIMITS[0]='Only local OS-reported logical CPU count and physical-memory capacity when available. Container/cgroup limits, actual available memory and usable performance can differ; not a load test.';LEGACY_HARDWARE_LIMITS[1]='No GPU enumeration, disk inspection, network, internet/public IP, machine serial, hostname, hardware identifiers, environment credentials, benchmarks or electricity measurement.';
 const exactLimits=(x,expected)=>Array.isArray(x)&&x.length===expected.length&&x.every((v,i)=>v===expected[i]);
 const HEADER_KEYS=Object.freeze(["content-type","content-security-policy","x-content-type-options","referrer-policy","x-frame-options"]);
 const CERT_KEYS=["version","kind","sha256_der_fingerprint","sha256_input_bytes","checked_at_utc","not_before_utc","not_after_utc","declared_interval_state","remaining_seconds_to_not_after","public_key_algorithm","public_key_bits","signature_algorithm_oid","ca_flag_declared","san_dns_count","san_ip_count","wildcard_dns_entries","exact_san_match_for_supplied_identity","limitations"];
@@ -88,11 +89,11 @@ function hardware(x){
      ||!["amd64","x86_64","arm64","aarch64","i386","i686","riscv64","Other / unknown"].includes(x.architecture)
      ||!(x.logical_cpu_count===null||int(x.logical_cpu_count,1,1048576))
      ||!(x.physical_memory_bytes===null||(typeof x.physical_memory_bytes==="string"&&/^[1-9][0-9]{0,19}$(?![\s\S])/.test(x.physical_memory_bytes)&&BigInt(x.physical_memory_bytes)<=18446744073709551615n))
-     ||x.gpu_model!==null||x.gpu_vram_bytes!==null||x.disk_capacity_bytes!==null||x.measured_average_watts!==null
-     ||!exactLimits(x.limitations,LIMITATIONS.hardware))bad();
+     ||x.gpu_model!==null||x.gpu_vram_bytes!==null||!(x.disk_capacity_bytes===null||(typeof x.disk_capacity_bytes==="string"&&/^[1-9][0-9]{0,19}$(?![\s\S])/.test(x.disk_capacity_bytes)&&BigInt(x.disk_capacity_bytes)<=18446744073709551615n))||x.measured_average_watts!==null
+     ||!(exactLimits(x.limitations,LIMITATIONS.hardware)||(x.disk_capacity_bytes===null&&exactLimits(x.limitations,LEGACY_HARDWARE_LIMITS))))bad();
  return {kind:"local_hardware_capacity_snapshot",os_family:x.os_family,architecture:x.architecture,
   logical_cpu_count:x.logical_cpu_count,physical_memory_bytes:x.physical_memory_bytes,gpu_model:null,
-  gpu_vram_bytes:null,disk_capacity_bytes:null,measured_average_watts:null,limitations:[...LIMITATIONS.hardware]};
+  gpu_vram_bytes:null,disk_capacity_bytes:x.disk_capacity_bytes,measured_average_watts:null,limitations:[...LIMITATIONS.hardware]};
 }
 export function parseDiagnosticReport(text){
  try{

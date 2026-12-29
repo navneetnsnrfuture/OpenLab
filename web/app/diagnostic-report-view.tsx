@@ -28,7 +28,7 @@ function ReportDetails({report:r}:{report:DiagnosticReport}){
   <p className="notice">Reported OS capacity only, not usable memory, benchmarking, or AI-model fit. Container limits can differ. Unknown hardware values stay unknown.</p>
   <DetailGrid rows={[["OS family",r.os_family],["Architecture",r.architecture],["Logical CPU count",r.logical_cpu_count],
    ["Physical memory bytes",r.physical_memory_bytes],["GPU model",r.gpu_model],["GPU VRAM bytes",r.gpu_vram_bytes],
-   ["Disk capacity bytes",r.disk_capacity_bytes],["Measured average watts",r.measured_average_watts]]}/></>;
+   ["Current filesystem total bytes",r.disk_capacity_bytes],["Measured average watts",r.measured_average_watts]]}/></>;
 }
 export default function DiagnosticReportView(){
  const input=useRef<HTMLTextAreaElement>(null);
@@ -46,7 +46,7 @@ export default function DiagnosticReportView(){
    <div className="grid">
     <article className="panel"><h3>Public certificate metadata</h3><p className="muted">Trusted public PEM only, offline. No chain or hostname validation.</p><a href="https://github.com/navneetnsnrfuture/OpenLab/blob/main/tools/inspect_certificate.py" target="_blank" rel="noreferrer">CLI source / usage ↗</a></article>
     <article className="panel"><h3>Local HTTP smoke</h3><p className="muted">Optional authorized local loopback only, no remote targets; default HEAD.</p><a href="https://github.com/navneetnsnrfuture/OpenLab/blob/main/tools/local_http_smoke.py" target="_blank" rel="noreferrer">CLI source / usage ↗</a></article>
-    <article className="panel"><h3>Local hardware capacity</h3><p className="muted">Optional generic CPU/RAM report, no hardware identifiers.</p><a href="https://github.com/navneetnsnrfuture/OpenLab/blob/main/tools/system_profile.py" target="_blank" rel="noreferrer">CLI source / usage ↗</a></article>
+    <article className="panel"><h3>Local hardware capacity</h3><p className="muted">Optional generic CPU/RAM report; opt-in current filesystem capacity; no hardware identifiers.</p><a href="https://github.com/navneetnsnrfuture/OpenLab/blob/main/tools/system_profile.py" target="_blank" rel="noreferrer">CLI source / usage ↗</a></article>
    </div><p className="muted"><a href="https://github.com/navneetnsnrfuture/OpenLab#readme" target="_blank" rel="noreferrer">Local workspace documentation ↗</a></p>
   </section>
   <form className="panel section" onSubmit={analyze}><h2>2. Inspect sanitized report</h2>

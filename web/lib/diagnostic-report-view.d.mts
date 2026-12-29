@@ -14,7 +14,7 @@ export type LocalHttpMetadata={
 export type HardwareMetadata={
  kind:"local_hardware_capacity_snapshot";os_family:string;architecture:string;
  logical_cpu_count:number|null;physical_memory_bytes:string|null;gpu_model:null;gpu_vram_bytes:null;
- disk_capacity_bytes:null;measured_average_watts:null;limitations:string[];
+ disk_capacity_bytes:string|null;measured_average_watts:null;limitations:string[];
 };
 export type DiagnosticReport=CertificateMetadata|LocalHttpMetadata|HardwareMetadata;
 export const LIMITATIONS:Readonly<Record<"certificate"|"http"|"hardware",readonly string[]>>;
