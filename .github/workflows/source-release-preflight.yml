@@ -1,0 +1,50 @@
+name: Source release preflight
+on:
+  push:
+    paths:
+      - 'public-lab/**'
+      - 'compose.yaml'
+      - 'backend/Dockerfile'
+      - 'backend/requirements.txt'
+      - 'web/Dockerfile'
+      - 'web/package-lock.json'
+      - 'local-agent/Cargo.lock'
+      - 'local-agent/rust-toolchain.toml'
+      - 'tools/release_preflight.py'
+      - 'tools/tests/test_release_preflight.py'
+      - '.github/workflows/source-release-preflight.yml'
+  pull_request:
+    paths:
+      - 'public-lab/**'
+      - 'compose.yaml'
+      - 'backend/Dockerfile'
+      - 'backend/requirements.txt'
+      - 'web/Dockerfile'
+      - 'web/package-lock.json'
+      - 'local-agent/Cargo.lock'
+      - 'local-agent/rust-toolchain.toml'
+      - 'tools/release_preflight.py'
+      - 'tools/tests/test_release_preflight.py'
+      - '.github/workflows/source-release-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  source-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test preflight refusal and source boundaries
+        run: python -m unittest discover -s tools/tests -p 'test_release_preflight.py' -v
+      - name: Generate unsigned source artifact hashes
+        run: python tools/release_preflight.py > openlab-source-release-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openlab-source-release-preflight
+          path: openlab-source-release-preflight.json
+          retention-days: 7
