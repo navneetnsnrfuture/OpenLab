@@ -74,3 +74,7 @@ Licensed under [Apache-2.0](LICENSE).
 ### Latest verified learning and search increment
 
 Local workspace: 17 providers / 55 service walkthroughs, 65 technology guides, 24 deeper database profiles, exact provider-to-wizard coverage, cross-workspace search and in-session wizard state restoration. [Local verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418906583). Public site: global search across the current public directory and scoped English/Hindi/Hinglish wizard instructions; [public verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418729048). Public expanded curriculum and further tools are separate releases. All rates require verified user input; no private account access.
+
+### Verified personal cloud, business and AI/GPU planning
+
+Use browser-local exact decimal calculations for measured electricity/runtime/hardware cost, business monthly expenses and simple runway/break-even, and manually sourced AI token rates/local energy/theoretical weight size. Never infer actual capacity, prices, live account data or GPU fit. Missing amounts stay unknown; JSON export is explicit. [Core tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418436583) and [integrated desktop/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419229976). This is local self-host workspace; public site integration is separate.

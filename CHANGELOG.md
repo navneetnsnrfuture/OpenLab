@@ -34,3 +34,7 @@ Public static v0.4 source 8f560f157076a60615975c3a59140f95ec6b0676, [CI 52417437
 
 - Local: provider curriculum expanded to 17/55; 65 technologies, 24 database profiles; global workspace search and preserved in-session wizard state. Every wizard hosting candidate must map to an actual guide. Verified exact [CI 52418906583](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418906583).
 - Public: keyboard/mobile global search, scope-labeled English/Hindi/Hinglish wizard help, retained in-memory state across guide navigation. [CI 52418729048](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418729048), deployed to canonical https://openlab.nsnrfuture.com/; no private API exposed. Public expanded curriculum awaits independent deployment.
+
+## v0.4.2 — 2026-12-29
+
+Personal Cloud, Business Analytics, AI & GPU Cost actual local forms, exact BigInt decimal, unknown and zero distinction, JSON export, independent source/region/date required for supplied AI rates, theoretical weight lower bound not memory fit. [Core 44 Node tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418436583); integrated [desktop/mobile smoke and local Docker](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419229976). Synthetic data only, no financial/cloud/device/model access. Public UI integration pending independent tests.
