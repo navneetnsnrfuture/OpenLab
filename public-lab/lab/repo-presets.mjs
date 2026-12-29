@@ -14,3 +14,5 @@ export const presets={
 };
 
 export const discoveryKeywords={"Editing":"video editor","Video / film / movie":"video processing","Animation":"animation","SEO":"seo","Ads / Meta Ads":"marketing api","Hosting":"self hosted deployment","Domains / DNS":"dns management","Payments":"payment gateway","Ecommerce":"ecommerce","Food delivery / ordering":"food delivery","Developer infrastructure":"developer tools"};
+
+Object.assign(presets,{"OpenEdit media concept":["FFmpeg/FFmpeg","SYSTRAN/faster-whisper","Breakthrough/PySceneDetect","AcademySoftwareFoundation/OpenTimelineIO","OHF-Voice/piper1-gpl"],"OpenEdit vision concept":["QwenLM/Qwen3-VL","ollama/ollama","opencv/opencv","google-ai-edge/mediapipe"],"OpenEdit editor tooling concept":["KDE/kdenlive","mltframework/shotcut","mltframework/mlt","blender/blender"],"OpenEdit desktop access concept":["asweigart/pyautogui","microsoft/playwright","pywinauto/pywinauto"]});Object.assign(discoveryKeywords,{"OpenEdit media concept":"media processing","OpenEdit vision concept":"vision model","OpenEdit editor tooling concept":"video editor","OpenEdit desktop access concept":"desktop automation"});

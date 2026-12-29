@@ -9,3 +9,5 @@ Repo Explorer makes explicit public GitHub HTTPS requests only after the user cl
 The source catalog, project/database playbooks and static review are browser-compatible copies from verified local v0.2 main 171f9d8b6f392cbe3d35ad50c1fd321dc997ccba; Repo Explorer removes Node User-Agent and uses no credentials or referrer. The full local application remains private (localhost); do not deploy those API endpoints publicly.
 
 Verification: node tests, static local server and Playwright desktop/mobile synthetic fixtures, including request allowlisting and no external calls before explicit GitHub button. Static deployment publishes only reviewed lab/ assets and vercel.json, not the local app or runtime files.
+
+Developer Toolkit adds bounded browser-only JSON formatting, synthetic JWT header/payload decoding (no signature verification), secure browser UUID v4 and numeric five-field cron explanation (no scheduling/execution). No regex execution or credentials. Theme is neutral light/dark; no theme state stored. OpenEdit is a concept guide with curated public repo presets, not an autonomous editing agent.
