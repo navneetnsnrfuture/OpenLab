@@ -1,7 +1,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-from tools.duckdb_inspect import InspectError, _guard, _open, _type_family, inspect_snapshot
+from tools.duckdb_inspect import InspectError, CONFIG, _guard, _open, _type_family, inspect_snapshot
 
 
 class ValidationTests(unittest.TestCase):
@@ -111,6 +111,11 @@ class RealDuckDBTests(unittest.TestCase):
                           "private_external_sentinel","private_macro_sentinel","ordinary_view","external_view",
                           self.path,str(self.external)):
             self.assertNotIn(forbidden,raw)
+
+    def test_effective_allowlists(self):
+        with self.driver.connect(self.path,read_only=True,config=CONFIG) as conn:
+            paths=conn.execute("SELECT system.main.current_setting('allowed_paths'), system.main.current_setting('allowed_directories')").fetchone()
+            self.assertEqual(paths,([],[]))
 
     def test_verified_config_readonly_external_access(self):
         with _open(self.path) as conn:
