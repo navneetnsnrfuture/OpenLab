@@ -66,7 +66,7 @@ import './log-sample.test.mjs';
 
 import './resource-review.test.mjs';
 
-test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,32);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
+test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,33);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
 
 import './schema-diff.test.mjs';
 
@@ -83,3 +83,5 @@ import './recipe-library.test.mjs';
 import './openapi-review.test.mjs';
 
 import './price-reference.test.mjs';
+
+import './python-components.test.mjs';
