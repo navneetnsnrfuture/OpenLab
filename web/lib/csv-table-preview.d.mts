@@ -1,0 +1,4 @@
+export type ColumnProfile={name:string;index:number;type:string;empty_count:number;distinct_nonempty:number;unique_candidate:boolean};
+export type CsvTable={kind:"local_csv_inspection";columns:string[];rows:string[][];profiles:ColumnProfile[];row_count:number;duplicate_rows:number;limitations:string[]};
+type Options={column?:number;query?:string;sort_column?:number;direction?:"asc"|"desc";page?:number;page_size?:10|25|50};
+export function inspectTable(text:string):CsvTable;export function filterTable(table:CsvTable,options?:Options):{matched:number;page:number;page_size:number;total_pages:number;rows:string[][]};export function exportProfile(table:CsvTable):Omit<CsvTable,"kind"|"rows"|"columns">&{kind:"local_csv_schema_profile"};export function exportVisibleCsv(table:CsvTable,options?:Options):string;
