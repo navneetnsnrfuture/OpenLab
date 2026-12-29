@@ -44,9 +44,9 @@ jobs:
           openssl x509 -req -in "$certs/server.csr" -CA "$certs/ca.pem" -CAkey "$certs/ca-key.pem" -CAcreateserial -out "$certs/server/server-cert.pem" -days 1 -extfile "$certs/extensions" 2>/dev/null
           cp "$certs/ca.pem" "$certs/server/ca.pem"
           chmod 644 "$certs/server/ca.pem" "$certs/server/server-cert.pem"
-          uid=$(docker run --rm --entrypoint id mysql:8.4 -u mysql)
+          uid=$(docker run --rm --entrypoint id mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea -u mysql)
           sudo chown "$uid" "$certs/server/server-key.pem"
-          docker run --rm -d --name "$fixture" --network host -v "$certs/server:/fixture-tls:ro" -e MYSQL_ROOT_PASSWORD=fixture-password-only -e MYSQL_ROOT_HOST=127.0.0.1 mysql:8.4 --port=53307 --bind-address=127.0.0.1 --skip-name-resolve --mysqlx=OFF --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server-cert.pem --ssl-key=/fixture-tls/server-key.pem --require-secure-transport=ON
+          docker run --rm -d --name "$fixture" --network host -v "$certs/server:/fixture-tls:ro" -e MYSQL_ROOT_PASSWORD=fixture-password-only -e MYSQL_ROOT_HOST=127.0.0.1 mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea --port=53307 --bind-address=127.0.0.1 --skip-name-resolve --mysqlx=OFF --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server-cert.pem --ssl-key=/fixture-tls/server-key.pem --require-secure-transport=ON
           for i in $(seq 1 70); do
             if docker exec "$fixture" mysqladmin -h 127.0.0.1 -P 53307 -u root -pfixture-password-only --ssl-mode=VERIFY_IDENTITY --ssl-ca=/fixture-tls/ca.pem ping --silent 2>/dev/null; then break; fi
             sleep 1

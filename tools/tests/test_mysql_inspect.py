@@ -120,7 +120,19 @@ class LocalMySQLTests(unittest.TestCase):
             return inspect_database(database,user,str(self.password_file),self.ca,self.PORT)
 
     def test_actual_metadata_and_exclusions(self):
-        report=self.inspect()
+        observed=[]
+        original=self.driver.cursors.Cursor.execute
+        def spy(cursor,sql,args=None):
+            observed.append(" ".join(sql.split()))
+            return original(cursor,sql,args)
+        with patch.object(self.driver.cursors.Cursor,"execute",spy):
+            report=self.inspect()
+        self.assertEqual(len(observed),13)
+        for query in observed:
+            self.assertTrue(query.startswith(("SELECT VERSION()","SHOW SESSION STATUS","SHOW GRANTS",
+                 "SET SESSION ","START TRANSACTION READ ONLY","SELECT @@transaction_read_only"))
+                or (" FROM information_schema." in query and query.startswith("SELECT ")))
+        self.assertEqual(sum(" FROM information_schema." in query for query in observed),4)
         tables={t["name"]:t for t in report["tables"]}
         self.assertEqual(set(tables),{"parent","child","hidden_fk"})
         self.assertEqual(tables["child"]["foreign_keys"][0]["target"],"parent")
@@ -162,6 +174,9 @@ class LocalMySQLTests(unittest.TestCase):
                 with self.assertRaises(self.driver.MySQLError) as e:
                     cur.execute("UPDATE fixturedb.parent SET secret='changed'")
                 self.assertEqual(e.exception.args[0],1142)
+                with self.assertRaises(self.driver.MySQLError) as cross:
+                    cur.execute("SELECT * FROM otherdb.t")
+                self.assertEqual(cross.exception.args[0],1142)
 
     def test_actual_cli_loopback(self):
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(("MYSQL","MARIADB"))}
