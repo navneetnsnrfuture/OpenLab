@@ -1,0 +1,3 @@
+# Observed monthly net charts
+
+Actual user-provided billing records only. Each currency is separate; bars show relative absolute monthly net cost scaled against the maximum in that currency, with negative net credits explicitly marked, missing months not zero, observed amounts preserved in table. Pure BigInt normalization avoids floating-point money conversion; ratio is truncated to 0.01 percentage point for rendering only. At most 120 periods, bounded decimal inputs; fall back to exact table on invalid or excessive chart input. No projection or automatic deduplication. CI uses synthetic data and verifies missing-month chart rendered on desktop/mobile.
