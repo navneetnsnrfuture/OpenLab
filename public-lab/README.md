@@ -31,3 +31,6 @@ Optional browser-local zero-budget estimate with 1–10 explicit charge componen
 
 ### Observed samples (browser-local)
 Sanitized JSON Lines with only UTC timestamp, generic service label, integer HTTP status and decimal duration yields aggregated observed sample latency (nearest rank) and HTTP status proportions; no actual uptime or telemetry. Sanitized metrics CSV (up to 500 rows) reviews observed CPU/RAM average and peak, runtime and cost, with optional equivalent manually sourced replacement. Per-currency unknown totals and partial subtotals are distinct; review heuristics never imply safe resizing or realized savings. Local file selection/paste, filters, and explicit full analysis JSON download. No private account, endpoint, live provider or data upload.
+
+### Compact responsive navigation and search
+Build My Project remains first. Public tools use Learn / Costs / Developer / Advanced groups, with visible-tab keyboard arrows/Home/End and remembered selection during the session. Phones provide five quick shortcuts (Build, Learn, Costs, Tools, More). Global search includes the actual tool views and intent aliases; tool results open and focus an existing control. Wizard language assistance is scoped to the wizard; technical content and tools are English. No cloud credentials or backend exposure.

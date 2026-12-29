@@ -116,7 +116,7 @@ Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency t
 
 ### Grouped local workspace
 
-Actual modules organized by Start, cloud/cost, architecture/data, developer/security, business/advanced; mobile group selector and bottom nav, actual tool aliases and route search with keyboard support, verified rendered self-hosted Poppins. [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).
+Actual modules organized by task; local mobile group selector and bottom nav, actual tool aliases and route search with keyboard support, verified rendered self-hosted Poppins. Public compact grouping and 5 mobile shortcuts, 24 actual tool intents and total 207 searchable guides/tools also [verified live across desktop/390px/320px](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424440314). [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).
 
 
 ### Trusted local SQLite snapshot inspector

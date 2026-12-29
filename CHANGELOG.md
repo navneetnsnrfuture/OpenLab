@@ -106,3 +106,7 @@ Bounded sanitized schema JSON version 1 before/proposed diff with identifier/ref
 ## Actual local PostgreSQL metadata-only connector — 2026-12-29
 
 Optional direct loopback PostgreSQL CLI, pinned psycopg, scoped restricted role, verified read-only transaction and fixed catalog metadata queries, no table data/arbitrary SQL/remote hosts/credentials in web. [8 exact actual isolated PostgreSQL 18.7 tests, CI 52424607693](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424607693). Synthetic local cluster only, no user DB/cloud access, no remote transport-security or universal DB compatibility claim.
+
+## Public compact workspace navigation — 2026-12-29
+
+Four public workspace tool groups, five mobile bottom shortcuts, remembered selected tab, visible tab keyboard arrows/Home/End, 24 actual tool intent search entries (207 total), exact destination control/heading focus. White Poppins wizard remains primary. [Desktop 1366, mobile 390 and narrow 320 full regression CI 52424440314](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424440314); private local CI and source boundary preflight separately green. HTTPS deployed. No new data/network/backend.
