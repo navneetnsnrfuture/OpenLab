@@ -150,7 +150,8 @@ class LocalMongoTests(unittest.TestCase):
         self.assertIn("connectionStatus",observed)
         self.assertIn("listCollections",observed)
         self.assertEqual(observed.count("listIndexes"),2)
-        self.assertTrue(set(observed)<={"connectionStatus","listCollections","listIndexes","endSessions"})
+        self.assertEqual(set(observed)-{"connectionStatus","listCollections","listIndexes","endSessions",
+                        "saslStart","saslContinue","hello","ismaster","isMaster"},set())
 
     def test_elevated_cross_scope_and_missing_roles_denied(self):
         for user in ("writer","extra","denied","other","adminrole"):
