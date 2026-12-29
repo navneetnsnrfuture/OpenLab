@@ -1,3 +1,4 @@
 # Optional local CLI only, not installed by the web/backend runtime.
 psycopg==3.3.11
 psycopg-binary==3.3.11
+typing-extensions==4.16.0
