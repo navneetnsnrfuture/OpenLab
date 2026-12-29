@@ -1,13 +1,13 @@
 // Scoped language assistance: wizard labels/help only. No private data, no translation API.
 const english={
- "wizard-title":"Build My Project","wizard-intro":"Choose a product, describe the workload, select a region and budget. Enter your own rates from official pricing sources for an exact, transparent estimate. Unknown values remain unknown.",
+ "wizard-title":"Build My Project","wizard-intro":"Choose what you want to build, define the workload, and compare your own source-checked rates. Unknown values stay unknown.",
  "wizard-heading1":"What do you want to build?","wizard-heading2":"Tell us about your project","wizard-heading3":"Your planning checklist",
- "wizard-workload-help":"Users are context only, never a capacity estimate. Enter measured or explicitly assumed workload totals. Blank means unknown; use 0 only when the resource truly is not used.",
- "wizard-budget-help":"A zero budget does not guarantee a free provider. Use explicit zero rates only when verified against official eligibility, quotas, region and expiry. Unknown rates stay unknown.",
+ "wizard-workload-help":"Users are context, not capacity. Enter measured or assumed usage. Blank = unknown; 0 = none.",
+ "wizard-budget-help":"Zero budget is not a free-cloud guarantee. Check official eligibility, limits, region and expiry before entering a zero rate.",
  "wizard-next1":"Next: workload →","wizard-back2":"← Back","wizard-next2":"Next: deployment options →","wizard-back3":"← Edit workload","wizard-calc":"Compare entered rates","wizard-reset":"Reset wizard",
- "wizard-compare-title":"Compare candidate deployment rates","wizard-compare-help":"Find current prices for the exact service and region from official links. Enter your measured or assumed usage and manually checked rates. Costs exclude taxes, discounts, unentered features, committed plans, minimums and regional differences. No free allowance assumed, no currency conversion, no recommendation of capacity from user count.",
- "wizard-final-help":"This is a transparent planning comparison only. Free tiers/credits are subject to current provider eligibility, metering, region, expiry and account conditions. Verify official terms, set budgets and alerts before any approved deployment. The public wizard never creates resources or accounts.",
- "wizard-language-scope":"Primary wizard labels and help only; technical/provider content, validation details, and calculations remain English."
+ "wizard-compare-title":"Compare candidate deployment rates","wizard-compare-help":"Enter current rates for the exact service and region. Estimates exclude taxes, discounts, minimums and unentered fees. No auto credits, currency conversion or capacity sizing.",
+ "wizard-final-help":"Free tiers and credits depend on eligibility, quotas, region, expiry and account conditions. Verify official terms, set budgets and alerts. This website never creates resources or accounts.",
+ "wizard-language-scope":"Wizard labels/help only. Technical guides, validation and results remain English."
 };
 const hindi={
  "wizard-title":"अपना प्रोजेक्ट बनाएं","wizard-intro":"प्रोडक्ट चुनें, काम का अनुमान बताएं, क्षेत्र और बजट चुनें। सटीक अनुमान के लिए आधिकारिक स्रोतों से खुद जांची दरें दर्ज करें। अज्ञात मान अज्ञात ही रहेंगे।",
