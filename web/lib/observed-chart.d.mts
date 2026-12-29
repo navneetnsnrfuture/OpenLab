@@ -1,0 +1,1 @@
+export function netCostBars(rows:{month:string;cost:string|null}[]):{month:string;cost:string|null;sign:"missing"|"negative"|"positive"|"zero";percentage:number|null}[];

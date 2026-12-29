@@ -78,4 +78,9 @@ Local workspace: 17 providers / 55 service walkthroughs, 65 technology guides, 2
 
 Use browser-local exact decimal calculations for measured electricity/runtime/hardware cost, business monthly expenses and simple runway/break-even, and manually sourced AI token rates/local energy/theoretical weight size. Never infer actual capacity, prices, live account data or GPU fit. Missing amounts stay unknown; JSON export is explicit. [Core tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418436583) and [integrated desktop/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419229976). This is local self-host workspace; public site integration is separate.
 
+
+### Verified local provider guidance, scale planning, charts
+
+Prepare a scoped, non-executed import checklist for 17 providers (only optional separate local AWS CLI mock tested), then open real explicit billing mapping. Model five growth scenarios from measured workload rates and fixed/variable costs, explicit daily/monthly/annual and cost/user. Actual billing charts show observed per-currency net costs, missing months and net credits. Local mobile quick navigation and self-hosted licensed Latin Poppins. [Readiness/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419477968), [scale/fonts CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419487125), [combined chart CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419689607). No cloud requests, account credentials, actual infrastructure or guarantees.
+
 **OpenLab — Built for Developers. Open for Everyone.**

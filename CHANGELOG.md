@@ -42,3 +42,9 @@ Personal Cloud, Business Analytics, AI & GPU Cost actual local forms, exact BigI
 ## Public curriculum and Poppins refinement — 2026-12-29
 
 Public static site now reflects the same verified 17 cloud providers/55 service guides, 65 technologies, 24 DB profiles. Real provider-to-wizard mapping, shorter beginner-oriented text, visible safety caveats with expandable detail, licensed local Poppins Latin + Devanagari WOFF2 400/700, SIL OFL and source metadata included. [CI 52419552375](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419552375), actual desktop/mobile loaded fonts with no third-party font requests. Verified canonical HTTPS deployment. No privileged API or provider accounts.
+
+## v0.4.3 — 2026-12-29
+
+- Actual provider-specific read-only import readiness workflow with explicit operator declaration, export, click to real billing mapping, no credentials, optional AWS CLI separate/may incur fees; mobile bottom quick navigation. [CI 52419477968](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419477968).
+- Local scale scenarios 100–1m users with explicit measured throughput, per-user/fixed volumes, source-dated flat rates, daily/monthly/annual/user costs and conceptual architecture diagram. Self-hosted licensed Poppins. [CI 52419487125](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419487125).
+- Actual observed per-currency net monthly bars, exact bounded BigInt ratios, negatives/missing distinguishable, source table preserved. Combined [CI 52419689607](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419689607). Synthetic test records only, no provider access.
