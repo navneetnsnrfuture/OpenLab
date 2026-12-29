@@ -1,0 +1,1 @@
+export function inspectOpenApi(text:string):{kind:"openapi_declared_contract_review";openapi:string;operation_count:number;declared_scheme_types:string[];skipped_paths:number;unresolved_references:number;operations:{method:string;path:string;security_source:string;security_status:string;unknown_schemes:string[];response_codes:string[];findings:string[]}[];assumptions:string[]};

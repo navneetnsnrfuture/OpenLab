@@ -144,6 +144,7 @@ export const workspaceGroups=[
         "⌘",
         "json jwt uuid cron docker http toolkit"
       ],
+      ["API contract review","⌘","openapi swagger api paths methods security declarations"],
       [
         "Static review",
         "◇",

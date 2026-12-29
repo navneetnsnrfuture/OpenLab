@@ -1,0 +1,3 @@
+# Local declared OpenAPI contract review
+
+Optional actual browser-local sanitized OpenAPI 3.0/3.1 JSON analysis. Bounded path/method declarations, effective operation vs global security, explicit no requirement/optional alternative/unresolved scheme review prompts, declared response code classes and potentially write method prompts. Filter/paginate and export metadata-only review. Strict duplicate-key JSON; skip unsupported/unsafe path labels and unresolved refs. No server URLs or dependencies fetched, examples/keys/tokens/actual bodies or raw security config emitted. No HTTP/network, code generation, actual API test/security assurance or live endpoint scan. A declared security requirement does not prove actual authorization. Tests synthetic fixtures.
