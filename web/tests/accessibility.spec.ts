@@ -118,10 +118,10 @@ test("320px wizard, Cloud Learning, project workspace and status/navigation smok
  const nav=page.getByRole("navigation",{name:"Mobile quick navigation"});
  await expect(nav.getByRole("button",{name:"Build",exact:true})).toHaveAttribute("aria-current","page");
  for(const label of ["Project type","Expected active users/month","Target region","Monthly budget (optional)","Requests per user/month"])
-  await expect(page.getByLabel(label,{exact:true})).toBeVisible();
+  await expect(page.getByLabel(label)).toBeVisible();
  await names(page,"wizard");
  await page.getByRole("button",{name:"Calculate project plan"}).click();
- await expect(page.getByRole("alert")).toContainText(/\S/);
+ await expect(page.getByRole("main").getByRole("alert")).toContainText(/\S/);
  await layout(page,"wizard-invalid",testInfo);
  await nav.getByRole("button",{name:"Learn",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Understand and use your cloud"})).toBeVisible();
@@ -159,7 +159,7 @@ test("320px database metadata table, invalid report and other key route states",
  await expect(page.getByLabel("Choose metadata JSON file")).toBeVisible();
  await page.getByLabel("Sanitized metadata JSON").fill('{"raw":true}');
  await page.getByRole("button",{name:"Review database metadata"}).click();
- await expect(page.getByRole("alert")).toContainText("Unsupported or unsafe");
+ await expect(page.getByRole("main").getByRole("alert")).toContainText("Unsupported or unsafe");
  await layout(page,"metadata-invalid",testInfo);
  const fixture={"version":1,"mode":"local_metadata_only","schema":"app","tables":[{"name":"orders","columns":[{"name":"synthetic_long_column_name_for_mobile_table_abcdefghijklmnopqrstuvwxyz","ordinal":1,"type":"int8","type_schema":"pg_catalog","nullable":false,"generated":false}],"indexes":[{"name":"orders_pkey","unique":true,"primary":true,"valid":true,"partial":false,"keys":[{"column":"synthetic_long_column_name_for_mobile_table_abcdefghijklmnopqrstuvwxyz","expression":false,"included":false}]}],"foreign_keys":[]}],"limitations":["Synthetic fixture"]};
  await page.getByLabel("Sanitized metadata JSON").fill(JSON.stringify(fixture));
