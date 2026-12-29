@@ -1,0 +1,1 @@
+export function compareLogicalSchemas(beforeText:string,afterText:string):{kind:"logical_schema_diff";before_tables:number;after_tables:number;total_changes:number;potential_breaking:number;changes:{table:string;item:string|null;kind:string;risk:"potential_breaking"|"review";reason:string}[];assumptions:string[]};
