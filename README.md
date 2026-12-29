@@ -45,6 +45,8 @@ Open **http://127.0.0.1:3000**. The private FastAPI engine stays on the Compose 
 
 ## Actual local database and agent tools
 
+The [Database metadata workspace](docs/database-metadata-workspace.md) reviews sanitized exact metadata-only local reports from the eight verified database inspectors. Search and expand columns/indexes/FKs, view Redis aggregates and export a normalized report. No database connection or row data is accepted.
+
 | Tool | What is verified | Scope |
 |---|---|---|
 | [SQLite snapshot inspector](docs/phase-sqlite-inspector.md) | Ordinary table/column/index/FK metadata and explicit selected preview, max 25 rows | POSIX trusted standalone offline snapshot only; read-only, no links/WAL/sidecars, no arbitrary SQL |
