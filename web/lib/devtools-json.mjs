@@ -139,6 +139,22 @@ export function parseValidatedJson(text,maxBytes=128*1024){
   return JSON.parse(text);
 }
 
+/** Strict safe canonical integer-only JSON for metadata/aggregate reports. */
+export function parseStrictIntegerJson(text,maxBytes=128*1024){
+  if(!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>512*1024)throw Error("Invalid JSON input capacity.");
+  bounded(text,maxBytes,"JSON input");
+  if(!text.trim())throw Error("Enter JSON text.");
+  const root=parseJson(text);
+  function check(node){
+    if(node.type==="number"){
+      if(node.raw.length>17||! /^(?:0|-?[1-9]\d*)$/.test(node.raw))throw Error("Metadata requires canonical integers, no fractional or exponent values.");
+      const n=BigInt(node.raw);if(n<BigInt(Number.MIN_SAFE_INTEGER)||n>BigInt(Number.MAX_SAFE_INTEGER))throw Error("Metadata integer exceeds exact safe range.");
+    }else if(node.type==="object")node.entries.forEach(([,value])=>check(value));
+    else if(node.type==="array")node.entries.forEach(check);
+  }
+  check(root);return JSON.parse(text);
+}
+
 export function formatJson(text,indent=2) {
   bounded(text,MAX_JSON,"JSON input");
   if(indent!==2&&indent!==4)throw new Error("Use either two or four indentation spaces.");

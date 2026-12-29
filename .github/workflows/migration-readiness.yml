@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/migration*'
       - 'tools/tests/test_migration_readiness.py'
+      - 'web/lib/migration-review-view.mjs'
       - 'tools/sqlite_inspect.py'
       - 'tools/duckdb_inspect.py'
       - '.github/workflows/migration-readiness.yml'
@@ -11,6 +12,7 @@ on:
     paths:
       - 'tools/migration*'
       - 'tools/tests/test_migration_readiness.py'
+      - 'web/lib/migration-review-view.mjs'
       - 'tools/sqlite_inspect.py'
       - 'tools/duckdb_inspect.py'
       - '.github/workflows/migration-readiness.yml'
@@ -20,10 +22,15 @@ jobs:
   offline-comparison:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      OPENLAB_MIGRATION_VIEW_CONTRACT: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
