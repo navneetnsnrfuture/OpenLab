@@ -7,11 +7,11 @@ Open-source cloud cost and developer knowledge workspace by **NSNR_LAB**.
 
 OpenLab is a local-first, transparent planning tool for developers and small teams. It helps compare technologies, calculate costs from rates you supply, analyze invoices, and model architecture decisions. No mandatory SaaS, AI, Supabase, Firebase, or paid account is required.
 
-**Public Build My Project workspace:** [openlab.nsnrfuture.com](https://openlab.nsnrfuture.com/). The separate static surface runs a light-first **Build My Project** wizard with explicit user/workload/budget and user-entered source-dated rates, [Cloud Learning Center](docs/cloud-learning-center.md) (13 providers/47 services with beginner/advanced instructions), browser-local estimate, normalized billing analysis, searchable guides, static review, safe developer toolkit and explicit bounded public GitHub metadata. It does not expose the private engine, cloud credentials or live provider accounts.
+**Public Build My Project workspace:** [openlab.nsnrfuture.com](https://openlab.nsnrfuture.com/). The separate static surface runs a light-first **Build My Project** wizard with explicit user/workload/budget and user-entered source-dated rates, [Cloud Learning Center](docs/cloud-learning-center.md) (17 providers/55 services with beginner/advanced instructions), browser-local estimate, normalized billing analysis, searchable guides, static review, safe developer toolkit and explicit bounded public GitHub metadata. It does not expose the private engine, cloud credentials or live provider accounts.
 
 ## Verified local releases: Phase 1–4 and v0.3 bounded starters
 
-- Searchable technology directory with 59 entries, use cases, tradeoffs, setup/security and optimization tips, official documentation and pricing/license links.
+- Searchable technology directory with 65 entries, use cases, tradeoffs, setup/security and optimization tips, official documentation and pricing/license links.
 - Side-by-side technology comparison.
 - GitHub Repo Explorer: curated use-case presets, keyword/topic discovery sorted by stars or recent updates (10 per page, max 30 results), and custom 1–5 public repository names. Explicit GitHub REST API lookup of stars, update/push dates, archive/disabled state, license and description, 15-minute local metadata cache, search/filter, JSON export. Metadata is not a test of working code; no token or code execution. Rate limits and failures shown honestly.
 - Decimal-based estimate builder with quantity, unit cost, currency, region, date and source for every rate. Optional cost per user and profitability.
@@ -22,7 +22,7 @@ OpenLab is a local-first, transparent planning tool for developers and small tea
 
 The verified local release adds [billing intelligence and explicit provider mapping](docs/phase-2-billing-intelligence.md), [project playbooks and detailed database profiles](docs/phase-03-playbooks.md), and [browser-local static manifest/Dockerfile review](docs/phase-04-static-review.md). These are planning/screening features, not live cloud management, vulnerability guarantees or automatic deployments. The tested v0.3 local release includes SQL static review, exact equivalent-rate comparison, declared architecture what-if model, official credit research, session report shelf, migration and policy dry-runs, and declarative recipe validation. These are deliberately bounded planning tools. See [OpenEdit Agent concept guide](docs/openedit-agent-use-case.md) (research only, not an implemented editor or computer-use agent). See [15-phase roadmap](docs/roadmap-15-phases.md) and [verified changelog](CHANGELOG.md).
 
-There is **no live universal cloud connector** in v0.1. Provider connections use documented export/import workflows; an optional separate AWS Cost Explorer CLI requires explicit operator confirmation of possible API fees and user-provided read-only access. No cloud calls were made by development tests. The dashboard shows unfilled estimates as unavailable, never synthetic metrics as actual data.
+There is **no live universal cloud connector**. Provider connections use documented export/import workflows; an optional separate AWS Cost Explorer CLI requires explicit operator confirmation of possible API fees and user-provided read-only access. No cloud calls were made by development tests. The dashboard shows unfilled estimates as unavailable, never synthetic metrics as actual data.
 
 ## Quick start (Docker)
 
@@ -69,12 +69,13 @@ Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_
 
 Licensed under [Apache-2.0](LICENSE).
 
-**OpenLab — Built for Developers. Open for Everyone.**
 
 ### Latest verified learning and search increment
 
-Local workspace: 17 providers / 55 service walkthroughs, 65 technology guides, 24 deeper database profiles, exact provider-to-wizard coverage, cross-workspace search and in-session wizard state restoration. [Local verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418906583). Public site: global search across the current public directory and scoped English/Hindi/Hinglish wizard instructions; [public verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418729048). Public expanded curriculum and further tools are separate releases. All rates require verified user input; no private account access.
+Local workspace: 17 providers / 55 service walkthroughs, 65 technology guides, 24 deeper database profiles, exact provider-to-wizard coverage, cross-workspace search and in-session wizard state restoration. [Local verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418906583). Public site: global search across the current public directory and scoped English/Hindi/Hinglish wizard instructions; [public verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418729048). Public expanded curriculum, licensed self-hosted Poppins typography and clearer walkthroughs are live and [verified](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419552375); additional tools are separate releases. All rates require verified user input; no private account access.
 
 ### Verified personal cloud, business and AI/GPU planning
 
 Use browser-local exact decimal calculations for measured electricity/runtime/hardware cost, business monthly expenses and simple runway/break-even, and manually sourced AI token rates/local energy/theoretical weight size. Never infer actual capacity, prices, live account data or GPU fit. Missing amounts stay unknown; JSON export is explicit. [Core tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418436583) and [integrated desktop/mobile CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419229976). This is local self-host workspace; public site integration is separate.
+
+**OpenLab — Built for Developers. Open for Everyone.**

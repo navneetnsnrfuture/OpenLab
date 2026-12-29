@@ -1,0 +1,13 @@
+Poppins font assets, self-hosted.
+Source package: @fontsource/poppins@5.3.1
+https://fontsource.org/fonts/poppins/use
+https://registry.npmjs.org/@fontsource%2Fpoppins/5.3.1
+Upstream: https://github.com/google/fonts/tree/main/ofl/poppins
+License: SIL Open Font License 1.1; Copyright 2020 The Poppins Project Authors.
+Exact distribution license included as LICENSE.txt.
+Registry tarball SHA512 integrity verified before extraction: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==
+poppins-latin-400-normal.woff2 SHA256 7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f (7884 bytes)
+poppins-latin-700-normal.woff2 SHA256 9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526 (7816 bytes)
+poppins-devanagari-400-normal.woff2 SHA256 6b986471df6084ba6f89749100b2731200a722d3de0e00f48e1967f21eb2adc0 (39660 bytes)
+poppins-devanagari-700-normal.woff2 SHA256 de10eb6f1f452594080f69e1e4925fc68f2d594b4837c70b6c8e6ac0e8384916 (39252 bytes)
+No web font CDN requests are made. The same-origin subset CSS uses the package unicode ranges with font-display: swap.

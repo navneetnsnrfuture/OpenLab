@@ -1,13 +1,11 @@
 import {applyWizardLanguage,initWizardLanguage} from './wizard-language.mjs';
-import {products,validateWorkload,compareCandidate,workloadDisplay} from './wizard-engine.mjs';
+import {products,validateWorkload,compareCandidate,workloadDisplay,picks} from './wizard-engine.mjs';
 import {providers} from './cloud-learning.mjs';
 import {playbooks} from './playbooks.mjs';
 const by=id=>document.getElementById(id);const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);if(cls)x.className=cls;return x};
 function link(url,label){try{const u=new URL(url);if(u.protocol!=='https:')throw Error();const a=el('a',label);a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';return a}catch{return el('span','Official link unavailable','note')}}
 function list(title,items){const c=el('article',undefined,'card');c.append(el('h3',title));const ul=el('ol');items.forEach(x=>ul.append(el('li',x)));c.append(ul);return c}
-const picks={
- ecommerce:['Vercel','Supabase','AWS'],delivery:['Google Cloud','AWS','Supabase'],saas:['Vercel','Supabase','Microsoft Azure'],seo:['Cloudflare','Render','Local / self-hosted'],payments:['AWS','Vercel','Google Cloud'],video:['Local / self-hosted','AWS','Google Cloud'],ai:['Local / self-hosted','Google Cloud','AWS'],website:['Cloudflare','Vercel','Render'],mobile:['Firebase','Supabase','Google Cloud'],qr:['Vercel','Supabase','Cloudflare'],'parking-tow':['Supabase','AWS','Google Cloud'],other:['Vercel','DigitalOcean','Local / self-hosted']
-};
+
 let selected=null,workload=null;
 function step(n){[1,2,3].forEach(i=>{by('wizard-step'+i).hidden=i!==n;const x=document.querySelector('[data-progress="'+i+'"]');x.classList.toggle('active',i===n);if(i===n)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});const active=by('wizard-step'+n);active.querySelector('h3')?.setAttribute('tabindex','-1');active.querySelector('h3')?.focus({preventScroll:true})}
 for(const p of products){let button=el('button');button.type='button';button.dataset.product=p.key;button.setAttribute('aria-pressed','false');button.append(el('strong',p.name),el('span',p.summary));button.addEventListener('click',()=>{selected=p.key;document.querySelectorAll('[data-product]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.product===selected)));by('wizard-error1').textContent=''});by('product-options').append(button)}

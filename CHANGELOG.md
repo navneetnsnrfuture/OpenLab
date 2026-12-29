@@ -38,3 +38,7 @@ Public static v0.4 source 8f560f157076a60615975c3a59140f95ec6b0676, [CI 52417437
 ## v0.4.2 — 2026-12-29
 
 Personal Cloud, Business Analytics, AI & GPU Cost actual local forms, exact BigInt decimal, unknown and zero distinction, JSON export, independent source/region/date required for supplied AI rates, theoretical weight lower bound not memory fit. [Core 44 Node tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418436583); integrated [desktop/mobile smoke and local Docker](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419229976). Synthetic data only, no financial/cloud/device/model access. Public UI integration pending independent tests.
+
+## Public curriculum and Poppins refinement — 2026-12-29
+
+Public static site now reflects the same verified 17 cloud providers/55 service guides, 65 technologies, 24 DB profiles. Real provider-to-wizard mapping, shorter beginner-oriented text, visible safety caveats with expandable detail, licensed local Poppins Latin + Devanagari WOFF2 400/700, SIL OFL and source metadata included. [CI 52419552375](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419552375), actual desktop/mobile loaded fonts with no third-party font requests. Verified canonical HTTPS deployment. No privileged API or provider accounts.

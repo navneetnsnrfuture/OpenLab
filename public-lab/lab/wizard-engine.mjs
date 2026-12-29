@@ -27,3 +27,7 @@ export function compareCandidate(workload,candidate,clock=()=>new Date()){
  return {name,currency:workload.currency,source,checkedDate:date,complete,total:complete?exact(total,18):null,knownSubtotal:exact(total,18),unknown,breakdown,budgetState,assumptions:['User-supplied rate source and checked date; OpenLab has not fetched or verified the rate.','Exact decimal amount before taxes, discounts, additional resources, region/provider rules or other charges.','No capacity sizing inferred from users; never assume free credits.']};
 }
 export function workloadDisplay(w){let result={product:products.find(p=>p.key===w.product)?.name,users:w.users||'Unknown',region:w.region||'Unknown',currency:w.currency,provenance:w.provenance};for(const k of ['runtime','requests','storage','transfer','budget'])result[k]=exact(w.values[k],6)??'Unknown';return result}
+
+export const picks={
+ ecommerce:['Vercel','Supabase','AWS'],delivery:['Google Cloud','AWS','Supabase'],saas:['Vercel','Supabase','Microsoft Azure'],seo:['Cloudflare','Render','Local / self-hosted'],payments:['AWS','Vercel','Google Cloud'],video:['Local / self-hosted','AWS','Google Cloud'],ai:['Local / self-hosted','Google Cloud','AWS'],website:['Cloudflare','Vercel','Render'],mobile:['Firebase','Supabase','Google Cloud'],qr:['Vercel','Supabase','Cloudflare'],'parking-tow':['Supabase','AWS','Google Cloud'],other:['Vercel','DigitalOcean','Local / self-hosted']
+};
