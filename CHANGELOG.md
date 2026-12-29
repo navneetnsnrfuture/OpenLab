@@ -152,3 +152,7 @@ Optional offline exact service/region/SKU/currency OnDemand dimensions extractor
 ## Public session Projects workspace — 2026-12-29
 
 Actual browser-only public-specific v1 project plans (12 product types, 4 currencies), editable task/readiness self-report, save/discard, strict import replacement, JSON export, guarded context transfer to actual wizard with other workload/rate inputs blank. Distinct from local manifest, incompatible format refused. [Full desktop/390/320 CI 52426696625](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426696625), local and preflight separately green, canonical HTTPS deployed. 28 actual tool intents /211 entries. No persistent storage, credentials, account or actual deployment.
+
+## Actual local MySQL Community metadata inspector — 2026-12-29
+
+Optional separate MySQL 8.4.13 direct-loopback tool, pinned PyMySQL, operator trust-specific CA/TLS1.2+ IP SAN verified, protected password file, restricted explicit per-table SELECT/no roles/mandatory grants, verified read-only transaction and fixed information_schema metadata only. [11 actual pinned isolated CI tests 52428969023](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52428969023) including wrong CA/hostname, write/cross-db denial and command spy. No table rows/raw expressions, remote/user DB or actual credentials.
