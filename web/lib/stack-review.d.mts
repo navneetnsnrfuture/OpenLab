@@ -1,0 +1,3 @@
+export const stackCatalog:string[][];export const stackCases:[string,string,string[]][];
+export interface StackReview{kind:string;project_id:string;project_label:string;npm_valid_declarations:number;python_exact_declarations:number;python_omitted_lines:number;python_conflicting_names_count:number;invalid_npm_entries:number;unrecognized_declaration_entries:number;recognized_components:{ecosystem:string;name:string;category:string;official_source:string;review:string;declaration_groups:string[];exact_python_versions:string[]}[];script_names_present:string[];project_review_steps:string[];limitations:string[]}
+export function reviewProjectStack(input:{project:string;npm:string;python:string}):StackReview;
