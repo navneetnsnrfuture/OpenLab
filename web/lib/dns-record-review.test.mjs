@@ -41,8 +41,8 @@ test("null MX and reserved CAA flags prompt; TTL boundaries and unsupported type
  const r=review([row("MX",{preference:0,exchange:"."}),row("MX",{preference:10,exchange:"mail.example.invalid."}),
   row("MX",{preference:1,exchange:"."}),row("CAA",{flags:1,tag:"issue",value:"ca.example.invalid."}),
   row("A","192.0.2.1","example.invalid.",0),row("A","192.0.2.2","example.invalid.",2147483647),
-  row("A","192.0.2.3","example.invalid.",2147483648),row("SRV",{private:"secret-canary"})]);
- assert.equal(r.supported_syntax_count,5);assert.equal(r.invalid_count,2);assert.equal(r.unsupported_count,1);
+  row("A","192.0.2.3","example.invalid.",2147483648),row("A","192.0.2.4","example.invalid.",-1),row("SRV",{private:"secret-canary"})]);
+ assert.equal(r.supported_syntax_count,5);assert.equal(r.invalid_count,3);assert.equal(r.unsupported_count,1);
  assert.ok(codes(r).includes("null_mx_coexistence"));assert.ok(codes(r).includes("caa_reserved_flags"));
  assert.ok(!JSON.stringify(r).includes("secret-canary"));assert.ok(!JSON.stringify(r).includes("SRV"));
 });

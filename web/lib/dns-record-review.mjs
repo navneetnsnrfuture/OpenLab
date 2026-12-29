@@ -9,12 +9,12 @@ const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const shape=(x,keys)=>object(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const label=(s,owner)=>owner
- ? /^[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?$(?![\s\S])$/i.test(s)
- : /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$(?![\s\S])$/i.test(s);
+ ? /^[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?$(?![\s\S])/i.test(s)
+ : /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$(?![\s\S])/i.test(s);
 // The normalized subset uses absolute ASCII names with terminal dot only.
 // Root target is supported separately for explicit null MX, not hosts/owners.
 function name(s,owner=false){
- if(typeof s!=="string"||s.length<2||s.length>254||!s.endsWith(".")||!/^[\x21-\x7e]+$(?![\s\S])$/.test(s))return null;
+ if(typeof s!=="string"||s.length<2||s.length>254||!s.endsWith(".")||!/^[\x21-\x7e]+$(?![\s\S])/.test(s))return null;
  const parts=s.slice(0,-1).split(".");
  if(parts.length===0||parts.some((part,i)=>!(owner&&i===0&&part==="*"&&parts.length>1)&&!label(part,owner)))return null;
  return s.toLowerCase();
@@ -22,11 +22,11 @@ function name(s,owner=false){
 function ipv4(value){
  if(typeof value!=="string"||value.length>15)return null;
  const parts=value.split(".");
- if(parts.length!==4||parts.some(p=>!(/^(?:0|[1-9][0-9]{0,2})$(?![\s\S])$/).test(p)||Number(p)>255))return null;
+ if(parts.length!==4||parts.some(p=>!(/^(?:0|[1-9][0-9]{0,2})$(?![\s\S])/).test(p)||Number(p)>255))return null;
  return parts.map(Number);
 }
 function ipv6(value){
- if(typeof value!=="string"||value.length<2||value.length>45||!value.includes(":")||!/^[0-9a-f:.]+$(?![\s\S])$/i.test(value))return null;
+ if(typeof value!=="string"||value.length<2||value.length>45||!value.includes(":")||!/^[0-9a-f:.]+$(?![\s\S])/i.test(value))return null;
  let text=value.toLowerCase();
  if(text.includes(".")){
   const last=text.lastIndexOf(":");const tail=ipv4(text.slice(last+1));
@@ -37,13 +37,13 @@ function ipv6(value){
  if(segments.length>2)return null;
  const left=segments[0]?segments[0].split(":"):[];
  const right=segments.length===2&&segments[1]?segments[1].split(":"):[];
- if([...left,...right].some(p=>!(/^[0-9a-f]{1,4}$(?![\s\S])$/).test(p)))return null;
+ if([...left,...right].some(p=>!(/^[0-9a-f]{1,4}$(?![\s\S])/).test(p)))return null;
  if(segments.length===1&&left.length!==8)return null;
  if(segments.length===2&&left.length+right.length>=8)return null;
  const blocks=segments.length===1?left:[...left,...Array(8-left.length-right.length).fill("0"),...right];
  return blocks.map(p=>p.padStart(4,"0")).join(":");
 }
-const printable=(x,max)=>typeof x==="string"&&x.length<=max&&/^[\x20-\x7e]*$(?![\s\S])$/.test(x);
+const printable=(x,max)=>typeof x==="string"&&x.length<=max&&/^[\x20-\x7e]*$(?![\s\S])/.test(x);
 function recordValue(type,v){
  switch(type){
   case "A":{const parts=ipv4(v);return parts?parts.join("."):null;}
@@ -57,7 +57,7 @@ function recordValue(type,v){
   }
   case "CAA":{
    if(!shape(v,["flags","tag","value"])||!int(v.flags,0,255)||typeof v.tag!=="string"
-       ||!(/^[a-z0-9]{1,15}$(?![\s\S])$/i).test(v.tag)||!printable(v.value,255))return null;
+       ||!(/^[a-z0-9]{1,15}$(?![\s\S])/i).test(v.tag)||!printable(v.value,255))return null;
    return [v.flags,v.tag.toLowerCase(),v.value];
   }
   default:return null;
@@ -73,7 +73,7 @@ export function reviewDnsRecords(text){
   values=parseValidatedJson(text,128*1024);
   const stripped=text.replace(/"(?:[^"\\]|\\[\s\S])*"/g,'""');
   for(const match of stripped.matchAll(/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/g))
-    if(!/^(?:0|[1-9][0-9]{0,9})$/.test(match[0]))error();
+    if(!/^(?:0|-?[1-9][0-9]{0,9})$/.test(match[0]))error();
  }catch{return error();}
  if(!Array.isArray(values)||values.length<1||values.length>MAX_ROWS)error();
  const rows=[],issues=[],byType=Object.fromEntries(TYPES.map(t=>[t,0]));
@@ -82,7 +82,7 @@ export function reviewDnsRecords(text){
  const issue=(code,indices)=>issues.push({code,rows:[...new Set(indices)].sort((a,b)=>a-b)});
  values.forEach((value,index)=>{
   const row=index+1,known=object(value)&&TYPES.includes(value.type);
-  if(!shape(value,["owner","type","ttl","value"])||typeof value.type!=="string"||!(/^[A-Z][A-Z0-9]{0,15}$(?![\s\S])$/).test(value.type)){
+  if(!shape(value,["owner","type","ttl","value"])||typeof value.type!=="string"||!(/^[A-Z][A-Z0-9]{0,15}$(?![\s\S])/).test(value.type)){
    invalid++;rows.push({row,type_label:known?value.type:"unknown",status:"invalid"});issue("invalid_shape",[row]);return;
   }
   if(!known){
