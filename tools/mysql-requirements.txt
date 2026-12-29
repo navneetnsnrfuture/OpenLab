@@ -1,0 +1,2 @@
+# Optional TLS-only local inspector; not dashboard runtime.
+PyMySQL==1.2.4
