@@ -66,3 +66,9 @@ Local npm lock inventory, omitted-entry and occurrence counts, component-only un
 ## Public scale and dataset tools — 2026-12-29
 
 Public optional 100–1m hypothetical scale planner and actual sanitized CSV local dataset inspection now use exact verified local pure cores. Desktop/mobile synthetic test with manual source-dated rates, unknown throughput/cost, actual selected local CSV, type profiles, duplicates, literal filter/pagination and formula-safe visible export. [CI 52420827881](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420827881), canonical HTTPS Vercel READY. No remote database, private account, upload, provider action or external API except existing explicit public GitHub metadata.
+
+## v0.4.5 — 2026-12-29
+
+- Local actual developer toolbox hardened exact JSON/JWT decode-only/synthetic confirmation, UUID, cron, static Docker/HTTP and 14 official AI/GPU directory guides. Core [52419839282](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419839282), integrated [CI 52420999986](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420999986).
+- Manual source-based recurring free allowance, fixed/overage charges and one-time credit for one modeled month, exact budget, unknown vs zero. [CI 52421021502](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421021502).
+- Offline hard dependency failure model and before/after traffic/cache/storage/pricing scenarios. [Combined CI 52421028898](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898). No actual infrastructure or credential access.

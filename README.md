@@ -98,4 +98,9 @@ The actual Rust CLI under `local-agent/` validates bounded closed-schema declara
 
 Inspect sanitized npm v2/v3 lockfiles, exact component occurrences, draft unsigned component-only CycloneDX JSON. Optional user-supplied OSV JSON explicitly listed version match, no range or live status evaluation. No matches never means no vulnerabilities. [CI 52420702853](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420702853). No package execution or network.
 
+
+### Verified local developer toolkit, free tier, outage/traffic models
+
+Exact JSON formatting preserves lexical big numbers/duplicate-key guard, synthetic JWT decode only, random UUID v4/format validation, five-field numeric cron, sanitized HTTP/Docker static review, 14 official AI/GPU guide entries. [Integrated CI 52420999986](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420999986). Manually verified per-meter allowances, source-dated rates/fees, 0/custom budget, one-time verified credit scoped to selected month [CI 52421021502](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421021502). Declared hard-dependency failure propagation/restoration order and explicit before/after traffic, cache, storage, price scenarios [CI 52421028898](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898). No actual scheduling, migration, failover, provider eligibility, live outages, model execution or cloud operations. Additional public variants await independent verification.
+
 **OpenLab — Built for Developers. Open for Everyone.**

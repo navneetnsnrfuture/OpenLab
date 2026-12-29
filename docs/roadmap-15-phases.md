@@ -30,3 +30,7 @@ This is a product and implementation roadmap, not a claim that all features alre
 - Calculations use Decimal exact amounts, one currency at a time. Unknown values remain unknown, no fabricated savings or unsupported provider prices.
 - New security tools are checklists and static parsers; not vulnerability scanners guaranteeing safety. Do not download/execute arbitrary code.
 - Keep localhost-only deployment; independent threat modeling/audit and authorization before multitenant/public hosting. Do not claim security certainty.
+
+### Verified additions (2026-12-29)
+
+Phase 1/4/6/7/11/12 bounded increments: manual free allowance and one-time credit planning, local hardened developer toolkit, AI/GPU source guides, exact scale and cache/storage/traffic price scenarios, declared failure propagation, Rust offline dry-run validation. Each remains partial relative to complete macro spec. [Combined integration CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898), [Rust CI](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644). No credential broker, live provider executor, independent production audit or market automation.
