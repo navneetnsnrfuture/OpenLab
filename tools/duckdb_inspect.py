@@ -13,7 +13,6 @@ MAX_TABLES = 100
 MAX_ROWS = 5000
 SIDECARS = (".wal", ".tmp", ".wal.tmp", "-wal", "-shm", "-journal")
 CONFIG = {
-    "enable_external_access": "false",
     "allow_unsigned_extensions": "false",
     "allow_community_extensions": "false",
     "allow_extensions_metadata_mismatch": "false",
@@ -27,6 +26,7 @@ CONFIG = {
     "temp_directory": "",
     "max_temp_directory_size": "0B",
     "max_execution_time": "4000",
+    "enable_external_access": "false",
 }
 PRIMITIVES = {
     "BOOLEAN","TINYINT","SMALLINT","INTEGER","BIGINT","HUGEINT","UTINYINT","USMALLINT",
@@ -103,8 +103,9 @@ def _verify_config(conn):
     expected = {k:v for k,v in CONFIG.items() if k not in ("memory_limit","max_temp_directory_size")}
     expected.update({"allowed_paths":"[]","allowed_directories":"[]","lock_configuration":"true",
                      "memory_limit":"128.0 MiB","max_temp_directory_size":"0 bytes"})
-    if any(actual.get(name) != value for name,value in expected.items()):
-        raise InspectError("DuckDB security or resource controls could not be verified.")
+    mismatch = [name for name,value in expected.items() if actual.get(name) != value]
+    if mismatch:
+        raise InspectError("DuckDB controls could not be verified: " + ", ".join(mismatch))
 
 
 def _open(path):
