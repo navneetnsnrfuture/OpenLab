@@ -8,6 +8,7 @@ export const workspaceGroups=[
         "project wizard beginner idea deployment free hosting"
       ],
       ["Projects","▤","project task checklist progress deployment environment plan"],
+      ["Stack review","◇","project code repository manifest frameworks sdk cloud api database usage hints cost review"],
       [
         "Cloud Learning",
         "◇",

@@ -1,9 +1,10 @@
+import {parseValidatedJson} from './devtools-json.mjs';
 // Browser-local static analysis only. No filesystem, network, evaluation or package installation.
 const MAX=256*1024;
 const safeName=/^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]{1,214}$/i;
 function limit(text){if(typeof text!=="string"||text.length===0||new TextEncoder().encode(text).length>MAX)throw Error("Input must be nonempty and at most 256 KiB.")}
 function object(value){return value!==null&&typeof value==="object"&&!Array.isArray(value)}
-function parseJson(text){limit(text);let data;try{data=JSON.parse(text)}catch{throw Error("Invalid JSON manifest; no content was executed.")}if(!object(data))throw Error("Expected a JSON object.");return data}
+function parseJson(text){limit(text);let data;try{data=parseValidatedJson(text,MAX)}catch{throw Error("Invalid, duplicate-key or oversized JSON manifest; no content was executed.")}if(!object(data))throw Error("Expected a JSON object.");return data}
 const entry=(id,level,title,action,count)=>({id,level,title,action,count});
 function summary(kind,counts,findings){return {kind,counts,findings,assumptions:["Static screening of user-provided text only; no remote fetch, code execution, vulnerability database or installed dependency verification.","No raw scripts, URL credentials or potential secret values are included in the report.","A missing finding is not evidence of safety. Review actual code, lockfile provenance, license and production configuration."]}}
 export function reviewManifest(manifestText,lockText=""){

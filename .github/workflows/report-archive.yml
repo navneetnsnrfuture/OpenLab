@@ -1,0 +1,30 @@
+name: Offline encrypted report archive
+on:
+  push:
+    paths:
+      - 'tools/report_archive.py'
+      - 'tools/report-archive-requirements.txt'
+      - 'tools/tests/test_report_archive.py'
+      - '.github/workflows/report-archive.yml'
+  pull_request:
+    paths:
+      - 'tools/report_archive.py'
+      - 'tools/report-archive-requirements.txt'
+      - 'tools/tests/test_report_archive.py'
+      - '.github/workflows/report-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/report-archive-requirements.txt
+          python -m pip check
+          python -c 'import cryptography; assert cryptography.__version__ == "51.0.1"'
+          python -m unittest discover -s tools/tests -p test_report_archive.py -v

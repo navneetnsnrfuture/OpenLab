@@ -1,0 +1,26 @@
+name: Offline TOML lock inventory
+on:
+  push:
+    paths:
+      - 'tools/lock_inventory.py'
+      - 'tools/tests/test_lock_inventory.py'
+      - 'local-agent/Cargo.lock'
+      - '.github/workflows/lock-inventory.yml'
+  pull_request:
+    paths:
+      - 'tools/lock_inventory.py'
+      - 'tools/tests/test_lock_inventory.py'
+      - 'local-agent/Cargo.lock'
+      - '.github/workflows/lock-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/tests -p test_lock_inventory.py -v
