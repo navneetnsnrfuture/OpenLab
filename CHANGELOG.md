@@ -98,3 +98,7 @@ Optional standalone POSIX-only CLI for explicitly chosen trusted immutable rollb
 Public exact local sanitized HTTP JSONL log and generic resource metrics CSV tools, actual local file selection, filtering/export, observed latency/errors and exact source-dated comparable cost difference. Synthetic [CI 52423417621](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423417621), HTTPS deployed. No actual telemetry/provider access or uploaded data.
 
 Source security preflight narrow static policy/network/container/asset/credential markers, deterministic unsigned public source/dependency hashes. [CI 52423603151](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423603151). Not full audit, signature, deployed artifact assurance or production readiness; review remaining gates in docs/phase-15-security-evidence.md.
+
+## Local logical schema comparison — 2026-12-29
+
+Bounded sanitized schema JSON version 1 before/proposed diff with identifier/reference/duplicate-key checks and explicit potential breaking table/column/logical type/default/nullability/PK/index/FK changes. [CI 52423839167](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423839167). No SQL, database mutations, exact dialect compatibility or actual migration.

@@ -126,7 +126,8 @@ export const workspaceGroups=[
         "Migration plan",
         "⇥",
         "database migration rollback checklist"
-      ]
+      ],
+      ["Schema diff","⇄","schema comparison logical type constraints database migration"]
     ]
   ],
   [

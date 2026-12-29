@@ -128,4 +128,9 @@ Actual POSIX-only stdlib CLI under `tools/sqlite_inspect.py`, explicitly supplie
 
 Self-check regression for exact static CSP/headers, bounded reviewed public asset types and common credential markers, local Compose loopback/no privilege baseline, unsigned deterministic SHA256 source/dependency file manifest. [Actual preflight tests, CI 52423603151](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423603151). See [security evidence and unresolved gates](docs/phase-15-security-evidence.md); not penetration testing, full secret detection, signed release, deployed byte verification or ASVS2 certification. Private internet-facing multi-user application remains unsupported.
 
+
+### Local declarative schema comparison
+
+Bounded sanitized logical schema JSON before/proposed diff, table/column/types/nullability/default/key/index/relationship review with potential breaking prompts. No live DB query, exact SQL compatibility or migration. [CI 52423839167](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423839167).
+
 **OpenLab — Built for Developers. Open for Everyone.**
