@@ -30,3 +30,7 @@ Only five exact top-level fields. Schema version integer 1 (not bool). ID lowerc
 Valid output reports SHA256 of original manifest and public SPKI, schema/profile status, signature status valid for operator-selected public key, publisher security not verified, execution not performed. Invalid inputs return exit 2, sanitized error, no manifest/key/signature echo. CLI does not write files.
 
 Official reference: [cryptography Ed25519](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/) and [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032). CI generates disposable synthetic keys/signatures only to test successful verification and tamper, wrong key/fingerprint, validly signed invalid schema, duplicate/noncanonical JSON, malformed/bounded files, link/permission guards and CLI redaction. No user keys, cloud or network in verifier runtime.
+
+## Browser-local verification
+
+In the private workspace choose Signed manifest verification. Supply the exact public canonical JSON manifest, detached raw 64-byte signature and canonical Ed25519 SPKI PEM **public** key, plus independently confirmed expected SHA256 DER fingerprint. Secure-context WebCrypto Ed25519 required; no fallback to unverified success, use CLI if unsupported. File controls reset on submit. Exact closed schema/canonical bytes, actual cryptographic verification and sanitized verification hashes only. No private keys/signing/execution/identity/publisher/revocation/trust/security or marketplace approval. Synthetic browser/Node tests and actual Python CLI fixture parity.

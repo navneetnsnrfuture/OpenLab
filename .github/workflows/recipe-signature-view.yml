@@ -1,0 +1,62 @@
+name: Local signed recipe verifier
+on:
+  push:
+    paths:
+      - 'web/lib/recipe-signature-view*'
+      - 'web/app/recipe-signature-view.tsx'
+      - 'tools/recipe_signature_verify.py'
+      - '.github/workflows/recipe-signature-view.yml'
+  pull_request:
+    paths:
+      - 'web/lib/recipe-signature-view*'
+      - 'web/app/recipe-signature-view.tsx'
+      - 'tools/recipe_signature_verify.py'
+      - '.github/workflows/recipe-signature-view.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cross-language synthetic Ed25519 fixture
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m pip install --only-binary=:all: -r tools/recipe-verification-requirements.txt
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          WORK="$work" python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+          from tools.recipe_signature_verify import verify_manifest
+          directory = Path(os.environ["WORK"])
+          key = Ed25519PrivateKey.generate()
+          pub = key.public_key()
+          manifest = directory / "manifest.json"
+          signature = directory / "signature.bin"
+          public = directory / "public.pem"
+          manifest.write_bytes(json.dumps({"schema_version":1,"recipe_id":"fixture","recipe_version":"1.0.0","license":"MIT","operations":["cost-estimate"]},sort_keys=True,separators=(",",":")).encode("ascii"))
+          signature.write_bytes(key.sign(manifest.read_bytes()))
+          public.write_bytes(pub.public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo))
+          fp = hashlib.sha256(pub.public_bytes(Encoding.DER,PublicFormat.SubjectPublicKeyInfo)).hexdigest()
+          result = verify_manifest(manifest, signature, public, fp)
+          (directory / "verified.json").write_text(json.dumps(result))
+          PY
+          OPENLAB_SIGNED_RECIPE_FIXTURE="$work" node --test web/lib/recipe-signature-view.test.mjs
+      - name: Verify web source lint, typecheck and build
+        working-directory: web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run build

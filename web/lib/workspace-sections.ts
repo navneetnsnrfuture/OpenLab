@@ -195,6 +195,7 @@ export const workspaceGroups=[
         "automation threshold dry run budget"
       ],
       ["Local agent plan","⌁","rust offline local agent dry run validation plan permissions"],
+      ["Signed manifest verification","◇","ed25519 recipe signature manifest public key fingerprint offline verification"],
       [
         "Recipe desk",
         "▣",
