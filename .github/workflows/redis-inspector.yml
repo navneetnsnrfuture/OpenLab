@@ -33,7 +33,7 @@ jobs:
           set -eu
           fixture=openlab-redis-test
           trap 'docker rm -f "$fixture" >/dev/null 2>&1 || true' EXIT
-          docker run --rm -d --name "$fixture" --network host redis:8.4 redis-server --bind 127.0.0.1 --port 56379 --protected-mode yes --requirepass fixture-admin-password --save "" --appendonly no --maxmemory 67108864
+          docker run --rm -d --name "$fixture" --network host redis:8.4@sha256:fdc8bf9f4cee312e8ecf1a4b16f1d7b1880039927a01cf7850c35ed0b0edcea7 redis-server --bind 127.0.0.1 --port 56379 --protected-mode yes --requirepass fixture-admin-password --save "" --appendonly no --maxmemory 67108864
           for i in $(seq 1 30); do
             if docker exec "$fixture" redis-cli -h 127.0.0.1 -p 56379 -a fixture-admin-password PING 2>/dev/null | grep -qx PONG; then break; fi
             sleep 1
