@@ -126,3 +126,11 @@ Public browser-local logical schema diff and sanitized npm component inventory, 
 ## Actual local Redis aggregate inspector — 2026-12-29
 
 Optional direct loopback Redis OSS metadata/aggregate tool, pinned redis-py, protected local password file, fixed PING/ACL WHOAMI/INFO memory/stats/keyspace, bounded selected numeric counts with unknowns, no key names/data, ACL GETUSER/config/writes. Dedicated operator ACL required; WHOAMI only identity, not privilege audit. Synthetic least-privilege ACL denial tests and actual isolated pinned Redis OSS 8.4.10 [10 tests CI 52426483336](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426483336). No real user credentials/DB, no remote/cloud.
+
+## Project deployment walkthroughs, offline plan builder and local capacity utility — 2026-12-29
+
+Local actual source-linked service capability recipes for every wizard project/provider pair; explicit missing capabilities requiring separate design, provider beginner/advanced and per-service source/cost/security, export JSON. [CI 52426261892](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426261892). No deployment/credentials or fit guarantee.
+
+Browser closed enum exact Rust schema plan builder/explicit JSON export; Node compares real CLI-tested examples, browser synthetic local/AWS hypothetical tests. [CI 52426267806](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426267806). Does not execute or authorize provider actions.
+
+Optional CPU/logical cores/physical memory report, generic OS/architecture only, unknowns, actual Linux/Windows/macOS CI 52425954139 (see workflow status evidence). No user machine, GPU/disk/network/credential probing or benchmark.

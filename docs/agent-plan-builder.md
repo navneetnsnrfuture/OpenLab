@@ -1,0 +1,3 @@
+# Agent plan builder
+
+Browser-local form generates exact schema v1 for real Rust offline stdin validator. Closed enum choices, unique local operation labels and exact matching grant labels; dry_run true, credential/network/filesystem/cloud mutations false. Optional hypothetical AWS billing-only max pages 1–5 + future unknown fees acknowledged; no actual API call, authorization, fee permission or charge. JSON export only, user may separately validate with documented Rust CLI; browser explicitly does not claim it ran CLI. Node tests compare exact Rust CI-tested example structures; browser synthetic local and hypothetical AWS plans verify field values and export. No passwords, resource identifiers, paths or arbitrary operations.

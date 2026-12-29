@@ -189,6 +189,7 @@ export const workspaceGroups=[
         "◌",
         "automation threshold dry run budget"
       ],
+      ["Local agent plan","⌁","rust offline local agent dry run validation plan permissions"],
       [
         "Recipe desk",
         "▣",
