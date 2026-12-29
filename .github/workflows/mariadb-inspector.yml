@@ -4,11 +4,15 @@ on:
     paths:
       - 'tools/mariadb*'
       - 'tools/tests/test_mariadb_inspect.py'
+      - 'tools/tests/metadata_contract.py'
+      - 'web/lib/metadata-viewer.mjs'
       - '.github/workflows/mariadb-inspector.yml'
   pull_request:
     paths:
       - 'tools/mariadb*'
       - 'tools/tests/test_mariadb_inspect.py'
+      - 'tools/tests/metadata_contract.py'
+      - 'web/lib/metadata-viewer.mjs'
       - '.github/workflows/mariadb-inspector.yml'
 permissions:
   contents: read
@@ -16,10 +20,15 @@ jobs:
   synthetic-mariadb:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      OPENLAB_METADATA_CONTRACT: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

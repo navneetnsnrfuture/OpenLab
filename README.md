@@ -45,7 +45,7 @@ Open **http://127.0.0.1:3000**. The private FastAPI engine stays on the Compose 
 
 ## Actual local database and agent tools
 
-The [Database metadata workspace](docs/database-metadata-workspace.md) reviews sanitized exact metadata-only local reports from the eight verified database inspectors. Search and expand columns/indexes/FKs, view Redis aggregates and export a normalized report. No database connection or row data is accepted.
+The [Database metadata workspace](docs/database-metadata-workspace.md) reviews sanitized exact metadata-only local reports from the nine verified database inspectors. Search and expand columns/indexes/FKs, view Redis/Qdrant aggregates and export a normalized report. No database connection or row data is accepted. All nine actual isolated synthetic CLI outputs were tested against the exact browser parser; see contract CI links in the coverage matrix.
 
 | Tool | What is verified | Scope |
 |---|---|---|

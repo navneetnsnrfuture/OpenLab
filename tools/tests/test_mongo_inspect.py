@@ -1,6 +1,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.mongo_inspect import InspectError, _batch, _index_summary, _verify_identity, inspect_database, read_password_file, validate
 
 
@@ -180,6 +181,7 @@ class LocalMongoTests(unittest.TestCase):
             capture_output=True,text=True,env=env,timeout=20)
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)["mode"],"local_mongodb_metadata_only")
+        assert_metadata_contract(self, p.stdout, "MongoDB")
         self.assertNotIn(self.READER_PW,p.stdout+p.stderr)
         wrong=Path(self.temp.name,"wrong")
         wrong.write_text("wrong-private-sentinel\n")

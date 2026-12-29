@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.sqlite_inspect import (
     MAX_FILE_BYTES,
     InspectionError,
@@ -304,6 +305,10 @@ class SQLiteInspectorTests(unittest.TestCase):
         self.assertEqual(ok.returncode, 0, ok.stderr)
         report = json.loads(ok.stdout)
         self.assertIsNone(report["preview"])
+        assert_metadata_contract(self, ok.stdout, "SQLite")
+        preview = subprocess.run(cmd + ["--trusted-offline-snapshot", "--table", "parents", "--include-row-values", "--limit", "1"],capture_output=True,text=True,check=False,timeout=15)
+        self.assertEqual(preview.returncode,0,preview.stderr)
+        assert_metadata_contract(self,preview.stdout,"SQLite",reject=True)
         self.assertNotIn(SECRET, ok.stdout)
         bad_arg = subprocess.run(cmd + ["--trusted-offline-snapshot", "--PRIVATE_SYNTHETIC_VALUE"],
                                  capture_output=True, text=True, check=False, timeout=15)

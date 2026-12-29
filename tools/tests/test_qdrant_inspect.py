@@ -1,6 +1,7 @@
 import base64,hashlib,hmac,http.client,json,os,ssl,subprocess,sys,tempfile,time,unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.qdrant_inspect import InspectError, Transport, _claims,_list_names,_summary,inspect_metadata,make_tls_context,read_token_file,validate
 
 SECRET="fixture-only-jwt-signing-secret-0123456789-abcdef-0123456789"
@@ -167,6 +168,7 @@ class LocalQdrantTests(unittest.TestCase):
                          "--ca-file",self.ca,"--port",str(self.PORT)],capture_output=True,text=True,env=env,timeout=30)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["mode"],"local_qdrant_metadata_only")
+        assert_metadata_contract(self, r.stdout, "Qdrant")
         self.assertNotIn(self.jwt,r.stdout+r.stderr)
 
 

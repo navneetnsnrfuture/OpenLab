@@ -1,6 +1,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.mariadb_inspect import InspectError, _start_read_only, _validate_grants, inspect_database, read_password_file, validate
 
 
@@ -165,6 +166,7 @@ class LocalMariaDBTests(unittest.TestCase):
             capture_output=True,text=True,env=env,timeout=15)
         self.assertEqual(run.returncode,0,run.stderr)
         self.assertEqual(json.loads(run.stdout)["mode"],"local_mariadb_metadata_only")
+        assert_metadata_contract(self, run.stdout, "MariaDB")
 
     def test_missing_database_redacted(self):
         with self.assertRaises(InspectError) as e:

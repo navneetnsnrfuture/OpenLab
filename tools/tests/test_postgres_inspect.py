@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from tools.tests.metadata_contract import assert_metadata_contract
 from tools.postgres_inspect import (
     InspectError, OPTIONS, _collect, inspect_database, validate,
 )
@@ -138,6 +139,7 @@ class LocalPostgresTests(unittest.TestCase):
             "--port", str(self.port)], capture_output=True, text=True, env=env, timeout=15)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(json.loads(run.stdout)["mode"], "local_metadata_only")
+        assert_metadata_contract(self, run.stdout, "PostgreSQL")
 
     def test_missing_database_error_is_redacted(self):
         with patch.dict(os.environ, self.env, clear=True):

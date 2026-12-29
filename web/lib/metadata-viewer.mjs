@@ -16,6 +16,7 @@ const duckTable=shape({...named,schema:str,has_primary_key:bool,columns:array(sh
 const clickTable=shape({...named,engine:str,columns:array(shape({name:str,ordinal:int,type_family:str,primary_key:bool,sorting_key:bool,default_kind:nullable(str)}))});
 const mongoCollection=shape({...named,indexes:array(shape({...named,keys:array(shape({field:str,kind:x=>str(x)||int(x)}))}))});
 const redisNum=nullable(x=>int(x)&&x>=0);
+const qdrantCollection=shape({...named,status:nullable(str),reported_points_count:redisNum,reported_indexed_vectors_count:redisNum,reported_segments_count:redisNum,shard_number:redisNum,replication_factor:redisNum,dense_vector_config_count:redisNum,sparse_vector_config_count:redisNum,payload_index_field_count:redisNum});
 const limits=array(str,20);
 const flags=shape({uri_mode_ro:bool,immutable_snapshot:bool,query_only:bool,trusted_schema:bool,extension_loading_disabled:bool,defensive_config_available_and_enabled:bool,statement_cache_disabled:bool,authorizer_default_deny:bool});
 const fixed=n=>x=>x===n;
@@ -29,6 +30,7 @@ const modes=[
  ["DuckDB",root("local_duckdb_snapshot_metadata_only",{tables:array(duckTable,100)})],
  ["ClickHouse",root("local_clickhouse_metadata_only",{tables:array(clickTable,100)})],
  ["MongoDB",root("local_mongodb_metadata_only",{collections:array(mongoCollection,100)})],
+ ["Qdrant",root("local_qdrant_metadata_only",{collections:array(qdrantCollection,20)})],
  ["Redis",root("local_redis_aggregates_only",{memory_bytes:shape({used_memory:redisNum,used_memory_rss:redisNum,used_memory_peak:redisNum,maxmemory:redisNum}),maxmemory_configured:nullable(bool),cumulative_stats:shape({keyspace_hits:redisNum,keyspace_misses:redisNum,evicted_keys:redisNum,expired_keys:redisNum,total_commands_processed:redisNum,total_connections_received:redisNum}),keyspace:shape({reported_db_entries:redisNum,reported_key_count:redisNum,reported_keys_with_expiry:redisNum})})]
 ];
 function label(x){return x===null?"Unknown":typeof x==="boolean"?(x?"Yes":"No"):String(x)}
@@ -37,7 +39,7 @@ export function inspectMetadata(text){
  let r;try{r=JSON.parse(formatJson(text).compact)}catch{throw Error("Malformed, duplicate-key or oversized JSON (128 KiB maximum).")}
  const match=modes.find(([,check])=>check(r));if(!match)err();
  const engine=match[0],items=r.tables||r.collections||[];
- const metadata=items.map(t=>({name:(t.schema?t.schema+".":"")+t.name,columns:(t.columns||[]).map(c=>({name:c.name,detail:line(c)})),indexes:(t.indexes||t.secondary_indexes||[]).map(i=>({name:i.name,detail:line(i)})),foreign_keys:(t.foreign_keys||[]).map((key,i)=>({name:key.name||"FK "+(i+1),detail:line(key)}))}));
- const aggregates=engine==="Redis"?[["Memory bytes",r.memory_bytes],["Cumulative stats",r.cumulative_stats],["Keyspace",r.keyspace]].flatMap(([group,x])=>Object.entries(x).map(([name,value])=>({group,name,value:label(value)}))):[];
+ const metadata=(engine==="Qdrant"?[]:items).map(t=>({name:(t.schema?t.schema+".":"")+t.name,columns:(t.columns||[]).map(c=>({name:c.name,detail:line(c)})),indexes:(t.indexes||t.secondary_indexes||[]).map(i=>({name:i.name,detail:line(i)})),foreign_keys:(t.foreign_keys||[]).map((key,i)=>({name:key.name||"FK "+(i+1),detail:line(key)}))}));
+ const aggregates=engine==="Redis"?[["Memory bytes",r.memory_bytes],["Cumulative stats",r.cumulative_stats],["Keyspace",r.keyspace]].flatMap(([group,x])=>Object.entries(x).map(([name,value])=>({group,name,value:label(value)}))):engine==="Qdrant"?items.flatMap(({name,...fields})=>Object.entries(fields).map(([metric,value])=>({group:name,name:metric,value:label(value)}))):[];
  return {kind:"openlab_metadata_view",engine,metadata,aggregates,limitations:["Imported metadata only: source identity, freshness, actual permissions, performance and correctness are not verified.","No database connection, SQL, row values, credentials, provider writes or uploaded data. Unknown fields and SQLite row previews are rejected.","Identifiers and type declarations may themselves be private. Sanitize before import; results stay in this browser session. Numeric values outside JavaScript safe integer range are refused rather than rounded."]};
 }

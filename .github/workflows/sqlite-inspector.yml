@@ -3,14 +3,18 @@ on:
   push:
     paths:
       - 'tools/sqlite_inspect.py'
-      - 'tools/tests/**'
+      - 'tools/tests/test_sqlite_inspect.py'
+      - 'tools/tests/metadata_contract.py'
+      - 'web/lib/metadata-viewer.mjs'
       - 'tools/__init__.py'
       - 'docs/phase-sqlite-inspector.md'
       - '.github/workflows/sqlite-inspector.yml'
   pull_request:
     paths:
       - 'tools/sqlite_inspect.py'
-      - 'tools/tests/**'
+      - 'tools/tests/test_sqlite_inspect.py'
+      - 'tools/tests/metadata_contract.py'
+      - 'web/lib/metadata-viewer.mjs'
       - 'tools/__init__.py'
       - 'docs/phase-sqlite-inspector.md'
       - '.github/workflows/sqlite-inspector.yml'
@@ -20,10 +24,15 @@ jobs:
   trusted-snapshot-inspector:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      OPENLAB_METADATA_CONTRACT: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,4 +41,4 @@ jobs:
           python -c 'import sqlite3, sys; print(sys.version); print("SQLite", sqlite3.sqlite_version)'
           python -m compileall -q tools
       - name: Synthetic snapshot and actual CLI tests
-        run: python -m unittest discover -s tools/tests -v
+        run: python -m unittest -v tools.tests.test_sqlite_inspect
