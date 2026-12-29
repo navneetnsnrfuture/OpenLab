@@ -33,7 +33,7 @@ jobs:
           set -eu
           fixture=openlab-mariadb-test
           trap 'docker rm -f "$fixture" >/dev/null 2>&1 || true' EXIT
-          docker run --rm -d --name "$fixture" --network host -e MARIADB_ROOT_PASSWORD=fixture-password-only -e MARIADB_ROOT_HOST=127.0.0.1 mariadb:11.8 --bind-address=127.0.0.1 --port=53306 --skip-name-resolve
+          docker run --rm -d --name "$fixture" --network host -e MARIADB_ROOT_PASSWORD=fixture-password-only -e MARIADB_ROOT_HOST=127.0.0.1 mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8 --bind-address=127.0.0.1 --port=53306 --skip-name-resolve
           for i in $(seq 1 60); do
             if docker exec "$fixture" mariadb-admin -h 127.0.0.1 -P 53306 -u root -pfixture-password-only ping --silent 2>/dev/null; then break; fi
             sleep 1
