@@ -88,3 +88,7 @@ Actual bounded sanitized CSV resource metrics, duplicate scope/percentage/hours 
 Public exact manual recurring allowance and one-time selected month credit model, declared dependency failure/cycle validation and before/after traffic/cache/storage/rate scenario calculator. [Desktop/mobile CI 52422552983](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422552983), HTTPS live; not actual eligibility, outage or provider operation.
 
 Local grouped sidebar/mobile optgroup+bottom navigation, search actual workspace tools via intent aliases plus real guide index, Enter/Escape, rendered bundled Poppins verified. [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).
+
+## Trusted local SQLite database starter — 2026-12-29
+
+Optional standalone POSIX-only CLI for explicitly chosen trusted immutable rollback-format SQLite snapshot; mode=ro, strict authorizer, ordinary tables only, catalog metadata, explicit bounded selected preview max25. Reject symlink/WAL/sidecars/virtual/shadow/view paths and unsafe statements; no arbitrary SQL or remote DB. [11 exact SQLite integration tests, CI 52423368643](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423368643). Synthetic local fixtures only; no cloud or user database accessed.

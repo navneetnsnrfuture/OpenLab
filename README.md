@@ -118,4 +118,9 @@ Actual sanitized metrics CSV (up to 500 resource nicknames), separate currency t
 
 Actual modules organized by Start, cloud/cost, architecture/data, developer/security, business/advanced; mobile group selector and bottom nav, actual tool aliases and route search with keyboard support, verified rendered self-hosted Poppins. [CI 52422642941](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52422642941).
 
+
+### Trusted local SQLite snapshot inspector
+
+Actual POSIX-only stdlib CLI under `tools/sqlite_inspect.py`, explicitly supplied trusted offline standalone read-only SQLite snapshot. Bounded ordinary-table schema/columns/index/FK metadata, opt-in selected ordinary table max 25 rows, rejects links/WAL/sidecars and disallows arbitrary SQL/writes/extensions/virtual views. [11 real SQLite tests, CI 52423368643](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52423368643). Read exact [scope and safety limits](docs/phase-sqlite-inspector.md). No upload, remote/live DB, arbitrary malicious file guarantee or web exposure. Snapshot may be stale.
+
 **OpenLab — Built for Developers. Open for Everyone.**
