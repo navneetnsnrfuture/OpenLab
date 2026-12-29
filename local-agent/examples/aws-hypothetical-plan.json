@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dry_run": true,
+  "scope": {
+    "mode": "hypothetical_aws_billing_only",
+    "network": false,
+    "cloud_mutations": false,
+    "credential_access": false,
+    "filesystem_access": false
+  },
+  "cost_assumption": "provider_fees_unknown",
+  "grants": ["aws_billing_review"],
+  "operations": [
+    {"kind": "aws_billing_review", "max_pages": 1, "fee_acknowledged": true}
+  ]
+}

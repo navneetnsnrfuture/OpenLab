@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dry_run": true,
+  "scope": {
+    "mode": "local_only",
+    "network": false,
+    "cloud_mutations": false,
+    "credential_access": false,
+    "filesystem_access": false
+  },
+  "cost_assumption": "no_provider_request",
+  "grants": [
+    "billing_file_mapping",
+    "inventory_review",
+    "metrics_review",
+    "local_report_export"
+  ],
+  "operations": [
+    {"kind": "billing_file_mapping", "provider": "manual", "layout": "normalized"},
+    {"kind": "inventory_review", "category": "compute"},
+    {"kind": "metrics_review", "metric_set": "cpu_ram_hours"},
+    {"kind": "local_report_export", "format": "json", "destination": "stdout_only"}
+  ]
+}

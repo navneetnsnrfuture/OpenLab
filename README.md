@@ -88,4 +88,9 @@ Prepare a scoped, non-executed import checklist for 17 providers (only optional 
 
 Upload/paste authorized sanitized CSV sample and inspect actual column type hints, empty/distinct counts, possible unique candidates, duplicates, literal filters and text sort, preview pagination, profile-only JSON and current visible-row spreadsheet-safe CSV. [CI 52420028981](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420028981). No remote database connection or SQL execution; public equivalent awaits independent release.
 
+
+### Local Rust agent prototype (dry-run only)
+
+The actual Rust CLI under `local-agent/` validates bounded closed-schema declarative read-only planning requests via stdin. It requires dry-run, exact operation grants/scope, fee acknowledgment for hypothetical AWS billing-only plan, and refuses credential access, cloud mutations, network, files, writes and unsupported operations. **It is not an executor, signed update mechanism, secure vault, credential broker or production agent.** [Reproducible locked offline build + 12 CLI/unit tests](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644); [unsigned Linux QA binary and checksum](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420663644/artifacts/18101343254). Read phase docs before use.
+
 **OpenLab — Built for Developers. Open for Everyone.**
