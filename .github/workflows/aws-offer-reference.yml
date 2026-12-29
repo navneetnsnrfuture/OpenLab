@@ -1,0 +1,60 @@
+name: AWS public offer reference
+on:
+  push:
+    paths:
+      - 'tools/aws_offer.py'
+      - 'tools/tests/test_aws_offer.py'
+      - 'docs/aws-public-offer-reference.md'
+      - '.github/workflows/aws-offer-reference.yml'
+  pull_request:
+    paths:
+      - 'tools/aws_offer.py'
+      - 'tools/tests/test_aws_offer.py'
+      - 'docs/aws-public-offer-reference.md'
+      - '.github/workflows/aws-offer-reference.yml'
+permissions:
+  contents: read
+jobs:
+  offline-parser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic exact SKU and refusal tests
+        run: python -m unittest discover -s tools/tests -p 'test_aws_offer.py' -v
+  public-source-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read bounded official static public price document (no account/SDK)
+        run: |
+          curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 33554432 https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json -o /tmp/aws-public-offer.json
+          python - <<'PY'
+          import json
+          from datetime import datetime,timezone
+          from tools.aws_offer import load_offer,extract_offer,PriceError
+          obj,digest=load_offer('/tmp/aws-public-offer.json')
+          report=None
+          for sku,product in obj['products'].items():
+              try:
+                  report=extract_offer(obj,digest,service='AWSLambda',region='us-east-1',sku=sku,currency='USD',
+                  source='https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json',
+                  as_of=datetime.now(timezone.utc).date().isoformat())
+                  break
+              except PriceError:
+                  continue
+          assert report is not None and report['dimensions'], 'No supported exact SKU found in bounded public offer'
+          print(json.dumps({'source':report['source_url'],'version':report['offer_version'],'publication_date':report['publication_date'],'sha256':digest,'sku':report['sku'],'dimensions':len(report['dimensions'])}))
+          PY
+          rm -f /tmp/aws-public-offer.json
