@@ -148,6 +148,7 @@ export const workspaceGroups=[
         "json jwt uuid cron docker http toolkit"
       ],
       ["API contract review","⌘","openapi swagger api paths methods security declarations"],
+      ["Cloud permissions","◇","aws gcp azure iam rbac roles policy authorization static wildcard"],
       [
         "Static review",
         "◇",
