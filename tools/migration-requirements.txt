@@ -1,0 +1,2 @@
+# Optional synthetic CI integration uses the already pinned DuckDB inspector.
+duckdb==2.0.1
