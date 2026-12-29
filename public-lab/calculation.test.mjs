@@ -66,7 +66,7 @@ import './log-sample.test.mjs';
 
 import './resource-review.test.mjs';
 
-test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,33);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
+test('global search routes actual tool-specific aliases',()=>{const i=buildSearchIndex();assert.equal(i.filter(x=>x.kind==='tool').length,34);for(const [q,tool,focus] of [['runway','finance','finance-tool'],['logs','logs','logs-input'],['zero budget','allowance','allow-budget'],['database CSV','dataset','dataset-input'],['dependency failure','twin','twin-graph'],['1m users','scale','scale-form'],['JWT','toolkit','jwt-input']])assert.ok(searchIndex(i,q).some(x=>x.kind==='tool'&&x.tool===tool&&x.focus===focus),q);});
 
 import './schema-diff.test.mjs';
 
@@ -85,3 +85,7 @@ import './openapi-review.test.mjs';
 import './price-reference.test.mjs';
 
 import './python-components.test.mjs';
+
+import './stack-review.test.mjs';
+
+import {stackCatalog as publicStackCatalog} from './lab/stack-review.mjs';test('46 curated stack source links',()=>{assert.equal(publicStackCatalog.length,46);assert.ok(publicStackCatalog.every(x=>new URL(x[3]).protocol==='https:'));});
