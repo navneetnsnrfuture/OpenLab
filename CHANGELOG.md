@@ -72,3 +72,9 @@ Public optional 100–1m hypothetical scale planner and actual sanitized CSV loc
 - Local actual developer toolbox hardened exact JSON/JWT decode-only/synthetic confirmation, UUID, cron, static Docker/HTTP and 14 official AI/GPU directory guides. Core [52419839282](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52419839282), integrated [CI 52420999986](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52420999986).
 - Manual source-based recurring free allowance, fixed/overage charges and one-time credit for one modeled month, exact budget, unknown vs zero. [CI 52421021502](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421021502).
 - Offline hard dependency failure model and before/after traffic/cache/storage/pricing scenarios. [Combined CI 52421028898](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421028898). No actual infrastructure or credential access.
+
+## Public developer toolkit and observed log sample — 2026-12-29
+
+Public identical precise lexical JSON formatting, synthetic JWT confirmation/decode-only, secure UUID batch and validation, numeric cron, sanitized HTTP/Docker static hints and 14 official AI/GPU references. [CI 52421530078](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421530078), HTTPS deployed. No code/inference/network except explicit GitHub tool.
+
+Local observed sanitized HTTP JSONL sample analysis: nearest-rank latency, error/status proportions, per-service aggregates and coverage, export JSON. [CI 52421576567](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52421576567). Not live monitoring or uptime assurance.
