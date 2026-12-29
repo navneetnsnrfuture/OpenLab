@@ -28,16 +28,8 @@ jobs:
           rustc --version
           cargo --version
           rustup component add rustfmt clippy
-      - name: Generate lock and formatted source evidence (bootstrap only)
-        run: |
-          cargo generate-lockfile
-          cargo fmt --all
-          cargo fetch --locked
-          for f in Cargo.lock src/lib.rs src/main.rs tests/cli.rs; do
-            printf 'OPENLAB_FILE_BEGIN %s\n' "$f"
-            cat "$f"
-            printf 'OPENLAB_FILE_END %s\n' "$f"
-          done
+      - name: Fetch exact locked crates from the public registry
+        run: cargo fetch --locked
       - name: Offline tests, clippy and release build
         run: |
           cargo fmt --all --check
@@ -45,6 +37,7 @@ jobs:
           cargo clippy --frozen --all-targets -- -D warnings
           cargo build --frozen --release
           cargo tree --frozen
+          git diff --exit-code -- Cargo.lock
       - name: Actual offline binary smoke and checksum
         run: |
           ./target/release/openlab-local-agent --version

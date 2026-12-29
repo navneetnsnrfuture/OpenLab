@@ -95,11 +95,24 @@ enum Destination {
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum Operation {
-    BillingFileMapping { provider: BillingProvider, layout: Layout },
-    InventoryReview { category: InventoryCategory },
-    MetricsReview { metric_set: MetricSet },
-    LocalReportExport { format: ReportFormat, destination: Destination },
-    AwsBillingReview { max_pages: u8, fee_acknowledged: bool },
+    BillingFileMapping {
+        provider: BillingProvider,
+        layout: Layout,
+    },
+    InventoryReview {
+        category: InventoryCategory,
+    },
+    MetricsReview {
+        metric_set: MetricSet,
+    },
+    LocalReportExport {
+        format: ReportFormat,
+        destination: Destination,
+    },
+    AwsBillingReview {
+        max_pages: u8,
+        fee_acknowledged: bool,
+    },
 }
 
 impl Operation {
@@ -211,7 +224,11 @@ pub fn validate_plan(input: &[u8]) -> Result<ValidationReport, PlanError> {
     if !plan.dry_run {
         return Err(PlanError::DryRunRequired);
     }
-    if plan.scope.network || plan.scope.cloud_mutations || plan.scope.credential_access || plan.scope.filesystem_access {
+    if plan.scope.network
+        || plan.scope.cloud_mutations
+        || plan.scope.credential_access
+        || plan.scope.filesystem_access
+    {
         return Err(PlanError::ForbiddenScope);
     }
     if plan.operations.is_empty() || plan.operations.len() > MAX_OPERATIONS {
@@ -242,7 +259,11 @@ pub fn validate_plan(input: &[u8]) -> Result<ValidationReport, PlanError> {
         }
     }
     for operation in &plan.operations {
-        if let Operation::AwsBillingReview { max_pages, fee_acknowledged } = operation {
+        if let Operation::AwsBillingReview {
+            max_pages,
+            fee_acknowledged,
+        } = operation
+        {
             if !(1..=5).contains(max_pages) {
                 return Err(PlanError::AwsPageLimit);
             }
@@ -368,7 +389,10 @@ mod tests {
     fn valid_hypothetical_aws_plan_does_not_call_provider() {
         let result = serde_json::to_value(run(aws()).expect("valid hypothetical plan")).unwrap();
         assert_eq!(result["operation_count"], 1);
-        assert_eq!(result["provider_fees_may_apply_if_separately_executed"], true);
+        assert_eq!(
+            result["provider_fees_may_apply_if_separately_executed"],
+            true
+        );
         assert_eq!(result["provider_requests_sent"], 0);
         assert_eq!(result["authorization_verified"], false);
     }
@@ -381,7 +405,12 @@ mod tests {
         let mut plan = local();
         plan["dry_run"] = json!(false);
         assert_eq!(run(plan).unwrap_err(), PlanError::DryRunRequired);
-        for key in ["network", "cloud_mutations", "credential_access", "filesystem_access"] {
+        for key in [
+            "network",
+            "cloud_mutations",
+            "credential_access",
+            "filesystem_access",
+        ] {
             let mut plan = local();
             plan["scope"][key] = json!(true);
             assert_eq!(run(plan).unwrap_err(), PlanError::ForbiddenScope);
@@ -395,8 +424,20 @@ mod tests {
     fn grant_labels_are_exact_unique_and_not_authorization() {
         for grants in [
             json!(["billing_file_mapping"]),
-            json!(["billing_file_mapping", "inventory_review", "metrics_review", "local_report_export", "aws_billing_review"]),
-            json!(["billing_file_mapping", "inventory_review", "metrics_review", "local_report_export", "local_report_export"]),
+            json!([
+                "billing_file_mapping",
+                "inventory_review",
+                "metrics_review",
+                "local_report_export",
+                "aws_billing_review"
+            ]),
+            json!([
+                "billing_file_mapping",
+                "inventory_review",
+                "metrics_review",
+                "local_report_export",
+                "local_report_export"
+            ]),
         ] {
             let mut plan = local();
             plan["grants"] = grants;
@@ -434,12 +475,28 @@ mod tests {
 
     #[test]
     fn unknown_fields_secrets_commands_and_cost_claims_rejected() {
-        for value in ["write", "delete", "stop", "start", "migration", "shell", "read_file"] {
+        for value in [
+            "write",
+            "delete",
+            "stop",
+            "start",
+            "migration",
+            "shell",
+            "read_file",
+        ] {
             let mut plan = aws();
             plan["operations"][0]["kind"] = json!(value);
             assert_eq!(run(plan).unwrap_err(), PlanError::InvalidSchema);
         }
-        for value in ["path", "command", "url", "account_id", "credentials", "token", "estimated_cost"] {
+        for value in [
+            "path",
+            "command",
+            "url",
+            "account_id",
+            "credentials",
+            "token",
+            "estimated_cost",
+        ] {
             let mut plan = local();
             plan["operations"][0][value] = json!("private-not-reflected");
             assert_eq!(run(plan).unwrap_err(), PlanError::InvalidSchema);
@@ -453,19 +510,38 @@ mod tests {
         let mut plan = aws();
         plan["cost_assumption"] = json!("free");
         assert_eq!(run(plan).unwrap_err(), PlanError::InvalidSchema);
-        assert!(!PlanError::InvalidSchema.message().contains("private-not-reflected"));
+        assert!(!PlanError::InvalidSchema
+            .message()
+            .contains("private-not-reflected"));
     }
 
     #[test]
     fn input_limit_and_duplicate_or_malformed_json() {
-        assert_eq!(validate_plan(&vec![b' '; MAX_INPUT_BYTES + 1]).unwrap_err(), PlanError::InputLimit);
-        for bytes in [b"{}".as_slice(), b"{".as_slice(), b"[]".as_slice(), &[255_u8]] {
+        assert_eq!(
+            validate_plan(&vec![b' '; MAX_INPUT_BYTES + 1]).unwrap_err(),
+            PlanError::InputLimit
+        );
+        for bytes in [
+            b"{}".as_slice(),
+            b"{".as_slice(),
+            b"[]".as_slice(),
+            &[255_u8],
+        ] {
             assert_eq!(validate_plan(bytes).unwrap_err(), PlanError::InvalidSchema);
         }
         let mut raw = serde_json::to_string(&local()).unwrap();
         raw.insert_str(1, "\"dry_run\":false,");
-        assert_eq!(validate_plan(raw.as_bytes()).unwrap_err(), PlanError::InvalidSchema);
-        let raw = serde_json::to_string(&aws()).unwrap().replace("\"kind\":\"aws_billing_review\"", "\"kind\":\"aws_billing_review\",\"kind\":\"delete\"");
-        assert_eq!(validate_plan(raw.as_bytes()).unwrap_err(), PlanError::InvalidSchema);
+        assert_eq!(
+            validate_plan(raw.as_bytes()).unwrap_err(),
+            PlanError::InvalidSchema
+        );
+        let raw = serde_json::to_string(&aws()).unwrap().replace(
+            "\"kind\":\"aws_billing_review\"",
+            "\"kind\":\"aws_billing_review\",\"kind\":\"delete\"",
+        );
+        assert_eq!(
+            validate_plan(raw.as_bytes()).unwrap_err(),
+            PlanError::InvalidSchema
+        );
     }
 }

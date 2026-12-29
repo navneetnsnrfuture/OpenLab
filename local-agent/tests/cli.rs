@@ -47,7 +47,10 @@ fn status_version_and_help_are_offline() {
     assert_eq!(report["authorization_verified"], false);
     let version = execute(&["--version"], b"");
     assert!(version.status.success());
-    assert_eq!(String::from_utf8_lossy(&version.stdout).trim(), "openlab-local-agent 0.1.0");
+    assert_eq!(
+        String::from_utf8_lossy(&version.stdout).trim(),
+        "openlab-local-agent 0.1.0"
+    );
     let help = execute(&["--help"], b"");
     assert!(help.status.success());
     assert!(String::from_utf8_lossy(&help.stdout).contains("stdin only"));
@@ -88,7 +91,9 @@ fn rejects_untrusted_fields_and_never_echoes_input_or_arguments() {
         let result = execute(&args, b"");
         assert_eq!(result.status.code(), Some(2));
         assert!(result.stdout.is_empty());
-        assert!(!String::from_utf8_lossy(&result.stderr).contains("PRIVATE_SYNTHETIC_VALUE_NO_ECHO"));
+        assert!(
+            !String::from_utf8_lossy(&result.stderr).contains("PRIVATE_SYNTHETIC_VALUE_NO_ECHO")
+        );
     }
 }
 
@@ -120,7 +125,10 @@ fn hypothetical_aws_plan_only_reports_uncertain_fee_if_separately_executed() {
     let result = execute(&["validate-plan"], &serde_json::to_vec(&plan).unwrap());
     assert!(result.status.success());
     let report: Value = serde_json::from_slice(&result.stdout).unwrap();
-    assert_eq!(report["provider_fees_may_apply_if_separately_executed"], true);
+    assert_eq!(
+        report["provider_fees_may_apply_if_separately_executed"],
+        true
+    );
     assert_eq!(report["provider_requests_sent"], 0);
     assert_eq!(report["execution_status"], "not_executed");
 }

@@ -46,10 +46,18 @@ fn run() -> ExitCode {
     // args_os handles non-Unicode OS arguments without printing them.
     let mut args = std::env::args_os().skip(1);
     let Some(command) = args.next() else {
-        return error("usage", "Use status, validate-plan, --version or --help.", 2);
+        return error(
+            "usage",
+            "Use status, validate-plan, --version or --help.",
+            2,
+        );
     };
     if args.next().is_some() {
-        return error("usage", "Extra arguments are unsupported. Plans are read from stdin only.", 2);
+        return error(
+            "usage",
+            "Extra arguments are unsupported. Plans are read from stdin only.",
+            2,
+        );
     }
     if command == OsStr::new("status") {
         return emit_json(&status());
@@ -61,7 +69,11 @@ fn run() -> ExitCode {
         return emit_text("OpenLab local prototype\nUsage: openlab-local-agent status | validate-plan | --version | --help\nvalidate-plan accepts ≤64 KiB JSON from stdin only; it never executes operations.");
     }
     if command != OsStr::new("validate-plan") {
-        return error("usage", "Unsupported command. This prototype validates dry-run plans only.", 2);
+        return error(
+            "usage",
+            "Unsupported command. This prototype validates dry-run plans only.",
+            2,
+        );
     }
     let mut input = Vec::new();
     // Bound before parsing. No filenames, environment credentials, cloud APIs
