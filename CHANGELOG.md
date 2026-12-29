@@ -160,3 +160,7 @@ Optional separate MySQL 8.4.13 direct-loopback tool, pinned PyMySQL, operator tr
 ## Local declared API contract review — 2026-12-29
 
 Actual browser-local sanitized OpenAPI 3.0/3.1 JSON, declared paths/methods, effective global/operation/optional/unresolved security requirements, declared response classes and review prompts. No endpoint requests or reference fetching, credential data or claim actual security. [CI 52428858536](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52428858536) synthetic unit and browser.
+
+## Public practical deployment walkthrough — 2026-12-29
+
+Optional collapsed step in primary wizard maps all 12 public products × 3 actual candidate providers to existing official service guides, explicit missing auth/payment/maps/telephony/realtime/external-data/GPU capability areas, product local setup and provider beginner/advanced steps. Actual walkthrough export and provider lesson preserves wizard input. [36 pair validation and desktop/390/320 CI 52429009101](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52429009101), local/preflight separately green, canonical HTTPS live. No actual deployment, provider connection or complete architecture/free guarantee.
