@@ -6,3 +6,6 @@ test("unknown not zero, incomplete means no total/budget/comparison",()=>{const 
 test("validate explicit sources, dates, user count, candidate limits and decimals",()=>{for(const bad of [{...input,users:"1e3"},{...input,options:[{...option("X"),source_url:"https://a:b@example.org/"}]},{...input,options:[{...option("X"),as_of:"2099-01-01"}]},{...input,options:[option("same"),option("Same")]},{...input,budget:"-1"}])assert.throws(()=>estimateProject(bad));});
 
 test("all distinct project use cases require workload data and source-dated rates",()=>{for(const p of listProjectTypes()){const r=estimateProject({...input,project:p.id});assert.equal(r.project,p.label);assert(r.suggested_candidates.length>=3);assert(r.setup.length>=3);assert(r.why);const unknown=estimateProject({...input,project:p.id,workload:{hours:"",requests_per_user_month:"",storage_gb_month:"",transfer_gb:""}});assert(unknown.results.every(c=>c.total===null));}});
+
+import {readFileSync} from "node:fs";
+test("each suggested provider has actual learning walkthrough",()=>{const names=new Set(JSON.parse(readFileSync(new URL("./cloud-learning.json",import.meta.url),"utf8")).map(p=>p.name));for(const p of listProjectTypes())for(const name of p.candidates)assert(names.has(name),name);});
