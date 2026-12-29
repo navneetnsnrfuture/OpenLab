@@ -130,6 +130,7 @@ export const workspaceGroups=[
         "⇥",
         "database migration rollback checklist"
       ],
+      ["Migration metadata review","⇥","database migration readiness offline compare actual metadata reports mapping unknown"],
       ["Database metadata","▤","database manager inspect metadata table column index foreign key redis mongo sqlite postgres mysql duckdb"],
       ["Schema diff","⇄","schema comparison logical type constraints database migration"]
     ]

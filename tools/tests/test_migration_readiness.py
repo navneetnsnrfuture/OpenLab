@@ -125,6 +125,10 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(run.returncode,0,run.stderr)
             out=json.loads(run.stdout)
             self.assertEqual(out["input_sha256"]["source"],sha)
+            if os.environ.get("OPENLAB_MIGRATION_VIEW_CONTRACT")=="1":
+                js="import fs from \"node:fs\";import {inspectMigrationReview} from \"./web/lib/migration-review-view.mjs\";let r=inspectMigrationReview(fs.readFileSync(0,\"utf8\"));if(!r.counts.paired_tables)process.exit(2);"
+                checked=subprocess.run(["node","--input-type=module","-e",js],input=run.stdout,capture_output=True,text=True,timeout=10)
+                self.assertEqual(checked.returncode,0,checked.stderr[:1000])
             self.assertNotIn(str(p),run.stdout)
             link=Path(tmp,"link");link.symlink_to(p)
             with self.assertRaises(CompareError):

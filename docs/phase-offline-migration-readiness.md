@@ -60,3 +60,7 @@ ClickHouse. They verify explicit renamed-table mappings, unknown scopes/
 relationships, index shape matches and differences, coarse type distinctions,
 row-preview rejection, malformed/oversized inputs, file guards, digests,
 and actual CLI. No existing user databases or credentials are used.
+
+## Visual local workspace
+
+After running local CLI, review sanitized exact v1 comparison output (including input hash fields; hash claims not independently verified) under Migration metadata review. Validate bounded 128 KiB and exact closed schema, pair/scope/count/flag consistency, no raw rows. Display counts, unpaired reported tables, filter/expand paired column statuses, reported keys/relations and engine flags. Manual review only; no DB connection/sql generation/apply, capacity/security or compatibility guarantee. Export view JSON. Actual CLI-output browser parser contract in isolated synthetic CI; browser tests synthetic.
