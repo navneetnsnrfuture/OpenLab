@@ -71,3 +71,13 @@ test("actual synthetic certificate, isolated local HTTP and generic hardware CLI
  assert.ok(!JSON.stringify([c,h,s]).includes("fixture-secret-not-real"));
  for(const x of [c,h,s])assert.deepEqual(parse(x),x);
 });
+
+test("opt-in filesystem capacity is exact, bounded and legacy reports remain usable",()=>{
+ const x=hardware();x.disk_capacity_bytes="123456789012345";assert.deepEqual(parse(x),x);
+ const legacy=hardware();legacy.limitations[0]='Only local OS-reported logical CPU count and physical-memory capacity when available. Container/cgroup limits, actual available memory and usable performance can differ; not a load test.';legacy.limitations[1]="No GPU enumeration, disk inspection, network, internet/public IP, machine serial, hostname, hardware identifiers, environment credentials, benchmarks or electricity measurement.";
+ assert.deepEqual(parse(legacy),hardware());
+ for(const disk of ["0","-1","18446744073709551616","10\n",5,{},true]){
+  assert.throws(()=>parse({...hardware(),disk_capacity_bytes:disk}));
+ }
+ assert.throws(()=>parse({...legacy,disk_capacity_bytes:"100"}));
+});

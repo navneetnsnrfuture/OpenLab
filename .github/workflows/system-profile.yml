@@ -32,3 +32,5 @@ jobs:
         run: python -m unittest discover -s tools/tests -p 'test_system_profile.py' -v
       - name: Actual standalone local report
         run: python tools/system_profile.py
+      - name: Actual opt-in filesystem capacity report
+        run: python tools/system_profile.py --include-workspace-storage
