@@ -70,3 +70,7 @@ Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_
 Licensed under [Apache-2.0](LICENSE).
 
 **OpenLab — Built for Developers. Open for Everyone.**
+
+### Latest verified learning and search increment
+
+Local workspace: 17 providers / 55 service walkthroughs, 65 technology guides, 24 deeper database profiles, exact provider-to-wizard coverage, cross-workspace search and in-session wizard state restoration. [Local verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418906583). Public site: global search across the current public directory and scoped English/Hindi/Hinglish wizard instructions; [public verification](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52418729048). Public expanded curriculum and further tools are separate releases. All rates require verified user input; no private account access.
