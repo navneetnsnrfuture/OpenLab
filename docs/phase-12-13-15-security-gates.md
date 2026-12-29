@@ -8,3 +8,5 @@ Use case: evaluate a proposed monthly cost or measured CPU/RAM/hours threshold b
 
 ## 15 Production readiness — audit gate, not completed
 Before exposing private app outside localhost, independently threat-model, test and verify authenticated HTTPS, multi-tenant authN/AuthZ/RLS where applicable, protection from CSRF/SSRF/injection, origin/host and session security, secret management, least privilege, vulnerability/remediation policy, dependency/SBOM provenance, data retention/deletion/backups, audit redaction and incident response. Establish independent penetration test and deployment approval. No claim of being unhackable. The separate static public documentation site is not the private dashboard and does not expose provider APIs, credentials, sensitive state or workers.
+
+Verification: v0.3 integrated CI 52415063280 tested policy boundary/unknown values and browser preview. Phase 12/15 remain explicitly planned.

@@ -1,3 +1,5 @@
 # Phase 7 — architecture digital twin starter
 
 Use case: model a web service that depends on a database and a queue; compare current costs and monthly runtime options, preserve fixed expenses, review declared dependency order and flag a dependency proposed to run fewer hours than its dependent. Input one currency, 1–20 components with unique IDs and explicit dependency lists, fixed/variable monthly cost and current/proposed hours. Browser-local BigInt decimal model rounds proportional variable cost half-even to 12 decimals; no floats in monetary calculations. Detect unknown/self/cyclic dependency edges; graph order is only user-declared. Availability hints are not proof of safe scheduling (actual overlap and failover unknown). Export reproducible JSON. No live topology or telemetry, cloud actions, automated scheduling or uptime/savings promises. Tests cover exact sums, cycles, invalid hours, zero proposed runtime and fractional result.
+
+Verification: v0.3 integrated CI 52415063280 green; [changelog](../CHANGELOG.md) links actual synthetic fixture screenshot evidence.

@@ -7,7 +7,7 @@ OpenLab is a local-first, transparent planning tool for developers and small tea
 
 **Public project website and browser-only estimator:** [open.nsnrfuture.com/lab](https://openlab.nsnrfuture.com/). This static surface is separate from the localhost cost engine and does not expose private APIs or cloud credentials.
 
-## Verified local releases: Phase 1–4 (v0.2) and v0.3 candidate
+## Verified local releases: Phase 1–4 and v0.3 bounded starters
 
 - Searchable technology directory with 59 entries, use cases, tradeoffs, setup/security and optimization tips, official documentation and pricing/license links.
 - Side-by-side technology comparison.
@@ -18,7 +18,7 @@ OpenLab is a local-first, transparent planning tool for developers and small tea
 - Rule-based utilization and architecture advice with explicit assumptions. No AI calls, invented prices or automatic provider mutations.
 - Self-hosted, loopback-only Next.js/TypeScript/Tailwind web application and FastAPI engine. Financial data kept in current session; no cloud accounts, credential-entry UI, analytics, telemetry or persistent web database. Optional explicit local SQLite snapshots are available in the CLI. Repo Explorer only makes explicit public metadata requests.
 
-The verified local release adds [billing intelligence and explicit provider mapping](docs/phase-2-billing-intelligence.md), [project playbooks and detailed database profiles](docs/phase-03-playbooks.md), and [browser-local static manifest/Dockerfile review](docs/phase-04-static-review.md). These are planning/screening features, not live cloud management, vulnerability guarantees or automatic deployments. The next local candidate includes SQL static review, exact equivalent-rate comparison, declared architecture what-if model, official credit research, session report shelf, migration and policy dry-runs, and declarative recipe validation. These are deliberately bounded planning tools. See [15-phase roadmap](docs/roadmap-15-phases.md) and [verified changelog](CHANGELOG.md).
+The verified local release adds [billing intelligence and explicit provider mapping](docs/phase-2-billing-intelligence.md), [project playbooks and detailed database profiles](docs/phase-03-playbooks.md), and [browser-local static manifest/Dockerfile review](docs/phase-04-static-review.md). These are planning/screening features, not live cloud management, vulnerability guarantees or automatic deployments. The tested v0.3 local release includes SQL static review, exact equivalent-rate comparison, declared architecture what-if model, official credit research, session report shelf, migration and policy dry-runs, and declarative recipe validation. These are deliberately bounded planning tools. See [15-phase roadmap](docs/roadmap-15-phases.md) and [verified changelog](CHANGELOG.md).
 
 There is **no live universal cloud connector** in v0.1. Provider connections use documented export/import workflows; an optional separate AWS Cost Explorer CLI requires explicit operator confirmation of possible API fees and user-provided read-only access. No cloud calls were made by development tests. The dashboard shows unfilled estimates as unavailable, never synthetic metrics as actual data.
 
@@ -27,8 +27,8 @@ There is **no live universal cloud connector** in v0.1. Provider connections use
 Requirements: Docker Engine with Compose plugin, Python 3 to generate a secret (or equivalent secure random generator). Do not publish this MVP to the internet.
 
 ```sh
-git clone https://github.com/navneetnsnrfuture/OpenCostLab.git
-cd OpenCostLab
+git clone https://github.com/navneetnsnrfuture/OpenLab.git
+cd OpenLab
 cp .env.example .env
 python -c "import secrets; print(secrets.token_hex(32))"
 # Put the generated value in .env OCL_API_TOKEN. Protect .env (chmod 600 on Unix).

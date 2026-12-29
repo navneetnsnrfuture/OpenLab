@@ -5,3 +5,5 @@
 - **14 Declarative recipe starter:** curated planning templates and strict imported JSON schema (title, description, semver, declared allowlisted license, HTTPS source without credentials/query, 1–20 textual steps). Export recipe JSON. No external code fetch, execution, plugin installation, automated action, community hosting or marketplace transactions. Declared license is unverified, no safety guarantee.
 
 Remaining implementation: audited encrypted persistent workspace; optional reviewed repository inventory and agent; richer migration validation; community review and signed declarative catalog. See 15-phase roadmap and changelog.
+
+Verification: v0.3 integrated CI 52415063280 green, fixture ui and unit tests for report shelf, dry-run migration and recipe validation.
