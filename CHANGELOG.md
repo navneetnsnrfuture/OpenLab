@@ -134,3 +134,7 @@ Local actual source-linked service capability recipes for every wizard project/p
 Browser closed enum exact Rust schema plan builder/explicit JSON export; Node compares real CLI-tested examples, browser synthetic local/AWS hypothetical tests. [CI 52426267806](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52426267806). Does not execute or authorize provider actions.
 
 Optional CPU/logical cores/physical memory report, generic OS/architecture only, unknowns, actual Linux/Windows/macOS CI 52425954139 (see workflow status evidence). No user machine, GPU/disk/network/credential probing or benchmark.
+
+## Actual local MongoDB metadata inspector — 2026-12-29
+
+Optional pinned direct-loopback scoped MongoDB read-role CLI, fixed connectionStatus identity/role + ordinary collection/index metadata, bounded batches, no document reads, pipelines/validators/raw index options, arbitrary commands or Atlas/remote. [10 actual isolated pinned MongoDB Community 8.0.40 tests, CI 52427873977](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52427873977), wire-command monitoring and synthetic role denial. No user database/credentials accessed.
