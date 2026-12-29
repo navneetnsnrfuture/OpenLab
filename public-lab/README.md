@@ -34,3 +34,6 @@ Sanitized JSON Lines with only UTC timestamp, generic service label, integer HTT
 
 ### Compact responsive navigation and search
 Build My Project remains first. Public tools use Learn / Costs / Developer / Advanced groups, with visible-tab keyboard arrows/Home/End and remembered selection during the session. Phones provide five quick shortcuts (Build, Learn, Costs, Tools, More). Global search includes the actual tool views and intent aliases; tool results open and focus an existing control. Wizard language assistance is scoped to the wizard; technical content and tools are English. No cloud credentials or backend exposure.
+
+### Logical schema diff and component inventory
+CSV dataset panel includes a collapsible declarative logical schema v1 comparison. Potential breaking markers are review prompts; no database access, SQL generation or migration. Static review panel includes sanitized public npm package-lock v2/v3 inventory, explicit omissions, unsigned component-only CycloneDX draft (not verified complete SBOM), and optional user-supplied public OSV explicit-version matches. No range analysis or live vulnerability status; no matches never means no vulnerabilities. Global search opens these enabled subtools. Inputs stay in browser memory and explicit JSON downloads; never enter private names or credentials.
