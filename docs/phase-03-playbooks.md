@@ -2,4 +2,4 @@
 
 Implemented local starter: ten curated project categories, searchable/filterable by use case, suggested stack links to existing guide catalog, ordered setup, cost drivers, security/operational risks, questions, exports. Twenty detailed database profiles cover modeling, indexing/query plans, recovery, security, cost and suitable workload. Examples: food ordering (state machine + consented location), editing/film (local render, codec/GPU profiling, asset retention), ecommerce (transactions, idempotency and payment scope), local-first mobile (offline conflict handling), ads analytics (read-only before spending). No actual deployment, price guarantee, model execution or real database connection.
 
-Verification: Node playbook tests and desktop/mobile browser smoke; exact final CI links recorded in phase changelog. Future: interactive workload requirements scoring and audited database connection/query tools.
+Verification: Node playbook tests and desktop/mobile browser smoke; combined CI run 52414113926 passed; actual screenshots and link in changelog. Future: interactive workload requirements scoring and audited database connection/query tools.
