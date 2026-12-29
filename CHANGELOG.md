@@ -156,3 +156,7 @@ Actual browser-only public-specific v1 project plans (12 product types, 4 curren
 ## Actual local MySQL Community metadata inspector — 2026-12-29
 
 Optional separate MySQL 8.4.13 direct-loopback tool, pinned PyMySQL, operator trust-specific CA/TLS1.2+ IP SAN verified, protected password file, restricted explicit per-table SELECT/no roles/mandatory grants, verified read-only transaction and fixed information_schema metadata only. [11 actual pinned isolated CI tests 52428969023](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52428969023) including wrong CA/hostname, write/cross-db denial and command spy. No table rows/raw expressions, remote/user DB or actual credentials.
+
+## Local declared API contract review — 2026-12-29
+
+Actual browser-local sanitized OpenAPI 3.0/3.1 JSON, declared paths/methods, effective global/operation/optional/unresolved security requirements, declared response classes and review prompts. No endpoint requests or reference fetching, credential data or claim actual security. [CI 52428858536](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52428858536) synthetic unit and browser.
