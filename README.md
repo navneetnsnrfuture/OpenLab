@@ -143,4 +143,9 @@ Optional local CLI with pinned psycopg dependency, explicit restricted read-only
 
 Create up to 20 project plans using real wizard types; editable task board, self-reported per-environment readiness, explicit save, strict versioned JSON export/import, and open saved context in actual Build My Project wizard. Input preserved across local tab navigation. [CI 52424698136](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424698136) tests actual create/edit/save/wizard/retain/export/import desktop/mobile. Browser session only; no deployment, cloud operations, independently verified status or credentials.
 
+
+### Local MariaDB metadata-only connector
+
+Optional direct-loopback MariaDB CLI, strict limited explicit per-table SELECT grants, no PUBLIC/role/elevated/write scopes, fixed information_schema metadata only, protected operator-owned local password file, no row reads/arbitrary SQL/remote connection. [10 actual isolated MariaDB 11.8.10 tests, CI 52425535839](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425535839), pinned test image. [Setup and limitations](docs/phase-mariadb-inspector.md). Does not imply MySQL compatibility or production permissions audit. No real user DB/credentials accessed.
+
 **OpenLab — Built for Developers. Open for Everyone.**

@@ -114,3 +114,7 @@ Four public workspace tool groups, five mobile bottom shortcuts, remembered sele
 ## Session project workspace and wizard continuity — 2026-12-29
 
 Local actual bounded project plans, editable custom tasks/status and environment readiness self-reported, versioned manifest export/import with duplicate-key/unknown-field validation and replacement confirmation, opens saved context in actual wizard and retains in-session inputs across all tabs. [CI 52424698136](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52424698136). No cloud deployment or verified release status.
+
+## Actual local MariaDB metadata-only connector — 2026-12-29
+
+Optional pinned PyMySQL local direct loopback tool, restricted per-table SELECT grant validation and verified read-only transaction, protected password file, fixed ordinary InnoDB catalog metadata only; no actual table rows, arbitrary SQL, remote hosts or user DB. [10 isolated MariaDB 11.8.10 integration tests, CI 52425535839](https://github.com/navneetnsnrfuture/OpenLab/actions/runs/52425535839), pinned test image. MySQL unverified.
