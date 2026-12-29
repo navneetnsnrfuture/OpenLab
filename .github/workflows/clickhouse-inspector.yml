@@ -40,7 +40,7 @@ jobs:
           printf '%s\n' 'subjectAltName=IP:127.0.0.1' 'basicConstraints=critical,CA:FALSE' 'extendedKeyUsage=serverAuth' 'keyUsage=critical,digitalSignature,keyEncipherment' > "$certs/extensions"
           openssl x509 -req -in "$certs/server.csr" -CA "$certs/ca.pem" -CAkey "$certs/ca-key.pem" -CAcreateserial -out "$certs/server/server-cert.pem" -days 1 -extfile "$certs/extensions" 2>/dev/null
           chmod 644 "$certs/server/server-cert.pem"
-          uid=$(docker run --rm --entrypoint id clickhouse/clickhouse-server:25.8 -u clickhouse)
+          uid=$(docker run --rm --entrypoint id clickhouse/clickhouse-server:25.8@sha256:0152dd511befe6a2c2ef53e930726179669b08116da78500b37c51c96ff5ee77 -u clickhouse)
           sudo chown "$uid" "$certs/server/server-key.pem"
           cat > "$certs/server/local.xml" <<'XML'
           <clickhouse>
@@ -56,7 +56,7 @@ jobs:
           </clickhouse>
           XML
           chmod 644 "$certs/server/local.xml"
-          docker run --rm -d --name "$fixture" --network host -v "$certs/server:/fixture-tls:ro" -v "$certs/server/local.xml:/etc/clickhouse-server/config.d/openlab-local.xml:ro" -e CLICKHOUSE_USER=fixtureadmin -e CLICKHOUSE_PASSWORD=fixture-admin-password -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8
+          docker run --rm -d --name "$fixture" --network host -v "$certs/server:/fixture-tls:ro" -v "$certs/server/local.xml:/etc/clickhouse-server/config.d/openlab-local.xml:ro" -e CLICKHOUSE_USER=fixtureadmin -e CLICKHOUSE_PASSWORD=fixture-admin-password -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8@sha256:0152dd511befe6a2c2ef53e930726179669b08116da78500b37c51c96ff5ee77
           for i in $(seq 1 60); do
             if docker exec "$fixture" clickhouse-client --host 127.0.0.1 --user fixtureadmin --password fixture-admin-password --query 'SELECT 1' 2>/dev/null | grep -qx 1; then break; fi
             sleep 1

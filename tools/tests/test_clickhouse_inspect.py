@@ -1,7 +1,7 @@
 import base64,http.client,json,os,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-from tools.clickhouse_inspect import InspectError, _type_family, _verify_grants, inspect_database,make_tls_context, read_password_file,validate
+from tools.clickhouse_inspect import InspectError, Transport, _type_family, _verify_grants, inspect_database,make_tls_context, read_password_file,validate
 
 
 class ValidationTests(unittest.TestCase):
@@ -18,6 +18,11 @@ class ValidationTests(unittest.TestCase):
             self.assertNotIn("private-sentinel",str(e.exception))
         self.assertEqual(_type_family("Enum8('private-sentinel'=1)"),"Enum8")
         self.assertEqual(_type_family("Tuple(private_field String)"),"Tuple")
+
+    def test_command_boundary_without_io(self):
+        t=Transport('reader','synthetic-only',None,58443,'fixturedb')
+        with self.assertRaises(InspectError):
+            t.query('SELECT * FROM fixturedb.ordinary',1)
 
     def test_path_policy(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -76,6 +81,8 @@ class LocalClickHouseTests(unittest.TestCase):
             "INSERT INTO fixturedb.ordinary(id,secret,status) VALUES (1,'private_row_sentinel','private_enum_sentinel')",
             "CREATE TABLE fixturedb.memory_table (id UInt64) ENGINE=Memory",
             "CREATE VIEW fixturedb.hidden_view AS SELECT * FROM fixturedb.ordinary",
+            "CREATE TABLE fixturedb.null_table (id UInt64) ENGINE=Null",
+            "CREATE DATABASE cappedfixture",
             "CREATE TABLE otherdb.outside_scope (id UInt64) ENGINE=Memory",
             "CREATE ROLE fixture_role",
             "GRANT SHOW TABLES, SHOW COLUMNS ON fixturedb.* TO fixture_role",
@@ -89,6 +96,10 @@ class LocalClickHouseTests(unittest.TestCase):
         statements.extend(["GRANT SELECT ON fixturedb.* TO broad",
                            "GRANT SHOW TABLES, SHOW COLUMNS ON otherdb.* TO crossscope",
                            "GRANT fixture_role TO memberreader"])
+        statements.append("CREATE USER capreader IDENTIFIED WITH sha256_password BY 'fixture-reader-password' HOST IP '127.0.0.1'"+settings)
+        statements.append("GRANT SHOW TABLES, SHOW COLUMNS ON cappedfixture.* TO capreader")
+        for i in range(101):
+            statements.append("CREATE TABLE cappedfixture.table_"+str(i)+" (id UInt64) ENGINE=Memory")
         for sql in statements:
             status,body=cls.query(sql)
             if status!=200:
@@ -99,7 +110,14 @@ class LocalClickHouseTests(unittest.TestCase):
             return inspect_database("fixturedb",user,str(self.pw),ca or self.ca,self.PORT)
 
     def test_actual_metadata_and_no_records(self):
-        report=self.inspect()
+        calls=[]
+        original=Transport.query
+        def spy(transport,key,cap):
+            calls.append(key)
+            return original(transport,key,cap)
+        with patch.object(Transport,"query",spy):
+            report=self.inspect()
+        self.assertEqual(calls,["identity","roles","grants","tables","columns"])
         tables={t["name"]:t for t in report["tables"]}
         self.assertEqual(set(tables),{"ordinary","memory_table"})
         columns={c["name"]:c for c in tables["ordinary"]["columns"]}
@@ -109,7 +127,7 @@ class LocalClickHouseTests(unittest.TestCase):
         self.assertEqual(columns["n"]["default_kind"],"MATERIALIZED")
         raw=json.dumps(report)
         for s in ("private_default_sentinel","private_row_sentinel","private_enum_sentinel",
-                  "hidden_view","outside_scope",self.PW,self.ADMIN,"127.0.0.1"):
+                  "hidden_view","null_table","outside_scope",self.PW,self.ADMIN,"127.0.0.1"):
             self.assertNotIn(s,raw)
 
     def test_role_grants_and_write_read_denial(self):
@@ -127,6 +145,10 @@ class LocalClickHouseTests(unittest.TestCase):
         import ssl
         with self.assertRaises(ssl.SSLCertVerificationError):
             self.query("SELECT 1",user="reader",password=self.PW,host="localhost")
+
+    def test_actual_table_cap(self):
+        with patch.dict(os.environ,{},clear=True),self.assertRaisesRegex(InspectError,"Metadata row limit"):
+            inspect_database("cappedfixture","capreader",str(self.pw),self.ca,self.PORT)
 
     def test_actual_cli(self):
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(("CLICKHOUSE","SSL_CERT","SSLKEYLOGFILE"))}
