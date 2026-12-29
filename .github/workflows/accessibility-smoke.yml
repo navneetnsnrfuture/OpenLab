@@ -1,0 +1,50 @@
+name: 320px accessibility smoke
+on:
+  push:
+    paths:
+      - 'web/tests/accessibility.spec.ts'
+      - 'web/app/**'
+      - 'web/lib/workspace-sections.ts'
+      - '.github/workflows/accessibility-smoke.yml'
+  pull_request:
+    paths:
+      - 'web/tests/accessibility.spec.ts'
+      - 'web/app/**'
+      - 'web/lib/workspace-sections.ts'
+      - '.github/workflows/accessibility-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Real Chromium 320px focused smoke
+        run: |
+          set -euo pipefail
+          npm run start > "$RUNNER_TEMP/openlab-a11y-next.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:3000/ >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          npx playwright test tests/accessibility.spec.ts --project=desktop --project=mobile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-320px-smoke
+          path: web/test-results/
+          if-no-files-found: warn
+          retention-days: 7
