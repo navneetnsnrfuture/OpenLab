@@ -9,6 +9,8 @@ Open source · By **NSNR_LAB** · Apache-2.0
 
 OpenLab helps developers **understand their cloud, plan a project, compare technologies and calculate costs from real inputs** before spending money. It is local-first: no mandatory SaaS, AI, hosted database, account, telemetry or paid service. It never guesses current prices or promises universal free hosting.
 
+**[Current working scope, 15-phase status and end-to-end use cases](docs/current-release-evidence.md)** — dated, linked test evidence and explicit security/production gaps.
+
 ## Start here
 
 | Your goal | Actual workflow in OpenLab |
