@@ -1,5 +1,6 @@
 name: Azure retail reference
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'tools/azure_retail.py'
@@ -28,6 +29,7 @@ jobs:
       - name: Test exact meter and refusal rules
         run: python -m unittest discover -s tools/tests -p 'test_azure_retail.py' -v
   public-source-smoke:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

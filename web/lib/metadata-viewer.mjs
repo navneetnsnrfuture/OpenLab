@@ -13,6 +13,7 @@ const pgTable=shape({...named,columns:array(shape({...col,type_schema:str})),ind
 const mysqlTable=expressions=>shape({...named,engine:str,columns:array(shape(col)),indexes:array(shape({...named,unique:bool,primary:bool,type:str,keys:array(shape({column:nullable(str),sequence:int,prefix_length:nullable(int),...(expressions?{expression:bool}:{})}))})),foreign_keys:array(shape(dbfk))});
 const sqliteTable=shape({...named,column_count:int,without_rowid:bool,strict:bool,columns:array(shape({cid:int,name:str,declared_type:str,type_affinity_hint:str,not_null:bool,primary_key_position:int,default_present:bool,column_kind:str})),indexes:array(shape({...named,sequence:int,unique:bool,origin:str,partial:bool,columns:array(shape({ordinal:int,cid:int,column:nullable(str),kind:str,descending:bool,collation:nullable(str),key_column:bool}))})),foreign_keys:array(shape({id:int,sequence:int,referenced_table:nullable(str),target_in_scope:bool,from_column:str,to_column:nullable(str),on_update:str,on_delete:str,match:str}))});
 const duckTable=shape({...named,schema:str,has_primary_key:bool,columns:array(shape({name:str,ordinal:int,type_family:str,nullable:bool,generated:bool})),secondary_indexes:array(shape({...named,unique:bool}))});
+const clickTable=shape({...named,engine:str,columns:array(shape({name:str,ordinal:int,type_family:str,primary_key:bool,sorting_key:bool,default_kind:nullable(str)}))});
 const mongoCollection=shape({...named,indexes:array(shape({...named,keys:array(shape({field:str,kind:x=>str(x)||int(x)}))}))});
 const redisNum=nullable(x=>int(x)&&x>=0);
 const limits=array(str,20);
@@ -26,6 +27,7 @@ const modes=[
  ["MariaDB",root("local_mariadb_metadata_only",{tables:array(mysqlTable(false),100)})],
  ["MySQL",root("local_mysql_metadata_only",{tables:array(mysqlTable(true),100)})],
  ["DuckDB",root("local_duckdb_snapshot_metadata_only",{tables:array(duckTable,100)})],
+ ["ClickHouse",root("local_clickhouse_metadata_only",{tables:array(clickTable,100)})],
  ["MongoDB",root("local_mongodb_metadata_only",{collections:array(mongoCollection,100)})],
  ["Redis",root("local_redis_aggregates_only",{memory_bytes:shape({used_memory:redisNum,used_memory_rss:redisNum,used_memory_peak:redisNum,maxmemory:redisNum}),maxmemory_configured:nullable(bool),cumulative_stats:shape({keyspace_hits:redisNum,keyspace_misses:redisNum,evicted_keys:redisNum,expired_keys:redisNum,total_commands_processed:redisNum,total_connections_received:redisNum}),keyspace:shape({reported_db_entries:redisNum,reported_key_count:redisNum,reported_keys_with_expiry:redisNum})})]
 ];
