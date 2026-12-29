@@ -33,7 +33,7 @@ export default function DnsRecordReview(){
    <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}><code>{example}</code></pre>
    <ul><li>Exactly owner, type, ttl and value per record. Owner and hostname targets use absolute ASCII names with a final dot. Relative names, @, root owner and raw escapes are unsupported.</li>
     <li>A: dotted IPv4. AAAA: IPv6 literal, no zone IDs. CNAME / NS: absolute hostname. TXT: one printable ASCII string, up to 255 bytes.</li>
-    <li>MX: value object with integer preference and absolute exchange; null MX only preference 0, exchange ".". CAA: value object with integer flags, alphanumeric tag (up to 15), printable ASCII value (up to 255).</li>
+    <li>MX: value object with integer preference and absolute exchange; null MX only preference 0, exchange <code>.</code>. CAA: value object with integer flags, alphanumeric tag (up to 15), printable ASCII value (up to 255).</li>
     <li>Uppercase record types only; unsupported types marked unknown. TTL integer 0–2,147,483,647. Subset up to 200 records, not a full DNS zone validator.</li></ul>
    <div className="row"><a href="https://www.rfc-editor.org/rfc/rfc1035.html" target="_blank" rel="noreferrer">DNS record formats ↗</a>
     <a href="https://www.rfc-editor.org/rfc/rfc2181.html" target="_blank" rel="noreferrer">RRset and TTL rules ↗</a>
