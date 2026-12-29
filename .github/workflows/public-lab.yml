@@ -1,0 +1,26 @@
+name: OpenLab Public Site validation
+on:
+  push:
+    paths: ['public-lab/**', '.github/workflows/public-lab.yml']
+  pull_request:
+    paths: ['public-lab/**', '.github/workflows/public-lab.yml']
+permissions:
+  contents: read
+jobs:
+  public-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test public-lab/calculation.test.mjs
+      - run: npm ci --prefix web
+      - run: cd web && npx playwright install --with-deps chromium
+      - run: node public-lab/browser-test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-lab-screenshots
+          path: public-lab/screenshots/
