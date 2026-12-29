@@ -23,7 +23,7 @@ DuckDB opens the exact file read-only and fixes security/resource settings:
 external access disabled, no allowed paths/directories, extension autoload and
 autoinstall disabled, unsigned/community/mismatched extension loading forbidden,
 extension repositories disabled, persistent/unredacted secrets disabled, 1
-thread, 128 MiB DuckDB-managed memory limit, no spill directory or temp bytes,
+thread, 128 MiB DuckDB-managed memory limit, zero allowed spill/temp bytes,
 4-second query limit, and locked configuration. The effective settings and
 single read-only DuckDB database are checked before trusting catalog results.
 The memory/timeout settings are engine limits, not an OS memory or execution

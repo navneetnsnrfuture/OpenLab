@@ -23,7 +23,6 @@ CONFIG = {
     "allow_unredacted_secrets": "false",
     "threads": "1",
     "memory_limit": "128MiB",
-    "temp_directory": "",
     "max_temp_directory_size": "0B",
     "max_execution_time": "4000",
     "enable_external_access": "false",
@@ -97,7 +96,7 @@ def _verify_config(conn):
              'allow_community_extensions','allow_extensions_metadata_mismatch',
              'autoinstall_known_extensions','autoload_known_extensions','allow_extension_repositories',
              'allow_persistent_secrets','allow_unredacted_secrets','threads','memory_limit',
-             'temp_directory','max_temp_directory_size','max_execution_time',
+             'max_temp_directory_size','max_execution_time',
              'allowed_paths','allowed_directories','lock_configuration')""").fetchall()
     actual = dict(rows)
     expected = {k:v for k,v in CONFIG.items() if k not in ("memory_limit","max_temp_directory_size")}
