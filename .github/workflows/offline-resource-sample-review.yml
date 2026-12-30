@@ -1,0 +1,26 @@
+name: Offline resource sample review
+on:
+  push:
+    paths:
+      - tools/resource_sample_review.py
+      - tests/test_resource_sample_review.py
+      - .github/workflows/offline-resource-sample-review.yml
+  pull_request:
+    paths:
+      - tools/resource_sample_review.py
+      - tests/test_resource_sample_review.py
+      - .github/workflows/offline-resource-sample-review.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_resource_sample_review.py -v
