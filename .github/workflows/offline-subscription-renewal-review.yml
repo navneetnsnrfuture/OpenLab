@@ -1,0 +1,26 @@
+name: Offline subscription renewal review
+on:
+  push:
+    paths:
+      - tools/subscription_renewal_review.py
+      - tests/test_subscription_renewal_review.py
+      - .github/workflows/offline-subscription-renewal-review.yml
+  pull_request:
+    paths:
+      - tools/subscription_renewal_review.py
+      - tests/test_subscription_renewal_review.py
+      - .github/workflows/offline-subscription-renewal-review.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_subscription_renewal_review.py -v
