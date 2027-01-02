@@ -1,0 +1,26 @@
+name: Offline quota pacing review
+on:
+  push:
+    paths:
+      - tools/quota_pacing_review.py
+      - tests/test_quota_pacing_review.py
+      - .github/workflows/offline-quota-pacing-review.yml
+  pull_request:
+    paths:
+      - tools/quota_pacing_review.py
+      - tests/test_quota_pacing_review.py
+      - .github/workflows/offline-quota-pacing-review.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_quota_pacing_review.py -v
